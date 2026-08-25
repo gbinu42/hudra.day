@@ -20,24 +20,30 @@ import {
   Languages,
   Plus,
   ChevronUp,
-  ChevronDown,
   Church,
   X,
   HelpCircle,
   Search,
   SlidersHorizontal,
+  Image as ImageIcon,
 } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { normalizeSyriacForSearch } from "@/lib/utils/syriacText";
 
 const FILTER_CHURCHES = CHURCH_DISPLAY_ORDER.slice(0, 4);
+
+const CHURCH_FILTER_LABELS: Record<string, string> = {
+  "Syro-Malabar Church": "Syro-Malabar",
+  "Chaldean Catholic Church": "Chaldean",
+  "Assyrian Church of the East": "Assyrian",
+  "Ancient Church of the East": "Ancient",
+};
+
+function churchFilterLabel(church: string) {
+  return CHURCH_FILTER_LABELS[church] || church;
+}
 
 interface HymnsListStaticProps {
   hymns: Hymn[];
@@ -61,6 +67,27 @@ function getVisibleRecordingCount(hymn: Hymn, selectedChurches: string[]) {
   ).length;
 }
 
+function getHymnImageGroups(hymn: Hymn) {
+  return (hymn.hymnImageGroups || []).filter(
+    (group) => (group.images?.length || 0) > 0,
+  );
+}
+
+function getVisibleImageCount(hymn: Hymn, selectedChurches: string[]) {
+  const groups = getHymnImageGroups(hymn);
+  const visible =
+    selectedChurches.length === 0
+      ? groups
+      : groups.filter(
+          (group) =>
+            group.churchName && selectedChurches.includes(group.churchName),
+        );
+  return visible.reduce(
+    (total, group) => total + (group.images?.length || 0),
+    0,
+  );
+}
+
 export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
   const { userProfile } = useAuth();
   const isAdmin = userProfile?.role === "admin";
@@ -68,12 +95,14 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
     "english",
   );
   const [selectedChurches, setSelectedChurches] = useState<string[]>([]);
+  const [selectedImageChurches, setSelectedImageChurches] = useState<string[]>(
+    [],
+  );
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [selectedSeasons, setSelectedSeasons] = useState<string[]>([]);
   const [selectedHours, setSelectedHours] = useState<string[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
-  const [moreFiltersOpen, setMoreFiltersOpen] = useState(false);
   const [showScrollToTop, setShowScrollToTop] = useState(false);
 
   const availableChurches = useMemo(() => {
@@ -87,6 +116,28 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
     });
 
     return FILTER_CHURCHES.filter((church) => churchSet.has(church));
+  }, [hymns]);
+
+  const availableImageChurches = useMemo(() => {
+    const churchSet = new Set<string>();
+    hymns.forEach((hymn) => {
+      getHymnImageGroups(hymn).forEach((group) => {
+        if (group.churchName) {
+          churchSet.add(group.churchName);
+        }
+      });
+    });
+
+    const ordered = CHURCH_DISPLAY_ORDER.filter((church) =>
+      churchSet.has(church),
+    );
+    const extras = [...churchSet]
+      .filter(
+        (church) =>
+          !(CHURCH_DISPLAY_ORDER as readonly string[]).includes(church),
+      )
+      .sort((a, b) => a.localeCompare(b));
+    return [...ordered, ...extras];
   }, [hymns]);
 
   // Facet options present in the current hymn set (only show usable filters)
@@ -135,27 +186,26 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
     const englishTerm = trimmed.toLowerCase();
     const syriacTerm = normalizeSyriacForSearch(trimmed).toLowerCase();
 
-    const englishMatch = (hymn.titles || []).some(
-      (t) =>
-        t.language?.toLowerCase() === "english" &&
-        t.title?.toLowerCase().includes(englishTerm),
-    );
-    if (englishMatch) return true;
+    const textMatches = (value?: string) => {
+      if (!value) return false;
+      if (value.toLowerCase().includes(englishTerm)) return true;
+      return (
+        !!syriacTerm &&
+        normalizeSyriacForSearch(value).toLowerCase().includes(syriacTerm)
+      );
+    };
+
+    if ((hymn.titles || []).some((t) => textMatches(t.title))) return true;
+    if (textMatches(hymn.description)) return true;
 
     // Match resh qala names (both scripts, pointing-insensitive)
-    const reshQalaMatch = (hymn.reshQale || []).some((ref) => {
-      const names = [ref.displayName, ref.nameAsGiven].filter(
-        Boolean,
-      ) as string[];
-      return names.some((n) => {
-        if (n.toLowerCase().includes(englishTerm)) return true;
-        return (
-          !!syriacTerm &&
-          normalizeSyriacForSearch(n).toLowerCase().includes(syriacTerm)
-        );
-      });
-    });
-    if (reshQalaMatch) return true;
+    if (
+      (hymn.reshQale || []).some(
+        (ref) => textMatches(ref.displayName) || textMatches(ref.nameAsGiven),
+      )
+    ) {
+      return true;
+    }
 
     // Match Qale d'Udrane catalogue number, e.g. "qala 18" or "qala 18 variant 4"
     if (hymn.qaleDUdrane) {
@@ -166,16 +216,7 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
       if (label.includes(englishTerm)) return true;
     }
 
-    if (!syriacTerm) return false;
-
-    return (hymn.titles || []).some((t) => {
-      if (t.language?.toLowerCase() !== "syriac" || !t.title) return false;
-      // Prefer non-vocalized titles; also match vocalized after stripping pointing
-      // so pointed or unpointed queries both work.
-      return normalizeSyriacForSearch(t.title)
-        .toLowerCase()
-        .includes(syriacTerm);
-    });
+    return false;
   }, []);
 
   const filteredHymns = useMemo(() => {
@@ -185,6 +226,17 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
         !getApprovedRecordings(hymn).some(
           (recording) =>
             recording.church && selectedChurches.includes(recording.church),
+        )
+      ) {
+        return false;
+      }
+
+      if (
+        selectedImageChurches.length > 0 &&
+        !getHymnImageGroups(hymn).some(
+          (group) =>
+            group.churchName &&
+            selectedImageChurches.includes(group.churchName),
         )
       ) {
         return false;
@@ -223,6 +275,7 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
   }, [
     hymns,
     selectedChurches,
+    selectedImageChurches,
     selectedGenres,
     selectedSeasons,
     selectedHours,
@@ -302,7 +355,7 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
     });
   }, [filteredHymns, getTitleForAlphabet]);
 
-  // Calculate total recordings count
+  // Calculate total recordings and images in the current result set
   const totalRecordings = useMemo(() => {
     return sortedHymns.reduce(
       (total, hymn) =>
@@ -310,6 +363,36 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
       0,
     );
   }, [sortedHymns, selectedChurches]);
+
+  const totalImages = useMemo(() => {
+    return sortedHymns.reduce(
+      (total, hymn) =>
+        total + getVisibleImageCount(hymn, selectedImageChurches),
+      0,
+    );
+  }, [sortedHymns, selectedImageChurches]);
+
+  const activeFilterCount =
+    selectedChurches.length +
+    selectedImageChurches.length +
+    selectedGenres.length +
+    selectedSeasons.length +
+    selectedHours.length;
+
+  const hasActiveFilters = activeFilterCount > 0 || searchTerm.trim().length > 0;
+
+  const clearFacetFilters = () => {
+    setSelectedChurches([]);
+    setSelectedImageChurches([]);
+    setSelectedGenres([]);
+    setSelectedSeasons([]);
+    setSelectedHours([]);
+  };
+
+  const clearAllFilters = () => {
+    setSearchTerm("");
+    clearFacetFilters();
+  };
 
   // Helper function to get the first character for grouping
   const getFirstChar = (text: string): string => {
@@ -386,53 +469,34 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
     return { english: englishTitle, syriacVocalized, syriacNonVocalized };
   };
 
+  const toggleClassName =
+    "text-xs sm:text-sm whitespace-normal h-auto min-h-8 px-2.5 py-1";
+
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div className="flex-1">
-          <div className="flex items-center gap-4 flex-wrap">
-            <h1 className="text-3xl font-bold">Syriac Hymns & Prayers</h1>
-            <div className="flex items-center gap-2">
-              <Languages className="h-4 w-4 text-muted-foreground" />
-              <ToggleGroup
-                type="single"
-                value={alphabetOrder}
-                onValueChange={(value: "english" | "syriac") => {
-                  if (value) setAlphabetOrder(value);
-                }}
-              >
-                <ToggleGroupItem value="english" aria-label="English alphabet">
-                  English
-                </ToggleGroupItem>
-                <ToggleGroupItem value="syriac" aria-label="Syriac alphabet">
-                  Syriac
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </div>
-          </div>
-          <p className="text-muted-foreground mt-2">
-            Hymns with words and recordings from all four East Syriac Churches -
-            Syro Malabar Church, Chaldean Catholic Church, Assyrian Church of
-            the East, and Ancient Church of the East
-          </p>
-          <p className="text-muted-foreground mt-1">
-            {sortedHymns.length} {sortedHymns.length === 1 ? "hymn" : "hymns"} •{" "}
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-3xl font-bold">Syriac Hymns & Prayers</h1>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {sortedHymns.length} {sortedHymns.length === 1 ? "hymn" : "hymns"}
+            {" · "}
             {totalRecordings}{" "}
             {totalRecordings === 1 ? "recording" : "recordings"}
+            {" · "}
+            {totalImages} {totalImages === 1 ? "image" : "images"}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" size="sm">
             <Link href="/hymns/unidentified-recordings">
-              <HelpCircle className="h-4 w-4 mr-2" />
-              Unidentified Recordings
+              <HelpCircle className="h-4 w-4 mr-1.5" />
+              Unidentified
             </Link>
           </Button>
           {isAdmin && (
-            <Button asChild>
+            <Button asChild size="sm">
               <Link href="/hymns/new">
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4 mr-1.5" />
                 New Hymn
               </Link>
             </Button>
@@ -440,125 +504,212 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
         </div>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          type="search"
-          placeholder="Search by English or Syriac title..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10"
-          aria-label="Search hymns by English or Syriac title"
-          dir="auto"
-        />
-      </div>
-
-      {availableChurches.length > 0 && (
-        <Collapsible
-          open={filterOpen}
-          onOpenChange={setFilterOpen}
-          className="bg-muted/30 rounded-lg border"
-        >
-          <div className="flex items-center justify-between gap-3 p-3">
-            <CollapsibleTrigger className="flex flex-1 items-center gap-2 text-left cursor-pointer rounded-md hover:bg-muted/50 transition-colors">
-              <Church className="h-4 w-4 shrink-0 text-muted-foreground" />
-              <span className="text-sm font-medium">Filter by church</span>
-              {selectedChurches.length > 0 && (
-                <Badge variant="secondary" className="text-xs">
-                  {selectedChurches.length} selected
-                </Badge>
-              )}
-              {filterOpen ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground ml-auto" />
-              ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground ml-auto" />
-              )}
-            </CollapsibleTrigger>
-            {selectedChurches.length > 0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setSelectedChurches([])}
-                className="h-8 shrink-0 px-2 text-muted-foreground"
-              >
-                <X className="h-3.5 w-3.5 mr-1" />
-                Clear
-              </Button>
-            )}
+      <div className="space-y-2">
+        <div className="flex gap-2">
+          <div className="relative flex-1 min-w-0">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="search"
+              placeholder="Search titles and descriptions..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10"
+              aria-label="Search hymns by title or description"
+              dir="auto"
+            />
           </div>
-          <CollapsibleContent className="px-3 pb-3">
-            <ToggleGroup
-              type="multiple"
-              value={selectedChurches}
-              onValueChange={setSelectedChurches}
-              className="flex flex-wrap justify-start gap-2"
-            >
-              {availableChurches.map((church) => (
-                <ToggleGroupItem
-                  key={church}
-                  value={church}
-                  aria-label={`Filter by ${church}`}
-                  className="text-xs sm:text-sm whitespace-normal h-auto min-h-9 px-3 py-1.5"
+          <Button
+            type="button"
+            variant={filterOpen || activeFilterCount > 0 ? "default" : "outline"}
+            onClick={() => setFilterOpen((open) => !open)}
+            className="shrink-0"
+            aria-expanded={filterOpen}
+            aria-controls="hymn-filters"
+          >
+            <SlidersHorizontal className="h-4 w-4 mr-1.5" />
+            Filters
+            {activeFilterCount > 0 && (
+              <Badge
+                variant="secondary"
+                className="ml-1.5 h-5 min-w-5 px-1.5 text-xs"
+              >
+                {activeFilterCount}
+              </Badge>
+            )}
+          </Button>
+        </div>
+
+        {activeFilterCount > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {selectedChurches.map((church) => (
+              <Badge
+                key={`rec-${church}`}
+                variant="secondary"
+                className="gap-1 pr-1 font-normal"
+              >
+                Recording: {churchFilterLabel(church)}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedChurches((prev) =>
+                      prev.filter((item) => item !== church),
+                    )
+                  }
+                  className="rounded-sm p-0.5 hover:bg-muted"
+                  aria-label={`Remove ${church} recording filter`}
                 >
-                  {church}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </CollapsibleContent>
-        </Collapsible>
-      )}
-
-      {(genreOptions.length > 0 ||
-        seasonOptions.length > 0 ||
-        hourOptions.length > 0) && (
-        <Collapsible
-          open={moreFiltersOpen}
-          onOpenChange={setMoreFiltersOpen}
-          className="bg-muted/30 rounded-lg border"
-        >
-          <div className="flex items-center justify-between gap-3 p-3">
-            <CollapsibleTrigger className="flex flex-1 items-center gap-2 text-left cursor-pointer rounded-md hover:bg-muted/50 transition-colors">
-              <SlidersHorizontal className="h-4 w-4 shrink-0 text-muted-foreground" />
-              <span className="text-sm font-medium">
-                Filter by genre, season & hour
-              </span>
-              {selectedGenres.length +
-                selectedSeasons.length +
-                selectedHours.length >
-                0 && (
-                <Badge variant="secondary" className="text-xs">
-                  {selectedGenres.length +
-                    selectedSeasons.length +
-                    selectedHours.length}{" "}
-                  selected
-                </Badge>
-              )}
-              {moreFiltersOpen ? (
-                <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground ml-auto" />
-              ) : (
-                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground ml-auto" />
-              )}
-            </CollapsibleTrigger>
-            {selectedGenres.length +
-              selectedSeasons.length +
-              selectedHours.length >
-              0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setSelectedGenres([]);
-                  setSelectedSeasons([]);
-                  setSelectedHours([]);
-                }}
-                className="h-8 shrink-0 px-2 text-muted-foreground"
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            ))}
+            {selectedImageChurches.map((church) => (
+              <Badge
+                key={`img-${church}`}
+                variant="secondary"
+                className="gap-1 pr-1 font-normal"
               >
-                <X className="h-3.5 w-3.5 mr-1" />
-                Clear
-              </Button>
-            )}
+                Image: {churchFilterLabel(church)}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedImageChurches((prev) =>
+                      prev.filter((item) => item !== church),
+                    )
+                  }
+                  className="rounded-sm p-0.5 hover:bg-muted"
+                  aria-label={`Remove ${church} image filter`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            ))}
+            {selectedGenres.map((id) => (
+              <Badge
+                key={`genre-${id}`}
+                variant="secondary"
+                className="gap-1 pr-1 font-normal"
+              >
+                {getGenreLabel(id)}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedGenres((prev) => prev.filter((item) => item !== id))
+                  }
+                  className="rounded-sm p-0.5 hover:bg-muted"
+                  aria-label={`Remove ${getGenreLabel(id)} filter`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            ))}
+            {selectedSeasons.map((id) => (
+              <Badge
+                key={`season-${id}`}
+                variant="secondary"
+                className="gap-1 pr-1 font-normal"
+              >
+                {getSeasonLabel(id)}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedSeasons((prev) =>
+                      prev.filter((item) => item !== id),
+                    )
+                  }
+                  className="rounded-sm p-0.5 hover:bg-muted"
+                  aria-label={`Remove ${getSeasonLabel(id)} filter`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            ))}
+            {selectedHours.map((id) => (
+              <Badge
+                key={`hour-${id}`}
+                variant="secondary"
+                className="gap-1 pr-1 font-normal"
+              >
+                {getHourLabel(id)}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedHours((prev) => prev.filter((item) => item !== id))
+                  }
+                  className="rounded-sm p-0.5 hover:bg-muted"
+                  aria-label={`Remove ${getHourLabel(id)} filter`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </Badge>
+            ))}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={clearFacetFilters}
+              className="h-7 px-2 text-muted-foreground"
+            >
+              Clear all
+            </Button>
           </div>
-          <CollapsibleContent className="px-3 pb-3 space-y-4">
+        )}
+
+        {filterOpen && (
+          <div
+            id="hymn-filters"
+            className="rounded-lg border bg-muted/30 p-3 sm:p-4 space-y-4 max-h-[min(28rem,60vh)] overflow-y-auto"
+          >
+            {availableChurches.length > 0 && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <Church className="h-3.5 w-3.5" />
+                  Recordings by church
+                </div>
+                <ToggleGroup
+                  type="multiple"
+                  value={selectedChurches}
+                  onValueChange={setSelectedChurches}
+                  className="flex flex-wrap justify-start gap-1.5"
+                >
+                  {availableChurches.map((church) => (
+                    <ToggleGroupItem
+                      key={church}
+                      value={church}
+                      aria-label={`Show hymns with recordings from ${church}`}
+                      className={toggleClassName}
+                    >
+                      {churchFilterLabel(church)}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              </div>
+            )}
+
+            {availableImageChurches.length > 0 && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <ImageIcon className="h-3.5 w-3.5" />
+                  Images by church
+                </div>
+                <ToggleGroup
+                  type="multiple"
+                  value={selectedImageChurches}
+                  onValueChange={setSelectedImageChurches}
+                  className="flex flex-wrap justify-start gap-1.5"
+                >
+                  {availableImageChurches.map((church) => (
+                    <ToggleGroupItem
+                      key={church}
+                      value={church}
+                      aria-label={`Show hymns with images from ${church}`}
+                      className={toggleClassName}
+                    >
+                      {churchFilterLabel(church)}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              </div>
+            )}
+
             {genreOptions.length > 0 && (
               <div className="space-y-2">
                 <span className="text-xs font-medium text-muted-foreground">
@@ -568,13 +719,13 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
                   type="multiple"
                   value={selectedGenres}
                   onValueChange={setSelectedGenres}
-                  className="flex flex-wrap justify-start gap-2"
+                  className="flex flex-wrap justify-start gap-1.5"
                 >
                   {genreOptions.map((id) => (
                     <ToggleGroupItem
                       key={id}
                       value={id}
-                      className="text-xs sm:text-sm whitespace-normal h-auto min-h-9 px-3 py-1.5"
+                      className={toggleClassName}
                     >
                       {getGenreLabel(id)}
                     </ToggleGroupItem>
@@ -582,61 +733,87 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
                 </ToggleGroup>
               </div>
             )}
-            {seasonOptions.length > 0 && (
-              <div className="space-y-2">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Season
-                </span>
-                <ToggleGroup
-                  type="multiple"
-                  value={selectedSeasons}
-                  onValueChange={setSelectedSeasons}
-                  className="flex flex-wrap justify-start gap-2"
-                >
-                  {seasonOptions.map((s) => (
-                    <ToggleGroupItem
-                      key={s.id}
-                      value={s.id}
-                      className="text-xs sm:text-sm whitespace-normal h-auto min-h-9 px-3 py-1.5"
-                    >
-                      {getSeasonLabel(s.id)}
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-              </div>
-            )}
-            {hourOptions.length > 0 && (
-              <div className="space-y-2">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Office hour
-                </span>
-                <ToggleGroup
-                  type="multiple"
-                  value={selectedHours}
-                  onValueChange={setSelectedHours}
-                  className="flex flex-wrap justify-start gap-2"
-                >
-                  {hourOptions.map((h) => (
-                    <ToggleGroupItem
-                      key={h.id}
-                      value={h.id}
-                      className="text-xs sm:text-sm whitespace-normal h-auto min-h-9 px-3 py-1.5"
-                    >
-                      {getHourLabel(h.id)}
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-              </div>
-            )}
-          </CollapsibleContent>
-        </Collapsible>
-      )}
 
-      {/* Alphabetical Navigation */}
+            {(seasonOptions.length > 0 || hourOptions.length > 0) && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {seasonOptions.length > 0 && (
+                  <div className="space-y-2">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      Season
+                    </span>
+                    <ToggleGroup
+                      type="multiple"
+                      value={selectedSeasons}
+                      onValueChange={setSelectedSeasons}
+                      className="flex flex-wrap justify-start gap-1.5"
+                    >
+                      {seasonOptions.map((s) => (
+                        <ToggleGroupItem
+                          key={s.id}
+                          value={s.id}
+                          className={toggleClassName}
+                        >
+                          {getSeasonLabel(s.id)}
+                        </ToggleGroupItem>
+                      ))}
+                    </ToggleGroup>
+                  </div>
+                )}
+                {hourOptions.length > 0 && (
+                  <div className="space-y-2">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      Office hour
+                    </span>
+                    <ToggleGroup
+                      type="multiple"
+                      value={selectedHours}
+                      onValueChange={setSelectedHours}
+                      className="flex flex-wrap justify-start gap-1.5"
+                    >
+                      {hourOptions.map((h) => (
+                        <ToggleGroupItem
+                          key={h.id}
+                          value={h.id}
+                          className={toggleClassName}
+                        >
+                          {getHourLabel(h.id)}
+                        </ToggleGroupItem>
+                      ))}
+                    </ToggleGroup>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
       {sortedHymns.length > 0 && (
-        <div className="bg-muted/30 rounded-lg border p-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Languages className="h-4 w-4 text-muted-foreground" />
+            <ToggleGroup
+              type="single"
+              size="sm"
+              value={alphabetOrder}
+              onValueChange={(value: "english" | "syriac") => {
+                if (value) setAlphabetOrder(value);
+              }}
+            >
+              <ToggleGroupItem value="english" aria-label="English alphabet">
+                A–Z
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                value="syriac"
+                aria-label="Syriac alphabet"
+                className="font-['East_Syriac_Adiabene']"
+              >
+                ܐ–ܬ
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </div>
           <div
-            className="flex flex-wrap gap-1.5 justify-start"
+            className="flex flex-wrap gap-1 justify-start"
             dir={alphabetOrder === "syriac" ? "rtl" : "ltr"}
           >
             {(alphabetOrder === "english"
@@ -665,11 +842,11 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
                   disabled={!hasHymns}
                   className={`rounded transition-all ${
                     alphabetOrder === "syriac"
-                      ? "font-['East_Syriac_Adiabene'] font-normal text-xl min-w-[2.25rem] h-9 px-2"
-                      : "font-semibold text-sm min-w-[2rem] h-8 px-1.5"
+                      ? "font-['East_Syriac_Adiabene'] font-normal text-lg min-w-[1.75rem] h-8 px-1.5"
+                      : "font-semibold text-sm min-w-[1.6rem] h-7 px-1"
                   } ${
                     hasHymns
-                      ? "bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground hover:scale-105 cursor-pointer"
+                      ? "bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground cursor-pointer"
                       : "bg-transparent text-muted-foreground/30 cursor-not-allowed"
                   }`}
                   aria-label={`${
@@ -691,31 +868,18 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
             <Music className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
             <h3 className="text-lg font-semibold mb-2">No hymns found</h3>
             <p className="text-muted-foreground">
-              {searchTerm.trim()
-                ? "No hymns match your search"
-                : selectedChurches.length > 0 ||
-                    selectedGenres.length > 0 ||
-                    selectedSeasons.length > 0 ||
-                    selectedHours.length > 0
-                  ? "No hymns match the selected filters"
-                  : "No hymns have been added yet"}
+              {hasActiveFilters
+                ? searchTerm.trim()
+                  ? "No hymns match your search"
+                  : "No hymns match the selected filters"
+                : "No hymns have been added yet"}
             </p>
-            {(searchTerm.trim() ||
-              selectedChurches.length > 0 ||
-              selectedGenres.length > 0 ||
-              selectedSeasons.length > 0 ||
-              selectedHours.length > 0) && (
+            {hasActiveFilters && (
               <Button
                 variant="outline"
                 size="sm"
                 className="mt-4"
-                onClick={() => {
-                  setSearchTerm("");
-                  setSelectedChurches([]);
-                  setSelectedGenres([]);
-                  setSelectedSeasons([]);
-                  setSelectedHours([]);
-                }}
+                onClick={clearAllFilters}
               >
                 Clear filters
               </Button>
@@ -756,6 +920,10 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
                   const recordingCount = getVisibleRecordingCount(
                     hymn,
                     selectedChurches,
+                  );
+                  const imageCount = getVisibleImageCount(
+                    hymn,
+                    selectedImageChurches,
                   );
                   return (
                     <Link key={hymn.id} href={`/hymns/${hymn.id}`}>
@@ -898,6 +1066,12 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
                                   {recordingCount === 1
                                     ? "recording"
                                     : "recordings"}
+                                </span>
+                              )}
+                              {imageCount > 0 && (
+                                <span>
+                                  {imageCount}{" "}
+                                  {imageCount === 1 ? "image" : "images"}
                                 </span>
                               )}
                             </div>
