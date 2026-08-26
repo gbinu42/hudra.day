@@ -671,7 +671,7 @@ function SundaySapraSpecialCases() {
 function SyriacText({ children }: { children: ReactNode }) {
   return (
     <span
-      className="font-east-syriac-adiabene text-3xl text-slate-800 leading-none"
+      className="font-east-syriac-adiabene text-3xl text-slate-600 leading-none"
       dir="rtl"
       style={{ fontWeight: 400, fontSynthesis: "none" }}
     >
@@ -807,7 +807,7 @@ export default function QaleDonyathaDsahde() {
                 {/* Syriac text */}
                 <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-5">
                   <div
-                    className="flex flex-col gap-2 leading-snug font-east-syriac-adiabene text-3xl text-slate-800 text-justify"
+                    className="flex flex-col gap-2 leading-snug font-east-syriac-adiabene text-3xl text-slate-600 text-justify"
                     dir="rtl"
                     style={{ fontWeight: 400, fontSynthesis: "none" }}
                   >
@@ -823,7 +823,7 @@ export default function QaleDonyathaDsahde() {
                             </span>
                           </>
                         )}{" "}
-                        <span className="text-slate-800">{s.antiphon}</span>
+                        <span className="text-slate-600">{s.antiphon}</span>
                       </div>
                     ))}
                   </div>
@@ -875,7 +875,7 @@ export default function QaleDonyathaDsahde() {
                         {t.label}
                       </p>
                       {t.note && (
-                        <p className="text-xs text-gray-400 italic ml-3 mb-2">
+                        <p className="text-xs italic ml-3 mb-2 text-slate-600">
                           {t.note}
                         </p>
                       )}
@@ -884,7 +884,7 @@ export default function QaleDonyathaDsahde() {
                           {t.recordings.map((rec, i) => (
                             <div key={i}>
                               {(rec.hymnName || rec.performer) && (
-                                <p className="text-xs text-slate-500 m-0 mb-1">
+                                <p className="text-xs text-slate-600 m-0 mb-1">
                                   {rec.hymnName && (
                                     <span className="italic">
                                       {rec.hymnName}
@@ -907,13 +907,13 @@ export default function QaleDonyathaDsahde() {
                       ) : t.tunes ? (
                         <div className="ml-3 space-y-1">
                           {Array.from({ length: t.tunes }, (_, i) => (
-                            <p key={i} className="text-sm text-gray-400 italic">
+                            <p key={i} className="text-sm text-slate-600 italic">
                               Tune {i + 1} - Recording coming soon.
                             </p>
                           ))}
                         </div>
                       ) : (
-                        <p className="text-sm text-gray-400 italic ml-3">
+                        <p className="text-sm text-slate-600 italic ml-3">
                           Recording coming soon.
                         </p>
                       )}
@@ -921,12 +921,12 @@ export default function QaleDonyathaDsahde() {
                   ))}
                 </div>
                 {a.description && (
-                  <p className="font-[family-name:var(--font-lora)] text-sm text-gray-700 mt-3">
+                  <p className="font-[family-name:var(--font-lora)] text-sm text-slate-600 mt-3">
                     {a.description}
                   </p>
                 )}
                 {a.hudraLink && (
-                  <p className="text-xs text-gray-400 mt-2">
+                  <p className="text-xs text-slate-600 mt-2">
                     For more recordings, see the{" "}
                     <a
                       href={a.hudraLink}

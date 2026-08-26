@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import RecordingEmbed from "@/components/articles/RecordingEmbed";
 import {
   Accordion,
@@ -46,7 +45,7 @@ const Syr = ({
   className?: string;
 }) => (
   <span
-    className={`font-east-syriac-adiabene text-3xl text-slate-800 leading-none ${className}`}
+    className={`font-east-syriac-adiabene text-3xl text-slate-600 leading-none ${className}`}
     dir="rtl"
     style={{ fontWeight: 400, fontSynthesis: "none" }}
   >
@@ -2481,14 +2480,25 @@ function ReshQalaList({
             <span className="flex flex-col sm:flex-row sm:justify-between sm:items-start w-full gap-0.5 sm:gap-2">
               <span>
                 <span className="text-base font-semibold text-slate-800 block group-data-[state=open]/trigger:text-primary transition-colors">
-                  {r.num}. {r.name}
+                  {r.num}.{" "}
+                  {r.link ? (
+                    <Link
+                      href={r.link.startsWith("/") ? r.link : `/${r.link}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-primary hover:underline"
+                    >
+                      {r.name}
+                    </Link>
+                  ) : (
+                    r.name
+                  )}
                 </span>
                 <Mal className="text-sm text-slate-500 block mt-0.5">
                   {r.nameMal}
                 </Mal>
               </span>
               {r.nameSyr && (
-                <Syr className="!text-3xl text-slate-800 text-right self-end w-full sm:w-auto sm:shrink-0">
+                <Syr className="!text-3xl !text-slate-800 text-right self-end w-full sm:w-auto sm:shrink-0">
                   {r.nameSyr}
                 </Syr>
               )}
@@ -2501,7 +2511,7 @@ function ReshQalaList({
                   {r.syriacText.stanzas.map((stanza, si) => (
                     <div
                       key={si}
-                      className="leading-snug font-east-syriac-adiabene text-3xl text-slate-800"
+                      className="leading-snug font-east-syriac-adiabene text-3xl text-slate-600"
                       dir="rtl"
                       style={{ fontWeight: 400, fontSynthesis: "none" }}
                     >
@@ -2564,7 +2574,7 @@ function ReshQalaList({
               )}
               {r.alsoKnownAs && (
                 <div className="m-0">
-                  <span className="font-semibold text-slate-500">
+                  <span className="font-semibold text-slate-600">
                     Also known as:
                   </span>{" "}
                   {r.alsoKnownAs.map((aka, i) => (
@@ -2589,7 +2599,7 @@ function ReshQalaList({
               )}
               {r.malayalamCommonName && (
                 <p className="m-0">
-                  <span className="font-semibold text-slate-500">
+                  <span className="font-semibold text-slate-600">
                     Malayalam name:
                   </span>{" "}
                   <Mal>{r.malayalamCommonName.text}</Mal>
@@ -2600,7 +2610,7 @@ function ReshQalaList({
               )}
               {r.structure && (
                 <p className="m-0">
-                  <span className="font-semibold text-slate-500">
+                  <span className="font-semibold text-slate-600">
                     Structure:
                   </span>{" "}
                   {r.structure}
@@ -2608,7 +2618,7 @@ function ReshQalaList({
               )}
               {r.note && (
                 <p className="m-0">
-                  <span className="font-semibold text-slate-500">Note:</span>{" "}
+                  <span className="font-semibold text-slate-600">Note:</span>{" "}
                   {r.note}
                 </p>
               )}
@@ -2619,27 +2629,12 @@ function ReshQalaList({
               >
                 <AccordionItem value="recordings" className="border-none">
                   <AccordionTrigger className="py-1 items-center [&>span:first-child]:mt-0">
-                    <span className="flex w-full items-center gap-2 min-w-0">
-                      <span className="font-semibold text-slate-500 m-0 flex-1 text-left">
-                        Recordings
-                        {r.recordings && r.recordings.length > 0 && (
-                          <span className="text-xs text-slate-400 font-normal ml-1">
-                            ({r.recordings.length})
-                          </span>
-                        )}
-                      </span>
-                      {r.link && (
-                        <Link
-                          href={r.link.startsWith("/") ? r.link : `/${r.link}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          aria-label={`${r.name} on Hudra`}
-                          title="Hudra page"
-                          className="shrink-0 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </Link>
+                    <span className="font-semibold text-slate-600 m-0">
+                      Recordings
+                      {r.recordings && r.recordings.length > 0 && (
+                        <span className="text-xs text-slate-400 font-normal ml-1">
+                          ({r.recordings.length})
+                        </span>
                       )}
                     </span>
                   </AccordionTrigger>
@@ -2682,7 +2677,7 @@ function ReshQalaList({
                                 {group.items.map((rec, i) => (
                                   <div key={i}>
                                     {rec.performer && (
-                                      <p className="text-xs text-slate-500 m-0 mb-1.5">
+                                      <p className="text-xs text-slate-600 m-0 mb-1.5">
                                         {rec.performer}
                                       </p>
                                     )}
@@ -2709,7 +2704,7 @@ function ReshQalaList({
                           ))}
                         </div>
                       ) : (
-                        <p className="text-slate-400 italic text-xs m-0">
+                        <p className="text-slate-600 italic text-xs m-0">
                           Coming soon.
                         </p>
                       )}

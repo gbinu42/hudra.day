@@ -246,7 +246,7 @@ function HymnResourceLinks({ num }: { num: number }) {
 
 function segmentClass(color?: Segment["color"]): string {
   if (color === "red") return "text-red-700";
-  return "text-slate-800";
+  return "text-slate-600";
 }
 
 function formatSkippedNote(text: string): string {
@@ -289,7 +289,7 @@ function SyriacBlock({
       {segmentGroups.map((group, gi) => (
         <div
           key={gi}
-          className="leading-snug font-east-syriac-adiabene text-3xl text-slate-800 text-justify"
+          className="leading-snug font-east-syriac-adiabene text-3xl text-slate-600 text-justify"
           style={{ fontWeight: 400, fontSynthesis: "none" }}
         >
           {group.map((seg, i) => {
@@ -313,7 +313,7 @@ function SkippedNote({ text }: { text: string }) {
   return (
     <p
       dir="ltr"
-      className="text-sm italic text-muted-foreground m-0 text-right font-[family-name:var(--font-lora)]"
+      className="text-sm italic text-slate-600 m-0 text-right font-[family-name:var(--font-lora)]"
     >
       {formatSkippedNote(text)}
     </p>
@@ -1777,14 +1777,14 @@ export default function QambelMaranCD() {
                   {hymn.num}. {hymn.title}
                 </h3>
                 {HYMN_DESCRIPTIONS[hymn.num] && (
-                  <p className="text-sm text-muted-foreground mb-4 font-[family-name:var(--font-lora)] leading-relaxed">
+                  <p className="text-sm text-slate-600 mb-4 font-[family-name:var(--font-lora)] leading-relaxed">
                     {HYMN_DESCRIPTIONS[hymn.num]}
                   </p>
                 )}
                 <div className="ml-4 flex flex-col gap-4">
                   <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-5 space-y-4">
                     {hymn.blocks.length === 0 ? (
-                      <p className="text-sm italic text-muted-foreground m-0 font-[family-name:var(--font-lora)]">
+                      <p className="text-sm italic text-slate-600 m-0 font-[family-name:var(--font-lora)]">
                         Text to be added.
                       </p>
                     ) : (
