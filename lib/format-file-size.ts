@@ -105,13 +105,35 @@ export async function extractAudioFromVideoFile(file: File): Promise<File> {
   }
 
   const blob = await response.blob();
-  const contentDisposition = response.headers.get("Content-Disposition") || "";
-  const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
-  const filename =
-    filenameMatch?.[1] ||
-    `${file.name.replace(/\.[^/.]+$/, "")}.m4a`;
+  const contentType =
+    response.headers.get("Content-Type") || blob.type || "audio/mp4";
+  const extension = extensionFromContentType(contentType);
+  const filename = `${file.name.replace(/\.[^/.]+$/, "")}.${extension}`;
 
-  return new File([blob], filename, {
-    type: response.headers.get("Content-Type") || blob.type || "audio/mp4",
-  });
+  return new File([blob], filename, { type: contentType });
+}
+
+function extensionFromContentType(contentType: string): string {
+  const mime = contentType.split(";")[0].trim().toLowerCase();
+  switch (mime) {
+    case "audio/mp4":
+    case "audio/x-m4a":
+      return "m4a";
+    case "audio/mpeg":
+      return "mp3";
+    case "audio/opus":
+      return "opus";
+    case "audio/ogg":
+      return "ogg";
+    case "audio/flac":
+      return "flac";
+    case "audio/wav":
+    case "audio/wave":
+    case "audio/x-wav":
+      return "wav";
+    case "audio/x-matroska":
+      return "mka";
+    default:
+      return "m4a";
+  }
 }

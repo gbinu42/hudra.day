@@ -3,6 +3,7 @@ import { spawn } from "child_process";
 import { writeFile, unlink, readFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
+import { contentDispositionAttachment } from "@/lib/content-disposition";
 
 function probeAudioCodec(inputPath: string): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -144,11 +145,13 @@ export async function POST(request: NextRequest) {
     const audioBuffer = await readFile(outputPath);
 
     const originalName = file.name.replace(/\.[^/.]+$/, "");
-    return new NextResponse(audioBuffer, {
+    return new NextResponse(new Uint8Array(audioBuffer), {
       status: 200,
       headers: {
         "Content-Type": mimeType,
-        "Content-Disposition": `attachment; filename="${originalName}.${extension}"`,
+        "Content-Disposition": contentDispositionAttachment(
+          `${originalName}.${extension}`
+        ),
         "X-Original-Size": buffer.length.toString(),
         "X-Extracted-Size": audioBuffer.length.toString(),
         "X-Audio-Codec": codec,

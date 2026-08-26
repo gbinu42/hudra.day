@@ -3,6 +3,7 @@ import { spawn } from "child_process";
 import { writeFile, unlink, readFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
+import { contentDispositionAttachment } from "@/lib/content-disposition";
 
 export async function POST(request: NextRequest) {
   // Only allow in development/local environment
@@ -150,11 +151,11 @@ export async function POST(request: NextRequest) {
       // File is already at or below target bitrate, just return it as-is
       await unlink(inputPath);
       
-      return new NextResponse(buffer, {
+      return new NextResponse(new Uint8Array(buffer), {
         status: 200,
         headers: {
-          "Content-Type": mimeTypes[fileExtension] || 'audio/mpeg',
-          "Content-Disposition": `attachment; filename="${file.name}"`,
+          "Content-Type": mimeTypes[fileExtension] || "audio/mpeg",
+          "Content-Disposition": contentDispositionAttachment(file.name),
           "X-Original-Size": buffer.length.toString(),
           "X-Compressed-Size": buffer.length.toString(),
           "X-Skipped-Reason": `Already compressed (${Math.round(probeResult.bitrate)}kbps <= ${targetBitrateNum}kbps)`,
@@ -214,11 +215,13 @@ export async function POST(request: NextRequest) {
     
     // Return the compressed file
     const originalName = file.name.replace(/\.[^/.]+$/, "");
-    return new NextResponse(compressedBuffer, {
+    return new NextResponse(new Uint8Array(compressedBuffer), {
       status: 200,
       headers: {
         "Content-Type": mimeType,
-        "Content-Disposition": `attachment; filename="${originalName}_compressed.${fileExtension}"`,
+        "Content-Disposition": contentDispositionAttachment(
+          `${originalName}_compressed.${fileExtension}`
+        ),
         "X-Original-Size": buffer.length.toString(),
         "X-Compressed-Size": compressedBuffer.length.toString(),
       },
