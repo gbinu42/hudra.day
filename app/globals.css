@@ -72,6 +72,26 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "East Syriac Mosul";
+  src:
+    url("/fonts/EastSyriacMosul-Regular.woff2") format("woff2"),
+    url("/fonts/EastSyriacMosul-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "East Syriac Mosul Joined";
+  src:
+    url("/fonts/EastSyriacMosulJoined-Regular.woff2") format("woff2"),
+    url("/fonts/EastSyriacMosulJoined-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -291,6 +311,30 @@
 
   .font-idiqlat {
     font-family: "Idiqlat", serif;
+    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
+      "mark" 1, "mkmk" 1;
+    font-variant-ligatures: common-ligatures contextual;
+    text-rendering: optimizeLegibility;
+    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
+      "locl" 1, "mark" 1, "mkmk" 1;
+    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
+      "mark" 1, "mkmk" 1;
+  }
+
+  .font-east-syriac-mosul {
+    font-family: "East Syriac Mosul", serif;
+    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
+      "mark" 1, "mkmk" 1;
+    font-variant-ligatures: common-ligatures contextual;
+    text-rendering: optimizeLegibility;
+    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
+      "locl" 1, "mark" 1, "mkmk" 1;
+    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
+      "mark" 1, "mkmk" 1;
+  }
+
+  .font-east-syriac-mosul-joined {
+    font-family: "East Syriac Mosul Joined", serif;
     font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
       "mark" 1, "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;

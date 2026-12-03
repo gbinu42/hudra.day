@@ -15,6 +15,33 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "east-syriac-mosul",
+    title: "East Syriac Mosul: A Font Based on the Mosul Peshitta",
+    subtitle: "How the font was made, with a free download",
+    date: "2026-12-04",
+    author: "Binu George",
+    description:
+      "A free East Syriac font based on the type that the Dominican Fathers of Mosul used for their edition of the Syriac Bible (1887-1891). The article explains how it was made, and you can try it and download it there.",
+    keywords: [
+      "East Syriac Mosul",
+      "East Syriac font",
+      "Syriac font",
+      "Madnhaya",
+      "Mosul Peshitta",
+      "Mosul Bible",
+      "Dominican Press Mosul",
+      "Abraham Shekwana",
+      "Alqosh",
+      "Syriac typography",
+      "Syriac calligraphy",
+      "Peshitta",
+      "Chaldean",
+    ],
+    image: "/images/mosul/word.jpg",
+    imageAlt:
+      "The Syriac word meltha (Word) in the Mosul print of 1891 and in the font East Syriac Mosul",
+  },
+  {
     slug: "ephrem-bede-recordings",
     title: "List of Hymns in the Recordings by Archbishop Mar Ephrem Bede",
     subtitle:
