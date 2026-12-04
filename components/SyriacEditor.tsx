@@ -49,6 +49,8 @@ const fonts = [
     name: "East Syriac Malankara Classical",
     value: "East Syriac Malankara Classical",
   },
+  { name: "East Syriac Mosul", value: "East Syriac Mosul" },
+  { name: "East Syriac Mosul Joined", value: "East Syriac Mosul Joined" },
   { name: "Karshon", value: "Karshon" },
   { name: "East Syriac Ctesiphon", value: "East Syriac Ctesiphon" },
   { name: "Estrangela Edessa", value: "Estrangelo Edessa" },
@@ -834,7 +836,7 @@ export default function SyriacEditor({
                 value={isFontMixed ? "mixed" : currentFont}
                 onValueChange={handleFontChange}
               >
-                <SelectTrigger className="w-44">
+                <SelectTrigger className="w-56">
                   <SelectValue
                     placeholder={isFontMixed ? "Mixed Fonts" : "Select font"}
                   />

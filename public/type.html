@@ -100,6 +100,20 @@
         font-style: normal;
         font-display: swap;
       }
+      @font-face {
+        font-family: "EastSyriacMosul";
+        src: url("fonts/EastSyriacMosul-Regular.woff2") format("woff2");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "EastSyriacMosulJoined";
+        src: url("fonts/EastSyriacMosulJoined-Regular.woff2") format("woff2");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
       :root {
         --font-size: 36px;
         --container-padding: 15px;
@@ -2415,6 +2429,8 @@
           <option value="EastSyriacMalankaraClassical">
             East Syriac Malankara Classical
           </option>
+          <option value="EastSyriacMosul">East Syriac Mosul</option>
+          <option value="EastSyriacMosulJoined">East Syriac Mosul Joined</option>
         </select>
       </div>
       <div class="setting-group">
@@ -3903,6 +3919,10 @@
                         ? "malankara-font"
                         : currentFont === "EastSyriacMalankaraClassical"
                         ? "malankara-classical-font"
+                        : currentFont === "EastSyriacMosul"
+                        ? "mosul-font"
+                        : currentFont === "EastSyriacMosulJoined"
+                        ? "mosul-joined-font"
                         : "adiabene-font"
                     );
 
@@ -3926,6 +3946,24 @@
                         src: url('fonts/EastSyriacMalankaraClassical.ttf?v=2') format('truetype');
                         font-weight: normal;
                         font-style: normal;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosul';
+                        src: url('fonts/EastSyriacMosul-Regular.woff2') format('woff2');
+                        font-weight: normal;
+                        font-style: normal;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosulJoined';
+                        src: url('fonts/EastSyriacMosulJoined-Regular.woff2') format('woff2');
+                        font-weight: normal;
+                        font-style: normal;
+                      }
+                      .mosul-font {
+                        font-family: 'EastSyriacMosul' !important;
+                      }
+                      .mosul-joined-font {
+                        font-family: 'EastSyriacMosulJoined' !important;
                       }
                       .malankara-font {
                         font-family: 'EastSyriacMalankara' !important;
@@ -4216,6 +4254,10 @@
                         ? "malankara-font"
                         : currentFont === "EastSyriacMalankaraClassical"
                         ? "malankara-classical-font"
+                        : currentFont === "EastSyriacMosul"
+                        ? "mosul-font"
+                        : currentFont === "EastSyriacMosulJoined"
+                        ? "mosul-joined-font"
                         : "adiabene-font"
                     );
 
@@ -4239,6 +4281,24 @@
                         src: url('fonts/EastSyriacMalankaraClassical.ttf?v=2') format('truetype');
                         font-weight: normal;
                         font-style: normal;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosul';
+                        src: url('fonts/EastSyriacMosul-Regular.woff2') format('woff2');
+                        font-weight: normal;
+                        font-style: normal;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosulJoined';
+                        src: url('fonts/EastSyriacMosulJoined-Regular.woff2') format('woff2');
+                        font-weight: normal;
+                        font-style: normal;
+                      }
+                      .mosul-font {
+                        font-family: 'EastSyriacMosul' !important;
+                      }
+                      .mosul-joined-font {
+                        font-family: 'EastSyriacMosulJoined' !important;
                       }
                       .malankara-font {
                         font-family: 'EastSyriacMalankara' !important;
@@ -4331,6 +4391,8 @@
             document.body.classList.remove(
               "malankara-font",
               "malankara-classical-font",
+              "mosul-font",
+              "mosul-joined-font",
               "adiabene-font"
             );
 
@@ -4339,6 +4401,10 @@
               document.body.classList.add("malankara-font");
             } else if (fontName === "EastSyriacMalankaraClassical") {
               document.body.classList.add("malankara-classical-font");
+            } else if (fontName === "EastSyriacMosul") {
+              document.body.classList.add("mosul-font");
+            } else if (fontName === "EastSyriacMosulJoined") {
+              document.body.classList.add("mosul-joined-font");
             } else {
               document.body.classList.add("adiabene-font");
             }
