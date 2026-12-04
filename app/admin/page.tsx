@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, Users, Music, Disc, Music2 } from "lucide-react";
+import { Flag, MessageSquare, Users, Music, Disc, Music2 } from "lucide-react";
 
 export default function AdminPage() {
   return (
@@ -58,6 +58,23 @@ export default function AdminPage() {
                   <Button className="w-full">
                     Manage Comments
                   </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Flag className="h-5 w-5" />
+                  Reported Mistakes
+                </CardTitle>
+                <CardDescription>
+                  Mistakes that readers found in the Peshitta
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Link href="/admin/reports">
+                  <Button className="w-full">View Reports</Button>
                 </Link>
               </CardContent>
             </Card>

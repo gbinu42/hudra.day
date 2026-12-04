@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Navbar from "@/components/Navbar";
+import Link from "next/link";
+import { peshittaOfBook } from "@/lib/peshitta";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { usePermissions } from "@/lib/rbac";
 import { bookService, pageService } from "@/lib/firebase-services";
@@ -2095,6 +2097,18 @@ export default function BookViewer({
                       >
                         {book.description}
                       </p>
+                      {peshittaOfBook[book.id] && (
+                        <p className="mt-1 text-sm text-slate-700 leading-relaxed">
+                          {peshittaOfBook[book.id]!.text}{" "}
+                          <Link
+                            href={peshittaOfBook[book.id]!.href}
+                            className="text-primary hover:underline"
+                          >
+                            {peshittaOfBook[book.id]!.link}
+                          </Link>
+                          .
+                        </p>
+                      )}
                     </div>
                   )}
 

@@ -41,6 +41,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/peshitta"
+                  className="hover:text-white transition-colors"
+                >
+                  Peshitta
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/hymns"
                   className="hover:text-white transition-colors"
                 >

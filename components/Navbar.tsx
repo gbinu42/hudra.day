@@ -43,7 +43,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
               >
                 Home
               </NavigationMenuLink>
@@ -51,7 +51,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/#mission"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
               >
                 Mission
               </NavigationMenuLink>
@@ -59,7 +59,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/#churches"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
               >
                 Churches
               </NavigationMenuLink>
@@ -67,7 +67,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/books"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
               >
                 Books
               </NavigationMenuLink>
@@ -75,15 +75,23 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/hymns"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
               >
                 Hymns
               </NavigationMenuLink>
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuLink
+                href="/peshitta"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+              >
+                Peshitta
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink
                 href="/articles"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
               >
                 Articles
               </NavigationMenuLink>
@@ -91,7 +99,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/type"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors focus:text-primary focus:outline-none"
               >
                 East Syriac Editor
               </NavigationMenuLink>
@@ -99,7 +107,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink
                 href="/learn"
-                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-semibold bg-primary text-white hover:bg-primary/90 transition-colors focus:outline-none rounded-full"
+                className="group inline-flex h-10 w-max items-center justify-center rounded-md px-1.5 xl:px-4 py-2 text-sm font-semibold bg-primary text-white hover:bg-primary/90 transition-colors focus:outline-none rounded-full"
               >
                 🎓 Learn Syriac
               </NavigationMenuLink>
@@ -192,6 +200,12 @@ export default function Navbar() {
                 className="text-lg font-medium text-primary hover:text-primary/80 transition-colors"
               >
                 Hymns
+              </Link>
+              <Link
+                href="/peshitta"
+                className="text-lg font-medium text-primary hover:text-primary/80 transition-colors"
+              >
+                Peshitta
               </Link>
               <Link
                 href="/articles"

@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,6 +10,7 @@ import { BookOpen, Globe, Edit3, Church, Scroll, FileText } from "lucide-react";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import HomeFeature from "@/components/peshitta/HomeFeature";
 
 export default function HomePage() {
   return (
@@ -58,6 +57,12 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center mt-8">
               <Button size="lg" className="text-lg px-8" asChild>
+                <Link href="/peshitta">
+                  <BookOpen className="mr-2 h-5 w-5" />
+                  Read the Peshitta
+                </Link>
+              </Button>
+              <Button size="lg" className="text-lg px-8" asChild>
                 <Link href="/books">
                   <BookOpen className="mr-2 h-5 w-5" />
                   Browse Books
@@ -91,8 +96,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <HomeFeature />
+
       {/* Mission Section */}
-      <section id="mission" className="py-20 px-4 lg:px-8 bg-white">
+      <section id="mission" className="py-20 px-4 lg:px-8 bg-slate-50">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Mission</h2>
@@ -152,7 +159,7 @@ export default function HomePage() {
       </section>
 
       {/* Quick Access Section */}
-      <section id="quick-access" className="py-20 px-4 lg:px-8 bg-slate-50">
+      <section id="quick-access" className="py-20 px-4 lg:px-8 bg-white">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -244,7 +251,7 @@ export default function HomePage() {
       </section>
 
       {/* Churches Section */}
-      <section id="churches" className="py-20 px-4 lg:px-8 bg-white">
+      <section id="churches" className="py-20 px-4 lg:px-8 bg-slate-50">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -318,7 +325,7 @@ export default function HomePage() {
       </section>
 
       {/* Online Syriac Editor Section */}
-      <section id="editor" className="py-20 px-4 lg:px-8 bg-slate-50">
+      <section id="editor" className="py-20 px-4 lg:px-8 bg-white">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>

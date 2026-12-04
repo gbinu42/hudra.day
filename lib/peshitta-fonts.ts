@@ -1,0 +1,136 @@
+/** The texts of the reader: Mosul Peshitta, Mani Kathanar (Andumalil), the same modernised, Koonammakkal */
+export type Column = "s" | "a" | "m" | "k";
+
+interface ReaderFont {
+  id: string;
+  name: string;
+  className: string;
+  /** Evens out the fonts, so that the letters stay about as large in each */
+  scale: number;
+  /** Comes with the reader's device, not with the site: offered only where it is found */
+  local?: string;
+  /** The text as this font can show it */
+  adapt?: (text: string) => string;
+}
+
+const SYRIAC: ReaderFont[] = [
+  {
+    id: "mosul",
+    name: "Mosul",
+    className: "font-east-syriac-mosul",
+    scale: 1,
+  },
+  {
+    id: "mosul-joined",
+    name: "Mosul, joined",
+    className: "font-east-syriac-mosul-joined",
+    scale: 1,
+  },
+  {
+    id: "adiabene",
+    name: "Adiabene",
+    className: "font-east-syriac-adiabene",
+    scale: 1.45,
+  },
+  {
+    id: "ctesiphon",
+    name: "Ctesiphon",
+    className: "font-east-syriac-ctesiphon",
+    scale: 1.35,
+  },
+  {
+    id: "malankara",
+    name: "Malankara",
+    className: "font-east-syriac-malankara",
+    scale: 1.5,
+  },
+  {
+    id: "malankara-classical",
+    name: "Malankara Classical",
+    className: "font-east-syriac-malankara-classical",
+    scale: 1.5,
+  },
+  { id: "idiqlat", name: "Idiqlat", className: "font-idiqlat", scale: 1.1 },
+  {
+    id: "edessa",
+    name: "Estrangela Edessa",
+    className: "font-estrangelo-edessa",
+    scale: 1.45,
+  },
+  {
+    id: "qenneshrin",
+    name: "Estrangela Qenneshrin",
+    className: "font-estrangelo-qenneshrin",
+    scale: 1.25,
+  },
+];
+
+/** Malayalam MN cannot place the dot reph, nor ൿ before a vowel sign: ർ and ക instead */
+const modernLetters = (text: string) =>
+  text.replace(/ൎ/g, "ർ").replace(/ൿ(?=[ാ-ൌൗ])/g, "ക");
+
+const MALAYALAM: ReaderFont[] = [
+  {
+    id: "rachana",
+    name: "Rachana",
+    className: "font-['Rachana']",
+    scale: 1.25,
+  },
+  {
+    id: "meera",
+    name: "Meera",
+    className: "font-['Meera']",
+    scale: 1.25,
+  },
+  {
+    id: "dyuthi",
+    name: "Dyuthi",
+    className: "font-['Dyuthi']",
+    scale: 1.18,
+  },
+  {
+    id: "anjali",
+    name: "Anjali Old Lipi",
+    className: "font-['Anjali_Old_Lipi']",
+    scale: 1.07,
+  },
+  {
+    id: "malayalam-mn",
+    name: "Malayalam MN",
+    className: "font-['Malayalam_MN','Noto_Sans_Malayalam']",
+    scale: 1.2,
+    local: "Malayalam MN",
+    adapt: modernLetters,
+  },
+  {
+    id: "manjari",
+    name: "Manjari",
+    className: "font-['Manjari']",
+    scale: 1.12,
+  },
+  {
+    id: "noto",
+    name: "Noto Sans",
+    className: "font-['Noto_Sans_Malayalam']",
+    scale: 1,
+  },
+];
+
+export const readerFonts: Record<Column, ReaderFont[]> = {
+  s: SYRIAC,
+  a: MALAYALAM,
+  m: MALAYALAM,
+  k: MALAYALAM,
+};
+
+export const DEFAULT_FONTS: Record<Column, string> = {
+  s: "mosul",
+  a: "rachana",
+  m: "noto",
+  k: "noto",
+};
+
+/** The chosen font; the default one if the choice is no longer offered */
+export const readerFont = (column: Column, id: string): ReaderFont =>
+  readerFonts[column].find((f) => f.id === id) ??
+  readerFonts[column].find((f) => f.id === DEFAULT_FONTS[column])!;

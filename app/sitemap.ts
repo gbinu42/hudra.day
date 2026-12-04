@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { articles } from "@/lib/articles";
+import { chapterPath, peshittaChapters } from "@/lib/peshitta";
 import { bookService } from "@/lib/firebase-services";
 import { hymnService } from "@/lib/hymn-services";
 import {
@@ -99,6 +100,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
+  // Peshitta routes
+  const peshittaRoutes: MetadataRoute.Sitemap = [
+    createSitemapEntry(`${baseUrl}/peshitta`, {
+      changeFrequency: "monthly",
+      priority: 0.9,
+    }),
+    ...peshittaChapters.map(({ book, chapter }) =>
+      createSitemapEntry(`${baseUrl}${chapterPath(book.slug, chapter)}`, {
+        changeFrequency: "monthly",
+        priority: 0.6,
+      }),
+    ),
+  ];
+
   // Texts routes - removed from sitemap per user request
 
   // Merge all sitemaps
@@ -110,6 +125,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     hymnDetailRoutes,
     personsRoutes,
     articlesRoutes,
+    peshittaRoutes,
   );
 
   // Deduplicate and log stats

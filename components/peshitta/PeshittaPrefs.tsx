@@ -1,0 +1,144 @@
+"use client";
+
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import type { NameLang } from "@/lib/peshitta";
+import { DEFAULT_FONTS, type Column } from "@/lib/peshitta-fonts";
+import { cn } from "@/lib/utils";
+
+interface Prefs {
+  lang: NameLang;
+  andumalil: boolean;
+  modern: boolean;
+  koonammakkal: boolean;
+  /** Size of each text, as an index in SIZES */
+  sizes: Record<Column, number>;
+  /** Size of the list of books, as an index in SIZES */
+  list: number;
+  /** Font of each text, by its id */
+  fonts: Record<Column, string>;
+}
+
+export const SIZES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
+
+const KEY = "peshitta-prefs";
+const DEFAULT_SIZES: Record<Column, number> = { s: 2, a: 2, m: 2, k: 2 };
+const DEFAULTS: Prefs = {
+  lang: "en",
+  andumalil: true,
+  modern: true,
+  koonammakkal: true,
+  sizes: DEFAULT_SIZES,
+  list: 2,
+  fonts: DEFAULT_FONTS,
+};
+
+/** What changes, or how it follows from the choices so far */
+type Change = Partial<Prefs> | ((prefs: Prefs) => Partial<Prefs>);
+
+const PrefsContext = createContext<{
+  prefs: Prefs;
+  setPrefs: (change: Change) => void;
+}>({ prefs: DEFAULTS, setPrefs: () => {} });
+
+export const usePeshittaPrefs = () => useContext(PrefsContext);
+
+/** Keeps the reader's choices while going from chapter to chapter, and in this browser */
+export function PeshittaPrefsProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const [prefs, set] = useState(DEFAULTS);
+  // quick clicks one after another build on each other
+  const latest = useRef(DEFAULTS);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+      const next = {
+        ...DEFAULTS,
+        ...saved,
+        sizes: { ...DEFAULT_SIZES, ...saved.sizes },
+        fonts: { ...DEFAULT_FONTS, ...saved.fonts },
+      };
+      if (!["syr", "en", "ml"].includes(next.lang)) next.lang = DEFAULTS.lang;
+      for (const c of ["s", "a", "m", "k"] as const)
+        if (!SIZES[next.sizes[c]]) next.sizes[c] = DEFAULT_SIZES[c];
+      if (!SIZES[next.list]) next.list = DEFAULTS.list;
+      latest.current = next;
+      set(next);
+    } catch {
+      // no storage: the defaults stay
+    }
+  }, []);
+
+  const setPrefs = (change: Change) => {
+    const before = latest.current;
+    const next = {
+      ...before,
+      ...(typeof change === "function" ? change(before) : change),
+    };
+    latest.current = next;
+    set(next);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {
+      // no storage: the choice holds until the page is left
+    }
+  };
+
+  return <PrefsContext value={{ prefs, setPrefs }}>{children}</PrefsContext>;
+}
+
+/** Font for names and numbers in the chosen script */
+export const nameFont: Record<NameLang, string> = {
+  syr: "font-east-syriac-mosul",
+  en: "",
+  ml: "font-['Noto_Sans_Malayalam']",
+};
+
+/** lang attribute for names and numbers */
+export const nameLangCode: Record<NameLang, string> = {
+  syr: "syc",
+  en: "en",
+  ml: "ml",
+};
+
+const CHOICES: { lang: NameLang; label: string; className: string }[] = [
+  { lang: "syr", label: "ܣܘܪܝܝܐ", className: cn(nameFont.syr, "text-lg") },
+  { lang: "en", label: "English", className: "text-sm" },
+  { lang: "ml", label: "മലയാളം", className: cn(nameFont.ml, "text-sm") },
+];
+
+export function NameLangSwitch() {
+  const { prefs, setPrefs } = usePeshittaPrefs();
+  return (
+    <div
+      role="group"
+      aria-label="Language of book names and chapter numbers"
+      title="Language of book names and chapter numbers"
+      className="inline-flex h-9 items-stretch rounded-lg border border-gray-200 bg-white p-0.5"
+    >
+      <span className="hidden items-center pl-2.5 pr-1 text-sm text-muted-foreground sm:flex">
+        Names
+      </span>
+      {CHOICES.map((c) => (
+        <button
+          key={c.lang}
+          type="button"
+          lang={nameLangCode[c.lang]}
+          aria-pressed={prefs.lang === c.lang}
+          onClick={() => setPrefs({ lang: c.lang })}
+          className={cn(
+            "flex items-center rounded-md px-3 leading-none text-gray-600 transition-colors hover:text-primary",
+            "focus-visible:outline-2 focus-visible:outline-primary",
+            c.className,
+            prefs.lang === c.lang && "bg-primary/10 text-primary",
+          )}
+        >
+          {c.label}
+        </button>
+      ))}
+    </div>
+  );
+}

@@ -63,6 +63,46 @@
 }
 
 @font-face {
+  font-family: "Rachana";
+  src: url("/fonts/Rachana-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Meera";
+  src: url("/fonts/Meera-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Dyuthi";
+  src: url("/fonts/Dyuthi-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anjali Old Lipi";
+  src: url("/fonts/AnjaliOldLipi-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manjari";
+  src: url("/fonts/Manjari-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Idiqlat";
   src:
     url("/fonts/Idiqlat-Regular.woff2") format("woff2"),

@@ -13,6 +13,7 @@ import { bookService } from "@/lib/firebase-services";
 import { Book, BookStatus } from "@/lib/types/book";
 import { Calendar, User, Tag, BookOpen } from "lucide-react";
 import Image from "next/image";
+import { peshittaOfBook } from "@/lib/peshitta";
 import { useAuth } from "@/lib/hooks/useAuth";
 
 export default function BooksList() {
@@ -260,6 +261,12 @@ export default function BooksList() {
                     }}
                   >
                     {book.description}
+                    {peshittaOfBook[book.id] && (
+                      <span className="mt-1 block">
+                        {peshittaOfBook[book.id]!.text}{" "}
+                        {peshittaOfBook[book.id]!.link}.
+                      </span>
+                    )}
                   </p>
                   {book.tags && book.tags.length > 0 && (
                     <div className="flex items-center gap-1 flex-wrap pt-1">
