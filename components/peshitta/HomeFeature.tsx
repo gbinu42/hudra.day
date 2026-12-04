@@ -21,8 +21,8 @@ export default function HomeFeature() {
   const rows = getChapterRows("john", 1).slice(0, 3);
   const malayalam = readerFont("a", "");
   return (
-    <section id="peshitta" className="bg-white px-4 py-20 lg:px-8">
-      <div className="container mx-auto grid items-center gap-12 lg:grid-cols-2">
+    <section id="peshitta" className="bg-white px-4 py-16 lg:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-6">
           <h2 className="space-y-2 text-center lg:text-left">
             <span
@@ -32,7 +32,7 @@ export default function HomeFeature() {
             >
               {peshittaTitle.syr}
             </span>
-            <span className="block text-2xl font-bold sm:text-4xl">
+            <span className="block text-2xl font-semibold sm:text-3xl">
               {peshittaTitle.en}
             </span>
             <span lang="ml" className="block text-xl text-muted-foreground">
@@ -58,9 +58,9 @@ export default function HomeFeature() {
               </Link>
             ))}
           </div>
-          <Button size="lg" className="px-8 text-lg" asChild>
+          <Button size="lg" className="px-6 text-base" asChild>
             <Link href="/peshitta">
-              <BookOpen className="mr-2 h-5 w-5" />
+              <BookOpen aria-hidden />
               Read the New Testament
             </Link>
           </Button>
@@ -68,7 +68,7 @@ export default function HomeFeature() {
         <Link
           href={chapterPath("john", 1)}
           aria-label={peshittaName(getPeshittaBook("john")!, "en", 1)}
-          className="block rounded-xl border border-gray-200 bg-white p-6 text-black shadow-lg transition-shadow hover:border-primary/30 hover:shadow-xl sm:p-8"
+          className="block rounded-xl border border-gray-200 bg-white p-6 text-black shadow-sm transition hover:border-primary/30 hover:shadow-md sm:p-8"
         >
           <div
             lang="syc"
