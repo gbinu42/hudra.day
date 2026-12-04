@@ -1,33 +1,23 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import BookList from "@/components/peshitta/BookList";
 import { bareSyriac, peshittaTitle } from "@/lib/peshitta";
+import {
+  bibleJsonLd,
+  biblePreview,
+  peshittaMetadata,
+} from "@/lib/peshitta-seo";
 
 const title = `${peshittaTitle.en} | ${bareSyriac(peshittaTitle.syr)} | ${peshittaTitle.ml}`;
 const description =
-  "The New Testament in Syriac from the Mosul edition of the Peshitta (1891), with the Malayalam translation of Mani Kathanar (Fr. Emmanuel Andumalil) beside it.";
+  "Read the whole New Testament of the Mosul Peshitta (1891) online, in East Syriac script with all its vowels, with the Malayalam translation of Mani Kathanar (1940) beside it.";
 
-export const metadata: Metadata = {
+export const metadata = peshittaMetadata({
   title,
   description,
-  keywords: [
-    "Peshitta",
-    "Mosul Peshitta",
-    "Syriac New Testament",
-    "East Syriac Bible",
-    "Malayalam Peshitta",
-    "Mani Kathanar",
-    "Andumalil",
-  ],
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    url: "https://hudra.day/peshitta",
-    images: ["https://hudra.day/images/sliwa.png"],
-  },
-  alternates: { canonical: "https://hudra.day/peshitta" },
-};
+  path: "/peshitta",
+  image: biblePreview,
+  keywords: ["Mosul Bible", "Andumalil"],
+});
 
 export const dynamic = "force-static";
 
@@ -36,6 +26,10 @@ const link = "text-primary hover:underline";
 export default function PeshittaPage() {
   return (
     <main className="container mx-auto max-w-5xl px-4 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: bibleJsonLd(description) }}
+      />
       <BookList />
       <section className="mx-auto mt-14 max-w-3xl space-y-4 border-t border-gray-200 pt-8 leading-relaxed text-gray-700">
         <h2 className="text-xl text-foreground">About</h2>
@@ -54,7 +48,7 @@ export default function PeshittaPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong className="font-medium text-foreground">
-              Mani Kathanar.
+              Mani Kathanar (1940).
             </strong>{" "}
             Fr. Emmanuel Andumalil TOCD (died 1941), known as Mani Kathanar,
             translated the New Testament from the Peshitta. It was printed at

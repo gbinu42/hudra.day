@@ -9,6 +9,11 @@ import {
   peshittaName,
 } from "@/lib/peshitta";
 import { getChapterRows } from "@/lib/peshitta-data";
+import {
+  chapterJsonLd,
+  bookPreview,
+  peshittaMetadata,
+} from "@/lib/peshitta-seo";
 
 type Props = { params: Promise<{ book: string; chapter: string }> };
 
@@ -26,21 +31,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { book: slug, chapter } = await params;
   const book = getPeshittaBook(slug);
   if (!book) return {};
-  const title = `${peshittaName(book, "en", +chapter)} - Mosul Peshitta`;
-  const description = `${book.en}, chapter ${chapter}, in Syriac from the Mosul Peshitta, with Malayalam translation. ${bareSyriac(book.syr)}, ${book.ml}.`;
-  const url = `https://hudra.day${chapterPath(slug, +chapter)}`;
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      url,
-      images: ["https://hudra.day/images/sliwa.png"],
-    },
-    alternates: { canonical: url },
-  };
+  const name = peshittaName(book, "en", +chapter);
+  const syriac = bareSyriac(peshittaName(book, "syr", +chapter));
+  const malayalam = peshittaName(book, "ml", +chapter);
+  return peshittaMetadata({
+    title: `${name} - Mosul Peshitta`,
+    description: `${name} in Syriac from the Mosul Peshitta, with all its vowels, and in Malayalam beside it. ${syriac}, ${malayalam}.`,
+    path: chapterPath(slug, +chapter),
+    image: bookPreview(book),
+    keywords: [
+      `${book.en} ${chapter}`,
+      `${book.en} Peshitta`,
+      `${book.en} in Syriac`,
+      bareSyriac(book.syr),
+      book.ml,
+    ],
+  });
 }
 
 export default async function PeshittaChapterPage({ params }: Props) {
@@ -50,6 +56,10 @@ export default async function PeshittaChapterPage({ params }: Props) {
   if (!rows) notFound();
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: chapterJsonLd(book, +chapter) }}
+      />
       <ChapterReader slug={slug} chapter={+chapter} rows={rows} />
       <p className="mx-auto max-w-3xl px-4 pb-10 text-center text-xs leading-relaxed text-muted-foreground">
         Syriac: Peshitta of the Dominican Fathers, Mosul, 1891, with the

@@ -5,7 +5,11 @@ import { Button } from "@/components/ui/button";
 import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export default function ScrollToTopButton() {
+export default function ScrollToTopButton({
+  className,
+}: {
+  className?: string;
+}) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -18,7 +22,8 @@ export default function ScrollToTopButton() {
       }
     };
 
-    window.addEventListener("scroll", toggleVisibility);
+    toggleVisibility();
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", toggleVisibility);
@@ -28,7 +33,9 @@ export default function ScrollToTopButton() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   };
 
@@ -40,7 +47,8 @@ export default function ScrollToTopButton() {
         "fixed bottom-20 right-4 z-50 rounded-full shadow-lg transition-all duration-300",
         isVisible
           ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-2 pointer-events-none"
+          : "invisible opacity-0 translate-y-2 pointer-events-none",
+        className,
       )}
       aria-label="Scroll to top"
     >
@@ -48,4 +56,3 @@ export default function ScrollToTopButton() {
     </Button>
   );
 }
-

@@ -22,6 +22,7 @@ import {
   type VerseText,
 } from "@/lib/peshitta";
 import { readerFont, readerFonts, type Column } from "@/lib/peshitta-fonts";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { cn } from "@/lib/utils";
 import {
   NameLangSwitch,
@@ -34,7 +35,7 @@ import { ReportDialog, ReportSelection, type Mistake } from "./ReportMistake";
 
 const COLUMNS = {
   s: { title: "Mosul Peshitta", lang: "syc" },
-  a: { title: "Mani Kathanar", lang: "ml" },
+  a: { title: "Mani Kathanar (1940)", lang: "ml" },
   m: { title: "Mani Kathanar, modern", lang: "ml" },
   k: { title: "Koonammakkal", lang: "ml" },
 } as const;
@@ -286,7 +287,7 @@ export default function ChapterReader({
             </SelectContent>
           </Select>
           <NameLangSwitch />
-          {toggle("Mani Kathanar", "andumalil")}
+          {toggle(COLUMNS.a.title, "andumalil")}
           {hasM && toggle("Mani Kathanar, modern", "modern")}
           {hasK && toggle("Koonammakkal", "koonammakkal")}
         </div>
@@ -365,7 +366,7 @@ export default function ChapterReader({
                 id={`v${first}`}
                 dir="rtl"
                 className={cn(
-                  "grid scroll-mt-20 md:scroll-mt-[calc(4rem+var(--bar)+var(--heads))] gap-x-10 gap-y-2 border-b border-gray-200 py-4 last:border-0 target:bg-amber-50",
+                  "grid scroll-mt-20 md:scroll-mt-[calc(4rem+var(--bar)+var(--heads))] gap-x-10 gap-y-2 max-md:gap-y-4 border-b border-gray-200 py-4 last:border-0 target:bg-amber-50",
                   gridClass,
                 )}
               >
@@ -380,7 +381,7 @@ export default function ChapterReader({
                       "text-[calc(var(--size)*var(--font-scale))] text-black",
                       c === "s"
                         ? "leading-[calc(var(--size)*1.75)] [--size:calc(1.5rem*var(--scale))] md:[--size:calc(1.75rem*var(--scale))]"
-                        : "leading-[calc(var(--size)*1.8)] [--size:calc(1.0625rem*var(--scale))]",
+                        : "leading-[calc(var(--size)*1.8)] [--size:calc(0.95rem*var(--scale))] md:[--size:calc(1.0625rem*var(--scale))]",
                     )}
                     style={
                       {
@@ -393,7 +394,7 @@ export default function ChapterReader({
                       <div
                         lang="en"
                         className={cn(
-                          "font-[system-ui] text-xs leading-normal text-muted-foreground",
+                          "mb-2 font-[system-ui] text-xs leading-normal text-muted-foreground",
                           columns.length > 3 ? "xl:hidden" : "md:hidden",
                         )}
                       >
@@ -442,6 +443,7 @@ export default function ChapterReader({
         </nav>
       </div>
 
+      <ScrollToTopButton className="bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-30 size-11 md:hidden" />
       <ReportSelection
         find={(verse) => {
           const [c, from, to] = verse.dataset.verse!.split(" ");
