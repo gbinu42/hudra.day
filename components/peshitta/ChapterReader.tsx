@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, ChevronLeft, ChevronRight, Home } from "lucide-react";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Home,
+  UnfoldVertical,
+} from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -27,6 +33,7 @@ import { cn } from "@/lib/utils";
 import {
   NameLangSwitch,
   SIZES,
+  SYRIAC_LINES,
   nameFont,
   nameLangCode,
   usePeshittaPrefs,
@@ -168,6 +175,29 @@ export default function ChapterReader({
               {f.name}
             </SelectItem>
           ))}
+      </SelectContent>
+    </Select>
+  );
+
+  const lineSelect = (
+    <Select
+      value={String(prefs.syriacLine)}
+      onValueChange={(v) => setPrefs({ syriacLine: Number(v) })}
+    >
+      <SelectTrigger
+        size="sm"
+        aria-label={`Line spacing of ${COLUMNS.s.title}: ${SYRIAC_LINES[prefs.syriacLine].name}`}
+        title="Line spacing"
+        className="gap-1 bg-white px-2 text-gray-600"
+      >
+        <UnfoldVertical className="size-4 text-gray-600" />
+      </SelectTrigger>
+      <SelectContent>
+        {SYRIAC_LINES.map((l, i) => (
+          <SelectItem key={l.name} value={String(i)}>
+            {l.name}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );
@@ -348,6 +378,7 @@ export default function ChapterReader({
                 {COLUMNS[c].title}
                 <div className="ml-auto flex items-center gap-1.5">
                   {fontSelect(c)}
+                  {c === "s" && lineSelect}
                   <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
                     {resize(c, -1)}
                     {resize(c, 1)}
@@ -380,13 +411,14 @@ export default function ChapterReader({
                       readerFont(c, prefs.fonts[c]).className,
                       "text-[calc(var(--size)*var(--font-scale))] text-black",
                       c === "s"
-                        ? "leading-[calc(var(--size)*1.75)] [--size:calc(1.5rem*var(--scale))] md:[--size:calc(1.75rem*var(--scale))]"
+                        ? "leading-[calc(var(--size)*var(--line))] [--size:calc(1.5rem*var(--scale))] md:[--size:calc(1.75rem*var(--scale))]"
                         : "leading-[calc(var(--size)*1.8)] [--size:calc(0.95rem*var(--scale))] md:[--size:calc(1.0625rem*var(--scale))]",
                     )}
                     style={
                       {
                         "--scale": SIZES[prefs.sizes[c]],
                         "--font-scale": readerFont(c, prefs.fonts[c]).scale,
+                        "--line": SYRIAC_LINES[prefs.syriacLine].height,
                       } as React.CSSProperties
                     }
                   >

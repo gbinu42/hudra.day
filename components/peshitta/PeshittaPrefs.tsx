@@ -16,9 +16,20 @@ interface Prefs {
   list: number;
   /** Font of each text, by its id */
   fonts: Record<Column, string>;
+  /** Line spacing of the Syriac text, as an index in SYRIAC_LINES */
+  syriacLine: number;
 }
 
 export const SIZES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
+
+/** Line spacing of the Syriac text, as a multiple of its size */
+export const SYRIAC_LINES = [
+  { name: "Tight", height: 1.5 },
+  { name: "Normal", height: 1.75 },
+  { name: "Wide", height: 2 },
+  { name: "Wider", height: 2.3 },
+  { name: "Widest", height: 2.6 },
+];
 
 const KEY = "peshitta-prefs";
 const DEFAULT_SIZES: Record<Column, number> = { s: 2, a: 2, m: 2, k: 2 };
@@ -30,6 +41,7 @@ const DEFAULTS: Prefs = {
   sizes: DEFAULT_SIZES,
   list: 2,
   fonts: DEFAULT_FONTS,
+  syriacLine: 1,
 };
 
 /** What changes, or how it follows from the choices so far */
@@ -65,6 +77,7 @@ export function PeshittaPrefsProvider({
       for (const c of ["s", "a", "m", "k"] as const)
         if (!SIZES[next.sizes[c]]) next.sizes[c] = DEFAULT_SIZES[c];
       if (!SIZES[next.list]) next.list = DEFAULTS.list;
+      if (!SYRIAC_LINES[next.syriacLine]) next.syriacLine = DEFAULTS.syriacLine;
       latest.current = next;
       set(next);
     } catch {
