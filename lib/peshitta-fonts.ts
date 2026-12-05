@@ -65,9 +65,12 @@ const SYRIAC: ReaderFont[] = [
   },
 ];
 
+/** The dot reph of the 1940 print as today's chillu: ൎ becomes ർ */
+const dotless = (text: string) => text.replace(/ൎ/g, "ർ");
+
 /** Malayalam MN cannot place the dot reph, nor ൿ before a vowel sign: ർ and ക instead */
 const modernLetters = (text: string) =>
-  text.replace(/ൎ/g, "ർ").replace(/ൿ(?=[ാ-ൌൗ])/g, "ക");
+  dotless(text).replace(/ൿ(?=[ാ-ൌൗ])/g, "ക");
 
 const MALAYALAM: ReaderFont[] = [
   {
@@ -116,9 +119,23 @@ const MALAYALAM: ReaderFont[] = [
   },
 ];
 
+/**
+ * Mani Kathanar (1940) has the dot reph: each font with it, as printed, and dotless, named with ർ.
+ * Short names, so that the head of the column stays on one line
+ */
+const MALAYALAM_1940: ReaderFont[] = MALAYALAM.flatMap((f) => {
+  const name = f.id === "anjali" ? "Anjali" : f.name;
+  return f.adapt
+    ? [f]
+    : [
+        { ...f, name },
+        { ...f, id: `${f.id}-dotless`, name: `${name} ർ`, adapt: dotless },
+      ];
+});
+
 export const readerFonts: Record<Column, ReaderFont[]> = {
   s: SYRIAC,
-  a: MALAYALAM,
+  a: MALAYALAM_1940,
   m: MALAYALAM,
   k: MALAYALAM,
 };
