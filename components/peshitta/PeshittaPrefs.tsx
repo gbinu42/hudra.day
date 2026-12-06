@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { NameLang } from "@/lib/peshitta";
 import { DEFAULT_FONTS, type Column } from "@/lib/peshitta-fonts";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,8 @@ interface Prefs {
   fonts: Record<Column, string>;
   /** Line spacing of the Syriac text, as an index in SYRIAC_LINES */
   syriacLine: number;
+  /** Reading mode: no menus, no space between the verses */
+  reading: boolean;
 }
 
 export const SIZES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
@@ -42,6 +45,7 @@ const DEFAULTS: Prefs = {
   list: 2,
   fonts: DEFAULT_FONTS,
   syriacLine: 1,
+  reading: false,
 };
 
 /** What changes, or how it follows from the choices so far */
@@ -101,6 +105,13 @@ export function PeshittaPrefsProvider({
   };
 
   return <PrefsContext value={{ prefs, setPrefs }}>{children}</PrefsContext>;
+}
+
+/** Shows its children except on a chapter read in reading mode */
+export function HideWhenReading({ children }: { children: React.ReactNode }) {
+  const { prefs } = usePeshittaPrefs();
+  const chapter = usePathname().split("/").filter(Boolean).length === 3;
+  return prefs.reading && chapter ? null : children;
 }
 
 /** Font for names and numbers in the chosen script */

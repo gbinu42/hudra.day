@@ -1,6 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { PeshittaPrefsProvider } from "@/components/peshitta/PeshittaPrefs";
+import {
+  HideWhenReading,
+  PeshittaPrefsProvider,
+} from "@/components/peshitta/PeshittaPrefs";
 
 export default function PeshittaLayout({
   children,
@@ -9,8 +12,12 @@ export default function PeshittaLayout({
 }) {
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar />
-      <PeshittaPrefsProvider>{children}</PeshittaPrefsProvider>
+      <PeshittaPrefsProvider>
+        <HideWhenReading>
+          <Navbar />
+        </HideWhenReading>
+        {children}
+      </PeshittaPrefsProvider>
       <Footer />
     </div>
   );

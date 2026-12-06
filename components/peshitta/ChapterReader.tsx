@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  BookOpen,
   Check,
   ChevronLeft,
   ChevronRight,
   Home,
   UnfoldVertical,
+  X,
 } from "lucide-react";
 import {
   Select,
@@ -58,7 +60,16 @@ export default function ChapterReader({
 }) {
   const router = useRouter();
   const { prefs, setPrefs } = usePeshittaPrefs();
-  const { lang } = prefs;
+  const { lang, reading } = prefs;
+
+  // Escape leaves reading mode
+  useEffect(() => {
+    if (!reading) return;
+    const leave = (e: KeyboardEvent) =>
+      e.key === "Escape" && setPrefs({ reading: false });
+    addEventListener("keydown", leave);
+    return () => removeEventListener("keydown", leave);
+  }, [reading, setPrefs]);
 
   // fonts of the device that the site can use
   const [found, setFound] = useState<string[]>([]);
@@ -114,6 +125,17 @@ export default function ChapterReader({
       columns.length > 3
         ? cn("xl:before:-right-4 xl:before:block", i % 2 && "md:before:block")
         : "md:before:block",
+    );
+  // In reading mode the Syriac stands one verse to a line, without gaps; the number of a verse opens the translations chosen in the toolbar under it (all there are, if none is chosen)
+  const chosen = columns.filter((c) => c !== "s");
+  const translations: Column[] = chosen.length
+    ? chosen
+    : (["a", "m", "k"] as const).filter((c) => rows.some((r) => r[c]));
+  const [open, setOpen] = useState<number[]>([]);
+  useEffect(() => setOpen([]), [slug, chapter]);
+  const toggleOpen = (first: number) =>
+    setOpen((o) =>
+      o.includes(first) ? o.filter((f) => f !== first) : [...o, first],
     );
   // without a translation beside it, every verse stands for itself
   const shown: VerseRow[] =
@@ -222,6 +244,35 @@ export default function ChapterReader({
     );
   };
 
+  // room for what stays at the top when going to a verse
+  const scrollMargin = reading
+    ? "scroll-mt-2"
+    : "scroll-mt-20 md:scroll-mt-[calc(4rem+var(--bar)+var(--heads))]";
+
+  // a column of text: its language, font, size and line spacing
+  const cell = (c: Column, i: number) => ({
+    lang: COLUMNS[c].lang,
+    dir: c === "s" ? "rtl" : "ltr",
+    className: cn(
+      lineClass(i),
+      readerFont(c, prefs.fonts[c]).className,
+      "text-[calc(var(--size)*var(--font-scale))] text-black",
+      c === "s"
+        ? "leading-[calc(var(--size)*var(--line))] [--size:calc(1.5rem*var(--scale))] md:[--size:calc(1.75rem*var(--scale))]"
+        : cn(
+            "[--size:calc(0.95rem*var(--scale))] md:[--size:calc(1.0625rem*var(--scale))]",
+            reading
+              ? "leading-[calc(var(--size)*1.6)]"
+              : "leading-[calc(var(--size)*1.8)]",
+          ),
+    ),
+    style: {
+      "--scale": SIZES[prefs.sizes[c]],
+      "--font-scale": readerFont(c, prefs.fonts[c]).scale,
+      "--line": SYRIAC_LINES[prefs.syriacLine].height,
+    } as React.CSSProperties,
+  });
+
   const verseMistake = (c: Column, from: number, to: number) => ({
     path: `${chapterPath(slug, chapter)}#v${from}`,
     place: `${book.en} ${chapter}:${from}${to > from ? `-${to}` : ""}, ${COLUMNS[c].title}`,
@@ -241,7 +292,7 @@ export default function ChapterReader({
         key={from}
         data-verse={`${column} ${from} ${to}`}
         id={column === "s" && from !== first ? `v${from}` : undefined}
-        className="scroll-mt-20 md:scroll-mt-[calc(4rem+var(--bar)+var(--heads))]"
+        className={scrollMargin}
       >
         {/* Syriac letters in the Syriac text, 1, 2, 3 in the translations */}
         <button
@@ -269,7 +320,10 @@ export default function ChapterReader({
     <div ref={page} className="[--bar:3.5rem] [--heads:3.5rem]">
       <div
         ref={bar}
-        className="z-40 border-b border-gray-200 bg-white/95 backdrop-blur md:sticky md:top-16"
+        className={cn(
+          "z-40 border-b border-gray-200 bg-white/95 backdrop-blur md:sticky md:top-16",
+          reading && "hidden",
+        )}
       >
         <div className="container mx-auto flex flex-wrap items-center justify-center gap-2 px-4 py-2.5">
           <Link
@@ -320,15 +374,31 @@ export default function ChapterReader({
           {toggle(COLUMNS.a.title, "andumalil")}
           {hasM && toggle("Mani Kathanar, modern", "modern")}
           {hasK && toggle("Koonammakkal", "koonammakkal")}
+          <button
+            type="button"
+            onClick={() => {
+              setPrefs({ reading: true });
+              scrollTo({ top: 0 });
+            }}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-600 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <BookOpen className="h-4 w-4" aria-hidden />
+            Reading mode
+          </button>
         </div>
       </div>
 
       <div
         className={cn(
-          "mx-auto px-4 py-10",
-          ["max-w-3xl", "max-w-6xl", "max-w-[90rem]", "max-w-[110rem]"][
-            columns.length - 1
-          ],
+          "mx-auto px-4",
+          reading
+            ? "max-w-3xl py-4"
+            : [
+                "max-w-3xl py-10",
+                "max-w-6xl py-10",
+                "max-w-[90rem] py-10",
+                "max-w-[110rem] py-10",
+              ][columns.length - 1],
         )}
       >
         <h1
@@ -338,6 +408,7 @@ export default function ChapterReader({
             "text-center text-foreground",
             nameClass,
             lang === "syr" ? "text-5xl leading-snug" : "text-3xl",
+            reading && "mb-4",
           )}
         >
           {lang === "en" && book.translit ? (
@@ -351,17 +422,28 @@ export default function ChapterReader({
             name(peshittaChapters[at])
           )}
         </h1>
-        <p className="mb-8 mt-3 text-center text-sm text-muted-foreground">
+        <p
+          className={cn(
+            "mb-8 mt-3 text-center text-sm text-muted-foreground",
+            reading && "hidden",
+          )}
+        >
           Found a mistake? Select the words, or tap the number of the verse.
         </p>
 
-        <div className="rounded-xl border border-gray-200 bg-white px-4 py-2 shadow-sm sm:px-8">
+        <div
+          className={cn(
+            "rounded-xl border border-gray-200 bg-white px-4 shadow-sm sm:px-8",
+            reading ? "py-3" : "py-2",
+          )}
+        >
           <div
             ref={heads}
             dir="rtl"
             className={cn(
               "-mx-4 grid gap-x-10 gap-y-2 rounded-t-xl border-b border-gray-200 bg-white px-4 py-3 text-sm text-muted-foreground sm:-mx-8 sm:px-8",
               "md:sticky md:top-[calc(4rem+var(--bar))] md:z-30",
+              reading && "hidden",
               gridClass,
             )}
           >
@@ -387,58 +469,112 @@ export default function ChapterReader({
               </div>
             ))}
           </div>
-          {shown.map((row) => {
-            const first = Math.min(
-              ...Object.values(row).map((l: VerseText[]) => l[0][0]),
-            );
-            return (
-              <div
-                key={first}
-                id={`v${first}`}
-                dir="rtl"
-                className={cn(
-                  "grid scroll-mt-20 md:scroll-mt-[calc(4rem+var(--bar)+var(--heads))] gap-x-10 gap-y-2 max-md:gap-y-4 border-b border-gray-200 py-4 last:border-0 target:bg-amber-50",
-                  gridClass,
-                )}
-              >
-                {columns.map((c, i) => (
-                  <div
-                    key={c}
-                    lang={COLUMNS[c].lang}
-                    dir={c === "s" ? "rtl" : "ltr"}
-                    className={cn(
-                      lineClass(i),
-                      readerFont(c, prefs.fonts[c]).className,
-                      "text-[calc(var(--size)*var(--font-scale))] text-black",
-                      c === "s"
-                        ? "leading-[calc(var(--size)*var(--line))] [--size:calc(1.5rem*var(--scale))] md:[--size:calc(1.75rem*var(--scale))]"
-                        : "leading-[calc(var(--size)*1.8)] [--size:calc(0.95rem*var(--scale))] md:[--size:calc(1.0625rem*var(--scale))]",
-                    )}
-                    style={
-                      {
-                        "--scale": SIZES[prefs.sizes[c]],
-                        "--font-scale": readerFont(c, prefs.fonts[c]).scale,
-                        "--line": SYRIAC_LINES[prefs.syriacLine].height,
-                      } as React.CSSProperties
+          {reading ? (
+            <div
+              {...cell("s", 0)}
+              className={cn(cell("s", 0).className, "py-1")}
+            >
+              {rows.map((row) => {
+                const first = Math.min(
+                  ...Object.values(row).map((l: VerseText[]) => l[0][0]),
+                );
+                const isOpen = open.includes(first);
+                const number = (from: number, to: number) => (
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-label={`${from}, ${isOpen ? "hide" : "show"} the translation`}
+                    title={
+                      isOpen ? "Hide the translation" : "Show the translation"
                     }
+                    onClick={() => toggleOpen(first)}
+                    className={cn(
+                      "relative me-1.5 cursor-pointer select-none rounded text-[0.85em] after:absolute after:-inset-x-2 after:-inset-y-1 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary",
+                      isOpen ? "text-primary" : "text-primary/70",
+                    )}
                   >
-                    {columns.length > 2 && c !== "s" && (
+                    {formatNumber(from, "syr")}
+                    {to > from && `-${formatNumber(to, "syr")}`}:
+                  </button>
+                );
+                return (
+                  <Fragment key={first}>
+                    {row.s ? (
+                      row.s.map(([from, to, text]) => (
+                        <p
+                          key={from}
+                          id={`v${from}`}
+                          data-verse={`s ${from} ${to}`}
+                          className={cn(scrollMargin, "target:bg-amber-50")}
+                        >
+                          {number(from, to)}
+                          {readerFont("s", prefs.fonts.s).adapt?.(text) ?? text}
+                        </p>
+                      ))
+                    ) : (
+                      // a verse that is not in the Syriac (Acts 8:37)
+                      <p id={`v${first}`}>{number(first, first)}</p>
+                    )}
+                    {isOpen && (
                       <div
-                        lang="en"
-                        className={cn(
-                          "mb-2 font-[system-ui] text-xs leading-normal text-muted-foreground",
-                          columns.length > 3 ? "xl:hidden" : "md:hidden",
-                        )}
+                        dir="ltr"
+                        className="my-1.5 space-y-2 rounded-md border-s-2 border-primary/30 bg-gray-50 px-3 py-2"
                       >
-                        {COLUMNS[c].title}
+                        {translations.map((c) => (
+                          <div key={c} {...cell(c, 0)}>
+                            {translations.length > 1 && (
+                              <div
+                                lang="en"
+                                className="font-[system-ui] text-xs leading-normal text-muted-foreground"
+                              >
+                                {COLUMNS[c].title}
+                              </div>
+                            )}
+                            {verses(row[c], c, first)}
+                          </div>
+                        ))}
                       </div>
                     )}
-                    {verses(row[c], c, first)}
-                  </div>
-                ))}
-              </div>
-            );
-          })}
+                  </Fragment>
+                );
+              })}
+            </div>
+          ) : (
+            shown.map((row) => {
+              const first = Math.min(
+                ...Object.values(row).map((l: VerseText[]) => l[0][0]),
+              );
+              return (
+                <div
+                  key={first}
+                  id={`v${first}`}
+                  dir="rtl"
+                  className={cn(
+                    "grid gap-x-10 gap-y-2 border-b border-gray-200 py-4 target:bg-amber-50 last:border-0 max-md:gap-y-4",
+                    scrollMargin,
+                    gridClass,
+                  )}
+                >
+                  {columns.map((c, i) => (
+                    <div key={c} {...cell(c, i)}>
+                      {columns.length > 2 && c !== "s" && (
+                        <div
+                          lang="en"
+                          className={cn(
+                            "mb-2 font-[system-ui] text-xs leading-normal text-muted-foreground",
+                            columns.length > 3 ? "xl:hidden" : "md:hidden",
+                          )}
+                        >
+                          {COLUMNS[c].title}
+                        </div>
+                      )}
+                      {verses(row[c], c, first)}
+                    </div>
+                  ))}
+                </div>
+              );
+            })
+          )}
         </div>
 
         <nav
@@ -475,6 +611,17 @@ export default function ChapterReader({
         </nav>
       </div>
 
+      {reading && (
+        <button
+          type="button"
+          onClick={() => setPrefs({ reading: false })}
+          title="Leave reading mode (Esc)"
+          className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-4 z-50 inline-flex h-11 md:left-auto md:right-4 items-center gap-1.5 rounded-full border border-gray-200 bg-white/90 px-4 text-sm text-gray-600 shadow-lg backdrop-blur transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <X className="h-4 w-4" aria-hidden />
+          Leave reading mode
+        </button>
+      )}
       <ScrollToTopButton className="bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-30 size-11 md:hidden" />
       <ReportSelection
         find={(verse) => {
