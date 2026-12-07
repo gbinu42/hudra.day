@@ -391,12 +391,12 @@ export default function ChapterReader({
           reading ? "max-w-3xl py-4" : "max-w-3xl py-10",
         )}
       >
-        {/* in reading mode the title stands where its script begins (on the right in Syriac), the settings of the Syriac on the other side */}
+        {/* in reading mode the title stands where its script begins (on the right in Syriac), the settings of the Syriac on the other side; on phones both are centred, the settings below */}
         <div
           dir={reading && lang === "syr" ? "rtl" : undefined}
           className={cn(
             reading &&
-              "mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2",
+              "mb-4 flex flex-col items-center gap-2 sm:flex-row sm:justify-between sm:gap-x-4",
           )}
         >
           <h1
@@ -404,9 +404,15 @@ export default function ChapterReader({
             dir={lang === "syr" ? "rtl" : "ltr"}
             className={cn(
               "text-foreground",
-              reading ? "text-start" : "text-center",
+              reading ? "text-center sm:text-start" : "text-center",
               nameClass,
-              lang === "syr" ? "text-5xl leading-snug" : "text-3xl",
+              lang === "syr"
+                ? reading
+                  ? "text-3xl leading-snug"
+                  : "text-5xl leading-snug"
+                : reading
+                  ? "text-xl"
+                  : "text-3xl",
             )}
           >
             {lang === "en" && book.translit ? (
@@ -421,7 +427,10 @@ export default function ChapterReader({
             )}
           </h1>
           {reading && (
-            <div dir="ltr" className="flex items-center gap-1.5">
+            <div
+              dir="ltr"
+              className="flex flex-wrap items-center justify-center gap-1.5"
+            >
               {fontSelect("s")}
               {lineSelect}
               <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">

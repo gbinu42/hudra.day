@@ -22,7 +22,7 @@ interface Prefs {
   syriacLine: number;
   /** Reading mode: no menus, no space between the verses */
   reading: boolean;
-  /** 2 since Mani Kathanar (1940) is shown dotless by default */
+  /** 2 while Mani Kathanar (1940) was shown dotless by default (7 December 2026), 3 since it is Rachana with the dot again */
   version: number;
 }
 
@@ -50,7 +50,7 @@ const DEFAULTS: Prefs = {
   fonts: DEFAULT_FONTS,
   syriacLine: 1,
   reading: false,
-  version: 2,
+  version: 3,
 };
 
 /** What changes, or how it follows from the choices so far */
@@ -82,8 +82,8 @@ export function PeshittaPrefsProvider({
         sizes: { ...DEFAULT_SIZES, ...saved.sizes },
         fonts: { ...DEFAULT_FONTS, ...saved.fonts },
       };
-      // every change stored all the fonts, so Rachana with the dot was stored where nobody chose it
-      if (saved.version !== 2 && next.fonts.a === "rachana")
+      // every change stored all the fonts, so the dotless Rachana of version 2 was stored where nobody chose it
+      if (saved.version === 2 && next.fonts.a === "rachana-dotless")
         next.fonts.a = DEFAULT_FONTS.a;
       next.version = DEFAULTS.version;
       if (!["syr", "en", "ml"].includes(next.lang)) next.lang = DEFAULTS.lang;

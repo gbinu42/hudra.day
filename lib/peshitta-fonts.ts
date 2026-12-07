@@ -154,7 +154,7 @@ export const readerFonts: Record<Column, ReaderFont[]> = {
 
 export const DEFAULT_FONTS: Record<Column, string> = {
   s: "mosul",
-  a: "rachana-dotless",
+  a: "rachana",
   m: "noto",
   k: "noto",
   u: "noto-serif",
