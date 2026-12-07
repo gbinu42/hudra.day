@@ -71,7 +71,7 @@ export default function PeshittaPage() {
               Mani Kathanar, modern.
             </strong>{" "}
             The same translation of the four Gospels in today&apos;s Malayalam,
-            with Syriac words such as ആലാഹാ and മറ്‌യാ.
+            with the proper nouns corrected to reflect the Syriac.
           </li>
           <li>
             <strong className="font-medium text-foreground">
@@ -82,16 +82,16 @@ export default function PeshittaPage() {
           </li>
           <li>
             <strong className="font-medium text-foreground">
-              Uppani (1997).
+              Fr. Uppani (1997).
             </strong>{" "}
             Fr. Mathew Uppani CMI translated the whole Bible from the Peshitta,
             and Deepika Book House, Kottayam, published it in 1997. Its New
-            Testament is given here, in today&apos;s Malayalam, with the
-            book&apos;s own verse numbers. Its footnotes are not included.
+            Testament is given here, with the book&apos;s own verse numbers. Its
+            footnotes are not included.
           </li>
         </ul>
         <p>
-          The Syriac text, the translations of Mani Kathanar and Uppani, and
+          The Syriac text, the translations of Mani Kathanar and Fr. Uppani, and
           Koonammakkal&apos;s Mark were transcribed from scans of the books by
           Claude Opus 5.5. The transcription is followed by manual proofreading,
           which is still going on. If you find a mistake, select the words, or

@@ -47,7 +47,7 @@ const COLUMNS = {
   a: { title: "Mani Kathanar (1940)", lang: "ml" },
   m: { title: "Mani Kathanar, modern", lang: "ml" },
   k: { title: "Koonammakkal", lang: "ml" },
-  u: { title: "Uppani (1997)", lang: "ml" },
+  u: { title: "Fr. Uppani (1997)", lang: "ml" },
 } as const;
 
 export default function ChapterReader({
@@ -405,6 +405,8 @@ export default function ChapterReader({
             className={cn(
               "text-foreground",
               reading ? "text-center sm:text-start" : "text-center",
+              // a little room on both sides of a Syriac title, which would otherwise touch the edge of the text below
+              reading && lang === "syr" && "px-3",
               nameClass,
               lang === "syr"
                 ? reading

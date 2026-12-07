@@ -63,8 +63,9 @@ export default async function PeshittaChapterPage({ params }: Props) {
       <ChapterReader slug={slug} chapter={+chapter} rows={rows} />
       <p className="mx-auto max-w-3xl px-4 pb-10 text-center text-xs leading-relaxed text-muted-foreground">
         Syriac: Peshitta of the Dominican Fathers, Mosul, 1891, with the
-        corrections of the Beirut reprint of 1951. Malayalam: Fr. Emmanuel Mani
-        Kathanar (Fr. Emmanuel Andumalil), Mannanam, 1935-1940
+        corrections of the Beirut reprint of 1951. Malayalam:{" "}
+        <span lang="ml">ക. നി. മൂ. സ.</span> Mani Kathanar (Fr. Emmanuel
+        Andumalil T.O.C.D), Mannanam, 1935-1940
         {["matthew", "mark", "luke", "john"].includes(slug) &&
           ", and the same in modern Malayalam"}
         {slug === "mark" &&
