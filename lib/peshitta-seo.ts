@@ -50,6 +50,7 @@ export function peshittaMetadata({
       "Aramaic New Testament",
       "Malayalam Peshitta",
       "Mani Kathanar",
+      "Uppani",
       "ܦܫܝܛܬܐ",
       "പ്ശീത്താ",
     ],

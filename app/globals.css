@@ -63,6 +63,14 @@
 }
 
 @font-face {
+  font-family: "Noto Serif Malayalam";
+  src: url("/fonts/NotoSerifMalayalam-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Rachana";
   src: url("/fonts/Rachana-Regular.woff2") format("woff2");
   font-weight: normal;
@@ -291,134 +299,332 @@
 
   .font-syriac {
     font-family: "East Syriac Adiabene", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-karshon {
     font-family: "Karshon", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-east-syriac-malankara {
     font-family: "East Syriac Malankara", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-east-syriac-malankara-classical {
     font-family: "East Syriac Malankara Classical", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-east-syriac-adiabene {
     font-family: "East Syriac Adiabene", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-idiqlat {
     font-family: "Idiqlat", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-east-syriac-mosul {
     font-family: "East Syriac Mosul", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-east-syriac-mosul-joined {
     font-family: "East Syriac Mosul Joined", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-east-syriac-ctesiphon {
     font-family: "East Syriac Ctesiphon", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-estrangelo-edessa {
     font-family: "Estrangelo Edessa", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .font-estrangelo-qenneshrin {
     font-family: "Estrangelo Qenneshrin", serif;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   /* Tiptap Editor Styles */
@@ -426,26 +632,62 @@
     outline: none;
     line-height: 1.8;
     font-size: 1.125rem;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .ProseMirror p {
     margin: 0.75rem 0;
-    font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
     font-variant-ligatures: common-ligatures contextual;
     text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1,
-      "locl" 1, "mark" 1, "mkmk" 1;
-    -moz-font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "ccmp" 1, "locl" 1,
-      "mark" 1, "mkmk" 1;
+    -webkit-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
+    -moz-font-feature-settings:
+      "liga" 1,
+      "clig" 1,
+      "calt" 1,
+      "ccmp" 1,
+      "locl" 1,
+      "mark" 1,
+      "mkmk" 1;
   }
 
   .ProseMirror h1,
@@ -608,15 +850,29 @@
     line-height: 1.5;
     direction: ltr !important;
     text-align: left !important;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-      Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
   }
 
   .ProseMirror ol.footnotes li p {
     direction: ltr !important;
     text-align: left !important;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-      Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
   }
 
   .ProseMirror ol.footnotes li p[dir] {
@@ -668,15 +924,29 @@ ol.footnotes li {
   line-height: 1.5;
   direction: ltr !important;
   text-align: left !important;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
 }
 
 ol.footnotes li p {
   direction: ltr !important;
   text-align: left !important;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
 }
 
 ol.footnotes li p[dir] {

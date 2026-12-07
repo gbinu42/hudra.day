@@ -11,6 +11,7 @@ interface Prefs {
   andumalil: boolean;
   modern: boolean;
   koonammakkal: boolean;
+  uppani: boolean;
   /** Size of each text, as an index in SIZES */
   sizes: Record<Column, number>;
   /** Size of the list of books, as an index in SIZES */
@@ -21,6 +22,8 @@ interface Prefs {
   syriacLine: number;
   /** Reading mode: no menus, no space between the verses */
   reading: boolean;
+  /** 2 since Mani Kathanar (1940) is shown dotless by default */
+  version: number;
 }
 
 export const SIZES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
@@ -35,17 +38,19 @@ export const SYRIAC_LINES = [
 ];
 
 const KEY = "peshitta-prefs";
-const DEFAULT_SIZES: Record<Column, number> = { s: 2, a: 2, m: 2, k: 2 };
+const DEFAULT_SIZES: Record<Column, number> = { s: 2, a: 2, m: 2, k: 2, u: 2 };
 const DEFAULTS: Prefs = {
   lang: "en",
   andumalil: true,
   modern: true,
   koonammakkal: true,
+  uppani: true,
   sizes: DEFAULT_SIZES,
   list: 2,
   fonts: DEFAULT_FONTS,
   syriacLine: 1,
   reading: false,
+  version: 2,
 };
 
 /** What changes, or how it follows from the choices so far */
@@ -77,8 +82,12 @@ export function PeshittaPrefsProvider({
         sizes: { ...DEFAULT_SIZES, ...saved.sizes },
         fonts: { ...DEFAULT_FONTS, ...saved.fonts },
       };
+      // every change stored all the fonts, so Rachana with the dot was stored where nobody chose it
+      if (saved.version !== 2 && next.fonts.a === "rachana")
+        next.fonts.a = DEFAULT_FONTS.a;
+      next.version = DEFAULTS.version;
       if (!["syr", "en", "ml"].includes(next.lang)) next.lang = DEFAULTS.lang;
-      for (const c of ["s", "a", "m", "k"] as const)
+      for (const c of ["s", "a", "m", "k", "u"] as const)
         if (!SIZES[next.sizes[c]]) next.sizes[c] = DEFAULT_SIZES[c];
       if (!SIZES[next.list]) next.list = DEFAULTS.list;
       if (!SYRIAC_LINES[next.syriacLine]) next.syriacLine = DEFAULTS.syriacLine;

@@ -1,5 +1,5 @@
-/** The texts of the reader: Mosul Peshitta, Mani Kathanar (Andumalil), the same modernised, Koonammakkal */
-export type Column = "s" | "a" | "m" | "k";
+/** The texts of the reader: Mosul Peshitta, Mani Kathanar (Andumalil), the same modernised, Koonammakkal, Uppani */
+export type Column = "s" | "a" | "m" | "k" | "u";
 
 interface ReaderFont {
   id: string;
@@ -133,18 +133,31 @@ const MALAYALAM_1940: ReaderFont[] = MALAYALAM.flatMap((f) => {
       ];
 });
 
+/** Uppani: fonts that write the vowel signs ു ൂ apart from the letter, as in today's script */
+const MALAYALAM_SEPARATE: ReaderFont[] = [
+  {
+    id: "noto-serif",
+    name: "Noto Serif",
+    className: "font-['Noto_Serif_Malayalam']",
+    scale: 1,
+  },
+  ...MALAYALAM.filter((f) => ["noto", "malayalam-mn"].includes(f.id)),
+];
+
 export const readerFonts: Record<Column, ReaderFont[]> = {
   s: SYRIAC,
   a: MALAYALAM_1940,
   m: MALAYALAM,
   k: MALAYALAM,
+  u: MALAYALAM_SEPARATE,
 };
 
 export const DEFAULT_FONTS: Record<Column, string> = {
   s: "mosul",
-  a: "rachana",
+  a: "rachana-dotless",
   m: "noto",
   k: "noto",
+  u: "noto-serif",
 };
 
 /** The chosen font; the default one if the choice is no longer offered */

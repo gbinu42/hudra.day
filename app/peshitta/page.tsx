@@ -80,9 +80,18 @@ export default function PeshittaPage() {
             The Gospel of Mark, translated by Fr. Thomas Koonammakkal and
             published by Beth Aprem Nazrani Dayra, Kuravilangad, in 2017.
           </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Uppani (1997).
+            </strong>{" "}
+            Fr. Mathew Uppani CMI translated the whole Bible from the Peshitta,
+            and Deepika Book House, Kottayam, published it in 1997. Its New
+            Testament is given here, in today&apos;s Malayalam, with the
+            book&apos;s own verse numbers. Its footnotes are not included.
+          </li>
         </ul>
         <p>
-          The Syriac text, Mani Kathanar&apos;s translation and
+          The Syriac text, the translations of Mani Kathanar and Uppani, and
           Koonammakkal&apos;s Mark were transcribed from scans of the books by
           Claude Opus 5.5. The transcription is followed by manual proofreading,
           which is still going on. If you find a mistake, select the words, or

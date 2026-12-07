@@ -69,7 +69,8 @@ export default async function PeshittaChapterPage({ params }: Props) {
           ", and the same in modern Malayalam"}
         {slug === "mark" &&
           "; Fr. Thomas Koonammakkal, Beth Aprem Nazrani Dayra, Kuravilangad, 2017"}
-        . Transcribed by Claude Opus 5.5; manual proofreading is still going on.
+        {"; Fr. Mathew Uppani CMI, Deepika Book House, Kottayam, 1997."}{" "}
+        Transcribed by Claude Opus 5.5; manual proofreading is still going on.
       </p>
     </main>
   );

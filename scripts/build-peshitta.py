@@ -7,8 +7,9 @@ Sources (next to this repository, not part of it):
   claude/andumalil-peshitta   Fr. Emmanuel Andumalil (Mani Kathanar), New Testament, Mannanam 1935-1940
   claude/mani-kathanar-modern The same in modern Malayalam, the four Gospels only
   claude/nasrani-mark         Fr. Thomas Koonammakkal, Gospel of Mark, Kuravilangad 2017
+  claude/uppani-peshitta      Fr. Mathew Uppani CMI, the whole Bible from the Syriac, Deepika Book House, Kottayam: its New Testament
 
-One line of a file is one row of the page: {"s": [...], "a": [...], "m": [...], "k": [...]}, each a list of [first verse, last verse, text].
+One line of a file is one row of the page: {"s": [...], "a": [...], "m": [...], "k": [...], "u": [...]}, each a list of [first verse, last verse, text].
 Verses stand in one row when a translation joins them in one paragraph.
 """
 
@@ -134,6 +135,34 @@ def koonammakkal():
     return {c: [[a, b, reading(t)] for a, b, t in L] for c, L in out.items()}
 
 
+def uppani():
+    """{book: {chapter: [[verse, verse, text]]}}: verses as the book numbers them; a paragraph without a number goes with the verse before it.
+    Without the footnotes and the references to other passages ([ഏശ. 7:14])"""
+    code = """
+import json, sys
+from uppani.book import build
+from uppani.books import BOOKS, LAST
+nt = list(BOOKS)[list(BOOKS).index("matthew"):]
+json.dump({k: build(range(BOOKS[k][1], BOOKS[k][2] + 1), len(LAST[k]) == 1)["chapters"] for k in nt}, sys.stdout)
+"""
+    d = WORK / "uppani-peshitta"
+    raw = json.loads(subprocess.run([d / ".venv/bin/python", "-c", code], cwd=d, capture_output=True, text=True, check=True).stdout)
+    out = {}
+    for book, chapters in raw.items():
+        out[book] = {}
+        for c in chapters:
+            L = []
+            for x in c["verses"]:
+                t = re.sub(r"\s*\[[^\]]*\d+\s*:\s*\d+[^\]]*\]", "", x["text"])
+                if x["v"]:
+                    L.append([min(x["v"]), max(x["v"]), t])
+                else:
+                    assert L, (book, c["n"], t)
+                    L[-1][2] += " " + t
+            out[book][c["n"]] = [[a, b, reading(t)] for a, b, t in L]
+    return out
+
+
 def modern():
     """{(book, chapter): [[verse, verse, text]]} of the modernised Mani Kathanar"""
     out = {}
@@ -159,7 +188,7 @@ def rows(parts):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    A, M, K, size = andumalil(), modern(), koonammakkal(), dict(s=0, a=0, m=0, k=0)
+    A, M, K, U, size = andumalil(), modern(), koonammakkal(), uppani(), dict(s=0, a=0, m=0, k=0, u=0)
     every, packed = "", 0
     for book, slug in zip(proof.BOOKS, A):
         S, chapters = syriac(book), []
@@ -169,6 +198,7 @@ def main():
                 parts["m"] = M[slug, n]
             if slug == "mark" and K:
                 parts["k"] = K[n]
+            parts["u"] = U[slug].get(n, [])
             for k, L in parts.items():
                 size[k] += sum(len(t.encode()) for *_, t in L)
                 have = [v for a, b, _ in L for v in range(a, b + 1)]

@@ -47,6 +47,7 @@ const COLUMNS = {
   a: { title: "Mani Kathanar (1940)", lang: "ml" },
   m: { title: "Mani Kathanar, modern", lang: "ml" },
   k: { title: "Koonammakkal", lang: "ml" },
+  u: { title: "Uppani (1997)", lang: "ml" },
 } as const;
 
 export default function ChapterReader({
@@ -84,53 +85,49 @@ export default function ChapterReader({
 
   const [mistake, setMistake] = useState<Mistake>();
 
-  // The bar and the heads of the columns stay in view; their heights change with the width of the window and the texts shown
+  // The bar stays in view; its height changes with the width of the window and the texts shown
   const page = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const heads = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const measure = () => {
       page.current?.style.setProperty(
         "--bar",
         `${bar.current?.offsetHeight}px`,
       );
-      page.current?.style.setProperty(
-        "--heads",
-        `${heads.current?.offsetHeight}px`,
-      );
     };
     const observer = new ResizeObserver(measure);
     if (bar.current) observer.observe(bar.current);
-    if (heads.current) observer.observe(heads.current);
     return () => observer.disconnect();
   }, []);
 
   const book = getPeshittaBook(slug)!;
   const hasM = rows.some((r) => r.m);
   const hasK = rows.some((r) => r.k);
+  const hasU = rows.some((r) => r.u);
   const columns: Column[] = ["s"];
   if (prefs.andumalil) columns.push("a");
   if (hasM && prefs.modern) columns.push("m");
   if (hasK && prefs.koonammakkal) columns.push("k");
-  // four texts stand two by two until the window is wide enough
-  const gridClass =
-    columns.length > 3
-      ? "md:grid-cols-2 xl:grid-cols-4 xl:gap-x-8"
-      : "md:grid-flow-col md:auto-cols-fr";
-  // a thin line in the gap to the right of every column but the first
-  const lineClass = (i: number) =>
-    i > 0 &&
-    cn(
-      "relative before:absolute before:-bottom-4 before:-top-4 before:-right-5 before:hidden before:w-px before:bg-gray-200",
-      columns.length > 3
-        ? cn("xl:before:-right-4 xl:before:block", i % 2 && "md:before:block")
-        : "md:before:block",
-    );
-  // In reading mode the Syriac stands one verse to a line, without gaps; the number of a verse opens the translations chosen in the toolbar under it (all there are, if none is chosen)
+  if (hasU && prefs.uppani) columns.push("u");
+  // Each Syriac verse with the translations below it, one below the other, each with its name when there are several
   const chosen = columns.filter((c) => c !== "s");
+  const stacked = chosen.length > 1;
+  // a translation's name above its text
+  const label = (c: Column, className?: string) => (
+    <div
+      lang="en"
+      className={cn(
+        "font-[system-ui] text-xs leading-normal text-muted-foreground",
+        className,
+      )}
+    >
+      {COLUMNS[c].title}
+    </div>
+  );
+  // In reading mode the Syriac stands one verse to a line, without gaps; tapping a verse opens the translations chosen in the toolbar under it (all there are, if none is chosen)
   const translations: Column[] = chosen.length
     ? chosen
-    : (["a", "m", "k"] as const).filter((c) => rows.some((r) => r[c]));
+    : (["a", "m", "k", "u"] as const).filter((c) => rows.some((r) => r[c]));
   const [open, setOpen] = useState<number[]>([]);
   useEffect(() => setOpen([]), [slug, chapter]);
   const toggleOpen = (first: number) =>
@@ -156,7 +153,7 @@ export default function ChapterReader({
 
   const toggle = (
     label: string,
-    key: "andumalil" | "modern" | "koonammakkal",
+    key: "andumalil" | "modern" | "koonammakkal" | "uppani",
   ) => (
     <button
       type="button"
@@ -247,14 +244,13 @@ export default function ChapterReader({
   // room for what stays at the top when going to a verse
   const scrollMargin = reading
     ? "scroll-mt-2"
-    : "scroll-mt-20 md:scroll-mt-[calc(4rem+var(--bar)+var(--heads))]";
+    : "scroll-mt-20 md:scroll-mt-[calc(4rem+var(--bar))]";
 
   // a column of text: its language, font, size and line spacing
-  const cell = (c: Column, i: number) => ({
+  const cell = (c: Column) => ({
     lang: COLUMNS[c].lang,
     dir: c === "s" ? "rtl" : "ltr",
     className: cn(
-      lineClass(i),
       readerFont(c, prefs.fonts[c]).className,
       "text-[calc(var(--size)*var(--font-scale))] text-black",
       c === "s"
@@ -317,7 +313,7 @@ export default function ChapterReader({
   };
 
   return (
-    <div ref={page} className="[--bar:3.5rem] [--heads:3.5rem]">
+    <div ref={page} className="[--bar:3.5rem]">
       <div
         ref={bar}
         className={cn(
@@ -374,6 +370,7 @@ export default function ChapterReader({
           {toggle(COLUMNS.a.title, "andumalil")}
           {hasM && toggle("Mani Kathanar, modern", "modern")}
           {hasK && toggle("Koonammakkal", "koonammakkal")}
+          {hasU && toggle(COLUMNS.u.title, "uppani")}
           <button
             type="button"
             onClick={() => {
@@ -391,14 +388,7 @@ export default function ChapterReader({
       <div
         className={cn(
           "mx-auto px-4",
-          reading
-            ? "max-w-3xl py-4"
-            : [
-                "max-w-3xl py-10",
-                "max-w-6xl py-10",
-                "max-w-[90rem] py-10",
-                "max-w-[110rem] py-10",
-              ][columns.length - 1],
+          reading ? "max-w-3xl py-4" : "max-w-3xl py-10",
         )}
       >
         <h1
@@ -437,25 +427,17 @@ export default function ChapterReader({
             reading ? "py-3" : "py-2",
           )}
         >
+          {/* font and size of each text */}
           <div
-            ref={heads}
-            dir="rtl"
             className={cn(
-              "-mx-4 grid gap-x-10 gap-y-2 rounded-t-xl border-b border-gray-200 bg-white px-4 py-3 text-sm text-muted-foreground sm:-mx-8 sm:px-8",
-              "md:sticky md:top-[calc(4rem+var(--bar))] md:z-30",
+              "-mx-4 space-y-1.5 rounded-t-xl border-b border-gray-200 bg-white px-4 py-3 text-sm text-muted-foreground sm:-mx-8 sm:px-8",
               reading && "hidden",
-              gridClass,
             )}
           >
-            {columns.map((c, i) => (
+            {columns.map((c) => (
               <div
                 key={c}
-                dir="ltr"
-                className={cn(
-                  "flex flex-wrap items-center justify-between gap-x-3 gap-y-1",
-                  lineClass(i),
-                  i > 0 && "before:-bottom-3 before:-top-5",
-                )}
+                className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
               >
                 {COLUMNS[c].title}
                 <div className="ml-auto flex items-center gap-1.5">
@@ -470,10 +452,7 @@ export default function ChapterReader({
             ))}
           </div>
           {reading ? (
-            <div
-              {...cell("s", 0)}
-              className={cn(cell("s", 0).className, "py-1")}
-            >
+            <div {...cell("s")} className={cn(cell("s").className, "py-1")}>
               {rows.map((row) => {
                 const first = Math.min(
                   ...Object.values(row).map((l: VerseText[]) => l[0][0]),
@@ -505,7 +484,19 @@ export default function ChapterReader({
                           key={from}
                           id={`v${from}`}
                           data-verse={`s ${from} ${to}`}
-                          className={cn(scrollMargin, "target:bg-amber-50")}
+                          // a tap on the verse opens its translations; not when words were selected to report a mistake
+                          onClick={(e) => {
+                            if (
+                              (e.target as HTMLElement).closest("button") ||
+                              !getSelection()?.isCollapsed
+                            )
+                              return;
+                            toggleOpen(first);
+                          }}
+                          className={cn(
+                            scrollMargin,
+                            "cursor-pointer target:bg-amber-50",
+                          )}
                         >
                           {number(from, to)}
                           {readerFont("s", prefs.fonts.s).adapt?.(text) ?? text}
@@ -521,15 +512,8 @@ export default function ChapterReader({
                         className="my-1.5 space-y-2 rounded-md border-s-2 border-primary/30 bg-gray-50 px-3 py-2"
                       >
                         {translations.map((c) => (
-                          <div key={c} {...cell(c, 0)}>
-                            {translations.length > 1 && (
-                              <div
-                                lang="en"
-                                className="font-[system-ui] text-xs leading-normal text-muted-foreground"
-                              >
-                                {COLUMNS[c].title}
-                              </div>
-                            )}
+                          <div key={c} {...cell(c)}>
+                            {translations.length > 1 && label(c)}
                             {verses(row[c], c, first)}
                           </div>
                         ))}
@@ -548,29 +532,21 @@ export default function ChapterReader({
                 <div
                   key={first}
                   id={`v${first}`}
-                  dir="rtl"
                   className={cn(
-                    "grid gap-x-10 gap-y-2 border-b border-gray-200 py-4 target:bg-amber-50 last:border-0 max-md:gap-y-4",
+                    "space-y-3 border-b border-gray-200 py-4 target:bg-amber-50 last:border-0",
                     scrollMargin,
-                    gridClass,
                   )}
                 >
-                  {columns.map((c, i) => (
-                    <div key={c} {...cell(c, i)}>
-                      {columns.length > 2 && c !== "s" && (
-                        <div
-                          lang="en"
-                          className={cn(
-                            "mb-2 font-[system-ui] text-xs leading-normal text-muted-foreground",
-                            columns.length > 3 ? "xl:hidden" : "md:hidden",
-                          )}
-                        >
-                          {COLUMNS[c].title}
-                        </div>
-                      )}
-                      {verses(row[c], c, first)}
-                    </div>
-                  ))}
+                  <div {...cell("s")}>{verses(row.s, "s", first)}</div>
+                  {chosen
+                    // a translation without this verse is left out (James 4:17 is only in Uppani)
+                    .filter((c) => row[c])
+                    .map((c) => (
+                      <div key={c} {...cell(c)}>
+                        {stacked && label(c, "mb-0.5")}
+                        {verses(row[c], c, first)}
+                      </div>
+                    ))}
                 </div>
               );
             })
