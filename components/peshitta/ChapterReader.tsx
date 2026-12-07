@@ -391,27 +391,55 @@ export default function ChapterReader({
           reading ? "max-w-3xl py-4" : "max-w-3xl py-10",
         )}
       >
-        <h1
-          lang={nameLangCode[lang]}
-          dir={lang === "syr" ? "rtl" : "ltr"}
+        {/* in reading mode the title stands on the left, the font and size of the Syriac on the right */}
+        <div
           className={cn(
-            "text-center text-foreground",
-            nameClass,
-            lang === "syr" ? "text-5xl leading-snug" : "text-3xl",
-            reading && "mb-4",
+            reading &&
+              "mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2",
           )}
         >
-          {lang === "en" && book.translit ? (
-            <>
-              {book.translit} {chapter}{" "}
-              <span className="text-muted-foreground">
-                ({book.en} {chapter})
-              </span>
-            </>
-          ) : (
-            name(peshittaChapters[at])
+          <h1
+            lang={nameLangCode[lang]}
+            dir={lang === "syr" ? "rtl" : "ltr"}
+            className={cn(
+              "text-foreground",
+              reading ? "text-left" : "text-center",
+              nameClass,
+              lang === "syr" ? "text-5xl leading-snug" : "text-3xl",
+            )}
+          >
+            {lang === "en" && book.translit ? (
+              <>
+                {book.translit} {chapter}{" "}
+                <span className="text-muted-foreground">
+                  ({book.en} {chapter})
+                </span>
+              </>
+            ) : (
+              name(peshittaChapters[at])
+            )}
+          </h1>
+          {reading && (
+            <div className="flex items-center gap-1.5">
+              {fontSelect("s")}
+              <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
+                {resize("s", -1)}
+                {resize("s", 1)}
+              </div>
+              <button
+                type="button"
+                onClick={() => setPrefs({ reading: false })}
+                title="Leave reading mode (Esc)"
+                aria-label="Leave reading mode"
+                className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-gray-200 bg-white px-2.5 text-sm text-gray-600 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <X className="h-4 w-4" aria-hidden />
+                <span className="sm:hidden">Leave</span>
+                <span className="max-sm:hidden">Leave reading mode</span>
+              </button>
+            </div>
           )}
-        </h1>
+        </div>
         <p
           className={cn(
             "mb-8 mt-3 text-center text-sm text-muted-foreground",
@@ -587,17 +615,6 @@ export default function ChapterReader({
         </nav>
       </div>
 
-      {reading && (
-        <button
-          type="button"
-          onClick={() => setPrefs({ reading: false })}
-          title="Leave reading mode (Esc)"
-          className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-4 z-50 inline-flex h-11 md:left-auto md:right-4 items-center gap-1.5 rounded-full border border-gray-200 bg-white/90 px-4 text-sm text-gray-600 shadow-lg backdrop-blur transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-        >
-          <X className="h-4 w-4" aria-hidden />
-          Leave reading mode
-        </button>
-      )}
       <ScrollToTopButton className="bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-30 size-11 md:hidden" />
       <ReportSelection
         find={(verse) => {
