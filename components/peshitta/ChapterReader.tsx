@@ -391,8 +391,9 @@ export default function ChapterReader({
           reading ? "max-w-3xl py-4" : "max-w-3xl py-10",
         )}
       >
-        {/* in reading mode the title stands on the left, the font and size of the Syriac on the right */}
+        {/* in reading mode the title stands where its script begins (on the right in Syriac), the settings of the Syriac on the other side */}
         <div
+          dir={reading && lang === "syr" ? "rtl" : undefined}
           className={cn(
             reading &&
               "mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2",
@@ -403,7 +404,7 @@ export default function ChapterReader({
             dir={lang === "syr" ? "rtl" : "ltr"}
             className={cn(
               "text-foreground",
-              reading ? "text-left" : "text-center",
+              reading ? "text-start" : "text-center",
               nameClass,
               lang === "syr" ? "text-5xl leading-snug" : "text-3xl",
             )}
@@ -420,8 +421,9 @@ export default function ChapterReader({
             )}
           </h1>
           {reading && (
-            <div className="flex items-center gap-1.5">
+            <div dir="ltr" className="flex items-center gap-1.5">
               {fontSelect("s")}
+              {lineSelect}
               <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
                 {resize("s", -1)}
                 {resize("s", 1)}
