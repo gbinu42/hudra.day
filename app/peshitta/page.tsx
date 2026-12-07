@@ -50,11 +50,11 @@ export default function PeshittaPage() {
             <strong className="font-medium text-foreground">
               Mani Kathanar (1940).
             </strong>{" "}
-            Fr. Emmanuel Andumalil TOCD (died 1941), known as Mani Kathanar,
-            translated the New Testament from the Peshitta. It was printed at
-            St. Joseph&apos;s Press, Mannanam, between 1935 and 1940. His
-            commentary and his references to other passages are not included.
-            The text is from the{" "}
+            <span lang="ml">ക. നി. മൂ. സ.</span> Mani Kathanar (Fr. Emmanuel
+            Andumalil T.O.C.D, died 1941) translated the New Testament from the
+            Peshitta. It was printed at St. Joseph&apos;s Press, Mannanam,
+            between 1935 and 1940. His commentary and his references to other
+            passages are not included. The text is from the{" "}
             <a
               href="https://archive.org/details/1939-pshitha-malayalam-manikathanar"
               target="_blank"

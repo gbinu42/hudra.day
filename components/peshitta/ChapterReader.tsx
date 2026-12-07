@@ -405,8 +405,8 @@ export default function ChapterReader({
             className={cn(
               "text-foreground",
               reading ? "text-center sm:text-start" : "text-center",
-              // a little room on both sides of a Syriac title, which would otherwise touch the edge of the text below
-              reading && lang === "syr" && "px-3",
+              // a little room on both sides of the title, which would otherwise stand flush with the edge of the text below
+              reading && "px-3",
               nameClass,
               lang === "syr"
                 ? reading
