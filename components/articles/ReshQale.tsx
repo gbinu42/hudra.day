@@ -2917,14 +2917,14 @@ export default function ReshQale() {
       <p>
         The survival of most of these tunes owes a great debt to recordings left
         behind by Fr. Emmanuel Thelly CMI, Fr. Alexander Kattakayam CMI, and Fr.
-        Abel Periyappuram CMI. Much is likewise owed to Fr. Thomas Koonammakkal
-        and Fr. Joseph Palackal CMI, through whose efforts those recordings have
-        been preserved.
+        Abel Periyappuram CMI. Much is likewise owed to Malpan Koonammakkal
+        Thoma Kathanar and Fr. Joseph Palackal CMI, through whose efforts those
+        recordings have been preserved.
       </p>
       <p>
         The recordings linked in this article were made possible by Beth Aprem
         Nasrani Dayra, which provided access to the audio library assembled by
-        Fr. Thomas Koonammakkal.
+        Malpan Koonammakkal Thoma Kathanar.
       </p>
 
       <p
