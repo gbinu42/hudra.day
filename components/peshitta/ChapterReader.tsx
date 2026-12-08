@@ -29,7 +29,13 @@ import {
   type VerseRow,
   type VerseText,
 } from "@/lib/peshitta";
-import { readerFont, readerFonts, type Column } from "@/lib/peshitta-fonts";
+import {
+  DEFAULT_FONTS,
+  TRANSLATIONS,
+  readerFont,
+  readerFonts,
+  type Column,
+} from "@/lib/peshitta-fonts";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { cn } from "@/lib/utils";
 import {
@@ -214,6 +220,54 @@ export default function ChapterReader({
     </Select>
   );
 
+  // one font for all the translations; "default" leaves each in its own font
+  const translationFont = TRANSLATIONS.every(
+    (c) => prefs.fonts[c] === DEFAULT_FONTS[c],
+  )
+    ? "default"
+    : readerFont("a", prefs.fonts.a).id;
+  const translationFontSelect = (
+    <Select
+      value={translationFont}
+      onValueChange={(v) =>
+        setPrefs((p) => ({
+          fonts: {
+            ...p.fonts,
+            ...Object.fromEntries(
+              TRANSLATIONS.map((c) => [
+                c,
+                v === "default" ? DEFAULT_FONTS[c] : v,
+              ]),
+            ),
+          },
+        }))
+      }
+    >
+      <SelectTrigger
+        size="sm"
+        aria-label="Font of the translations"
+        title="Font"
+        className="bg-white text-gray-600"
+      >
+        <SelectValue>
+          {translationFont === "default"
+            ? "Default"
+            : readerFont("a", translationFont).name}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="default">Default</SelectItem>
+        {readerFonts.a
+          .filter((f) => !f.local || found.includes(f.local))
+          .map((f) => (
+            <SelectItem key={f.id} value={f.id}>
+              {f.name}
+            </SelectItem>
+          ))}
+      </SelectContent>
+    </Select>
+  );
+
   const lineSelect = (
     <Select
       value={String(prefs.syriacLine)}
@@ -237,8 +291,10 @@ export default function ChapterReader({
     </Select>
   );
 
+  // the Syriac alone, or all the translations together
   const resize = (c: Column, step: 1 | -1) => {
-    const aria = `${step > 0 ? "Larger" : "Smaller"} text: ${COLUMNS[c].title}`;
+    const together: readonly Column[] = c === "s" ? ["s"] : TRANSLATIONS;
+    const aria = `${step > 0 ? "Larger" : "Smaller"} text: ${c === "s" ? COLUMNS.s.title : "translations"}`;
     return (
       <button
         type="button"
@@ -247,7 +303,12 @@ export default function ChapterReader({
         disabled={!SIZES[prefs.sizes[c] + step]}
         onClick={() =>
           setPrefs((p) => ({
-            sizes: { ...p.sizes, [c]: p.sizes[c] + step },
+            sizes: {
+              ...p.sizes,
+              ...Object.fromEntries(
+                together.map((t) => [t, p.sizes[c] + step]),
+              ),
+            },
           }))
         }
         className="h-full px-2 text-gray-600 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
@@ -506,29 +567,35 @@ export default function ChapterReader({
             reading ? "py-3" : "py-2",
           )}
         >
-          {/* font and size of each text */}
+          {/* font and size of the Syriac, and one font and size for all the translations */}
           <div
             className={cn(
               "-mx-4 space-y-1.5 rounded-t-xl border-b border-gray-200 bg-white px-4 py-3 text-sm text-muted-foreground sm:-mx-8 sm:px-8",
               reading && "hidden",
             )}
           >
-            {columns.map((c) => (
-              <div
-                key={c}
-                className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
-              >
-                {COLUMNS[c].title}
-                <div className="ml-auto flex items-center gap-1.5">
-                  {fontSelect(c)}
-                  {c === "s" && lineSelect}
-                  <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
-                    {resize(c, -1)}
-                    {resize(c, 1)}
+            {(chosen.length ? (["s", "a"] as const) : (["s"] as const)).map(
+              (c) => (
+                <div
+                  key={c}
+                  className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
+                >
+                  {c === "s"
+                    ? COLUMNS.s.title
+                    : chosen.length > 1
+                      ? "Translations"
+                      : COLUMNS[chosen[0]].title}
+                  <div className="ml-auto flex items-center gap-1.5">
+                    {c === "s" ? fontSelect("s") : translationFontSelect}
+                    {c === "s" && lineSelect}
+                    <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
+                      {resize(c, -1)}
+                      {resize(c, 1)}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ),
+            )}
           </div>
           {reading ? (
             <div {...cell("s")} className={cn(cell("s").className, "py-1")}>

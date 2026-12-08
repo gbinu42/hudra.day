@@ -119,11 +119,20 @@ const MALAYALAM: ReaderFont[] = [
   },
 ];
 
+/** Uppani was set in a font that writes the vowel signs ു ൂ apart from the letter, as in today's script */
+const NOTO_SERIF: ReaderFont = {
+  id: "noto-serif",
+  name: "Noto Serif",
+  className: "font-['Noto_Serif_Malayalam']",
+  scale: 1,
+};
+
 /**
+ * One list for all the translations, chosen once for all of them.
  * Mani Kathanar (1940) has the dot reph: each font with it, as printed, and dotless, named with ർ.
- * Short names, so that the head of the column stays on one line
+ * Short names, so that the menu stays narrow
  */
-const MALAYALAM_1940: ReaderFont[] = MALAYALAM.flatMap((f) => {
+const TRANSLATION: ReaderFont[] = [...MALAYALAM, NOTO_SERIF].flatMap((f) => {
   const name = f.id === "anjali" ? "Anjali" : f.name;
   return f.adapt
     ? [f]
@@ -133,25 +142,18 @@ const MALAYALAM_1940: ReaderFont[] = MALAYALAM.flatMap((f) => {
       ];
 });
 
-/** Uppani: fonts that write the vowel signs ു ൂ apart from the letter, as in today's script */
-const MALAYALAM_SEPARATE: ReaderFont[] = [
-  {
-    id: "noto-serif",
-    name: "Noto Serif",
-    className: "font-['Noto_Serif_Malayalam']",
-    scale: 1,
-  },
-  ...MALAYALAM.filter((f) => ["noto", "malayalam-mn"].includes(f.id)),
-];
+/** The translations, which share one font menu and one size */
+export const TRANSLATIONS = ["a", "m", "k", "u"] as const;
 
 export const readerFonts: Record<Column, ReaderFont[]> = {
   s: SYRIAC,
-  a: MALAYALAM_1940,
-  m: MALAYALAM,
-  k: MALAYALAM,
-  u: MALAYALAM_SEPARATE,
+  a: TRANSLATION,
+  m: TRANSLATION,
+  k: TRANSLATION,
+  u: TRANSLATION,
 };
 
+/** Each translation's own font, until a font is chosen for all of them */
 export const DEFAULT_FONTS: Record<Column, string> = {
   s: "mosul",
   a: "rachana",

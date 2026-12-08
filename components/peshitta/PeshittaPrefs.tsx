@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { NameLang } from "@/lib/peshitta";
-import { DEFAULT_FONTS, type Column } from "@/lib/peshitta-fonts";
+import { DEFAULT_FONTS, TRANSLATIONS, type Column } from "@/lib/peshitta-fonts";
 import { cn } from "@/lib/utils";
 
 interface Prefs {
@@ -22,7 +22,7 @@ interface Prefs {
   syriacLine: number;
   /** Reading mode: no menus, no space between the verses */
   reading: boolean;
-  /** 2 while Mani Kathanar (1940) was shown dotless by default (7 December 2026), 3 since it is Rachana with the dot again */
+  /** 2 while Mani Kathanar (1940) was shown dotless by default (7 December 2026), 3 since it is Rachana with the dot again, 4 since the translations share one font menu and one size (8 December 2026) */
   version: number;
 }
 
@@ -50,7 +50,7 @@ const DEFAULTS: Prefs = {
   fonts: DEFAULT_FONTS,
   syriacLine: 1,
   reading: false,
-  version: 3,
+  version: 4,
 };
 
 /** What changes, or how it follows from the choices so far */
@@ -85,6 +85,16 @@ export function PeshittaPrefsProvider({
       // every change stored all the fonts, so the dotless Rachana of version 2 was stored where nobody chose it
       if (saved.version === 2 && next.fonts.a === "rachana-dotless")
         next.fonts.a = DEFAULT_FONTS.a;
+      // before version 4 each translation had its own font and size; now one choice holds for all of them
+      if ((saved.version ?? 0) < 4) {
+        const fonts = TRANSLATIONS.map((c) => next.fonts[c]);
+        const own = TRANSLATIONS.every(
+          (c) => next.fonts[c] === DEFAULT_FONTS[c],
+        );
+        if (!own && new Set(fonts).size > 1)
+          for (const c of TRANSLATIONS) next.fonts[c] = DEFAULT_FONTS[c];
+        for (const c of TRANSLATIONS) next.sizes[c] = next.sizes.a;
+      }
       next.version = DEFAULTS.version;
       if (!["syr", "en", "ml"].includes(next.lang)) next.lang = DEFAULTS.lang;
       for (const c of ["s", "a", "m", "k", "u"] as const)
