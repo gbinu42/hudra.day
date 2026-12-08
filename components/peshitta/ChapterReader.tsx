@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  bareSyriac,
   chapterPath,
   formatNumber,
   getPeshittaBook,
@@ -291,6 +292,38 @@ export default function ChapterReader({
     </Select>
   );
 
+  // the Syriac with and without its vowels: both are in the page (search engines find either), the one not chosen is display: none, so screen readers, copying and finding in the page see only the one shown
+  const syriacText = (text: string) => {
+    const { adapt } = readerFont("s", prefs.fonts.s);
+    const show = (t: string) => (adapt ? adapt(t) : t);
+    return (
+      <>
+        <span className={cn(!prefs.vowels && "hidden")}>{show(text)}</span>
+        <span className={cn(prefs.vowels && "hidden")}>
+          {show(bareSyriac(text))}
+        </span>
+      </>
+    );
+  };
+
+  const vowelsToggle = (
+    <button
+      type="button"
+      aria-pressed={prefs.vowels}
+      onClick={() => setPrefs((p) => ({ vowels: !p.vowels }))}
+      title={prefs.vowels ? "Hide the vowels" : "Show the vowels"}
+      className={cn(
+        "inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-md border px-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary",
+        prefs.vowels
+          ? "border-primary/30 bg-primary/10 text-primary"
+          : "border-gray-200 bg-white text-gray-600 hover:text-primary",
+      )}
+    >
+      {prefs.vowels && <Check className="h-3.5 w-3.5" aria-hidden />}
+      Vowels
+    </button>
+  );
+
   // the Syriac alone, or all the translations together
   const resize = (c: Column, step: 1 | -1) => {
     const together: readonly Column[] = c === "s" ? ["s"] : TRANSLATIONS;
@@ -384,7 +417,7 @@ export default function ChapterReader({
           {to > from && `-${formatNumber(to, column === "s" ? "syr" : "en")}`}
           {column === "s" ? ":" : "."}
         </button>
-        {adapt ? adapt(text) : text}
+        {column === "s" ? syriacText(text) : adapt ? adapt(text) : text}
       </p>
     ));
   };
@@ -531,6 +564,7 @@ export default function ChapterReader({
             >
               {fontSelect("s")}
               {lineSelect}
+              {vowelsToggle}
               <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
                 {resize("s", -1)}
                 {resize("s", 1)}
@@ -585,9 +619,10 @@ export default function ChapterReader({
                     : chosen.length > 1
                       ? "Translations"
                       : COLUMNS[chosen[0]].title}
-                  <div className="ml-auto flex items-center gap-1.5">
+                  <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
                     {c === "s" ? fontSelect("s") : translationFontSelect}
                     {c === "s" && lineSelect}
+                    {c === "s" && vowelsToggle}
                     <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
                       {resize(c, -1)}
                       {resize(c, 1)}
@@ -645,7 +680,7 @@ export default function ChapterReader({
                           )}
                         >
                           {number(from, to)}
-                          {readerFont("s", prefs.fonts.s).adapt?.(text) ?? text}
+                          {syriacText(text)}
                         </p>
                       ))
                     ) : (

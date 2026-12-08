@@ -20,6 +20,8 @@ interface Prefs {
   fonts: Record<Column, string>;
   /** Line spacing of the Syriac text, as an index in SYRIAC_LINES */
   syriacLine: number;
+  /** The Syriac with its vowels and points (the default), or only the letters */
+  vowels: boolean;
   /** Reading mode: no menus, no space between the verses */
   reading: boolean;
   /** 2 while Mani Kathanar (1940) was shown dotless by default (7 December 2026), 3 since it is Rachana with the dot again, 4 since the translations share one font menu and one size (8 December 2026) */
@@ -49,6 +51,7 @@ const DEFAULTS: Prefs = {
   list: 2,
   fonts: DEFAULT_FONTS,
   syriacLine: 1,
+  vowels: true,
   reading: false,
   version: 4,
 };
@@ -101,6 +104,7 @@ export function PeshittaPrefsProvider({
         if (!SIZES[next.sizes[c]]) next.sizes[c] = DEFAULT_SIZES[c];
       if (!SIZES[next.list]) next.list = DEFAULTS.list;
       if (!SYRIAC_LINES[next.syriacLine]) next.syriacLine = DEFAULTS.syriacLine;
+      if (typeof next.vowels !== "boolean") next.vowels = DEFAULTS.vowels;
       latest.current = next;
       set(next);
     } catch {
