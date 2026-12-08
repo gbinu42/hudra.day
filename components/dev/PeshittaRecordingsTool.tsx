@@ -6,6 +6,7 @@ import {
   deleteObject,
   getDownloadURL,
   ref,
+  updateMetadata,
   uploadBytesResumable,
 } from "firebase/storage";
 import { Loader2, Trash2 } from "lucide-react";
@@ -25,6 +26,8 @@ const API = "/api/dev/peshitta-recordings";
 
 const VOICES = ["Malpan Koonammakkal Thoma Kathanar"];
 const COURTESIES = ["Beth Aprem Nasrani Dayra"];
+// the file never changes under its name, so browsers may keep it for a year
+const CACHE = "public, max-age=31536000, immutable";
 
 /** length of an audio file, read by the browser */
 function audioDuration(file: File): Promise<number | undefined> {
@@ -95,8 +98,7 @@ export function PeshittaRecordingsTool() {
       const duration = await audioDuration(file);
       const task = uploadBytesResumable(ref(storage, path), file, {
         contentType: file.type || "audio/mpeg",
-        // the file never changes under its name, so browsers may keep it
-        cacheControl: "public, max-age=31536000, immutable",
+        cacheControl: CACHE,
       });
       task.on("state_changed", (s) =>
         setProgress(Math.round((s.bytesTransferred / s.totalBytes) * 100)),
@@ -150,6 +152,25 @@ export function PeshittaRecordingsTool() {
     await load();
   }
 
+  // files uploaded before the cache header was set are served with "private, max-age=0"; this sets it on every file
+  const [caching, setCaching] = useState("");
+  async function cacheAll() {
+    setCaching("Setting…");
+    const failed: string[] = [];
+    for (const r of list)
+      try {
+        await updateMetadata(ref(storage, r.path), { cacheControl: CACHE });
+      } catch (err) {
+        console.error("Cache header not set", r.path, err);
+        failed.push(r.path);
+      }
+    setCaching(
+      failed.length
+        ? `Not set on ${failed.join(", ")} (see the console)`
+        : `Set on all ${list.length} files.`,
+    );
+  }
+
   async function remove(r: PeshittaRecording) {
     if (
       !window.confirm(
@@ -182,6 +203,17 @@ export function PeshittaRecordingsTool() {
         the recordings after the next build, so commit and push that file. On
         the home page the voices are shown in the order they were first added.
       </p>
+
+      {user && list.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <Button type="button" variant="outline" size="sm" onClick={cacheAll}>
+            Set the cache header on all files
+          </Button>
+          <span className="text-muted-foreground">
+            {caching || `Browsers keep each file for a year: ${CACHE}.`}
+          </span>
+        </div>
+      )}
 
       {!loading && !user && (
         <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">

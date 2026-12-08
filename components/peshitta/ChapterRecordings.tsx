@@ -6,7 +6,7 @@ import {
 import { cn } from "@/lib/utils";
 import RecordingPlayer from "./RecordingPlayer";
 
-/** The recordings of a chapter, above its text. preload="none": nothing is downloaded until a reader presses play. */
+/** The recordings of a chapter, above its text. Nothing is downloaded until a reader presses play (see RecordingPlayer). */
 export default function ChapterRecordings({
   recordings,
   className,
