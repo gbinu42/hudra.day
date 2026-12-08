@@ -23,7 +23,7 @@ import {
 
 const API = "/api/dev/peshitta-recordings";
 
-const VOICES = ["Fr. Thomas Koonammakkal"];
+const VOICES = ["Malpan Koonammakkal Thoma Kathanar"];
 const COURTESIES = ["Beth Aprem Nasrani Dayra"];
 
 /** length of an audio file, read by the browser */
@@ -138,7 +138,10 @@ export function PeshittaRecordingsTool() {
     }
   }
 
-  async function update(r: PeshittaRecording, fields: Partial<PeshittaRecording>) {
+  async function update(
+    r: PeshittaRecording,
+    fields: Partial<PeshittaRecording>,
+  ) {
     await fetch(API, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -148,7 +151,15 @@ export function PeshittaRecordingsTool() {
   }
 
   async function remove(r: PeshittaRecording) {
-    if (!window.confirm(`Delete ${r.voice}, ${peshittaName(peshittaBooks.find((b) => b.slug === r.book)!, "en", r.chapter)}? The file is deleted from Firebase Storage too.`))
+    if (
+      !window.confirm(
+        `Delete ${r.voice}, ${peshittaName(
+          peshittaBooks.find((b) => b.slug === r.book)!,
+          "en",
+          r.chapter,
+        )}? The file is deleted from Firebase Storage too.`,
+      )
+    )
       return;
     try {
       await deleteObject(ref(storage, r.path));
@@ -168,8 +179,8 @@ export function PeshittaRecordingsTool() {
       <p className="text-sm leading-relaxed text-muted-foreground">
         The audio goes to Firebase Storage (peshitta/recordings/). The list is
         written to <code>data/peshitta-recordings.json</code>; the site shows
-        the recordings after the next build, so commit and push that file. On the
-        home page the voices are shown in the order they were first added.
+        the recordings after the next build, so commit and push that file. On
+        the home page the voices are shown in the order they were first added.
       </p>
 
       {!loading && !user && (
@@ -300,8 +311,7 @@ export function PeshittaRecordingsTool() {
                   {peshittaName(b, "en", r.chapter)}
                 </Link>
                 <span className="text-xs text-muted-foreground">
-                  {formatDuration(r.duration)} ·{" "}
-                  {(r.size / 1e6).toFixed(1)} MB
+                  {formatDuration(r.duration)} · {(r.size / 1e6).toFixed(1)} MB
                 </span>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">

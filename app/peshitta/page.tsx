@@ -77,8 +77,8 @@ export default function PeshittaPage() {
             <strong className="font-medium text-foreground">
               Koonammakkal.
             </strong>{" "}
-            The Gospel of Mark, translated by Fr. Thomas Koonammakkal and
-            published by Beth Aprem Nazrani Dayra, Kuravilangad, in 2017.
+            The Gospel of Mark, translated by Malpan Koonammakkal Thoma Kathanar
+            and published by Beth Aprem Nazrani Dayra, Kuravilangad, in 2017.
           </li>
           <li>
             <strong className="font-medium text-foreground">
