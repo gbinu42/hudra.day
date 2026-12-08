@@ -152,6 +152,18 @@ export default function ChapterReader({
   const previous = peshittaChapters[at - 1];
   const next = peshittaChapters[at + 1];
 
+  const title =
+    lang === "en" && book.translit ? (
+      <>
+        {book.translit} {chapter}{" "}
+        <span className="text-muted-foreground">
+          ({book.en} {chapter})
+        </span>
+      </>
+    ) : (
+      name(peshittaChapters[at])
+    );
+
   const nameClass = nameFont[lang];
   const itemClass = cn(nameClass, lang === "syr" && "text-xl");
 
@@ -409,8 +421,8 @@ export default function ChapterReader({
             className={cn(
               "text-foreground",
               reading ? "text-center sm:text-start" : "text-center",
-              // a little room on both sides of the title, which would otherwise stand flush with the edge of the text below
-              reading && "px-3",
+              // a little room on both sides of the title, which would otherwise stand flush with the edge of the text below (with the padding of the chapter select in reading mode)
+              reading && "px-1",
               nameClass,
               lang === "syr"
                 ? reading
@@ -421,15 +433,34 @@ export default function ChapterReader({
                   : "text-3xl",
             )}
           >
-            {lang === "en" && book.translit ? (
-              <>
-                {book.translit} {chapter}{" "}
-                <span className="text-muted-foreground">
-                  ({book.en} {chapter})
-                </span>
-              </>
+            {reading ? (
+              // in reading mode the title chooses the chapter, since the bar with the selects is hidden
+              <Select
+                value={String(chapter)}
+                onValueChange={(v) => router.push(chapterPath(slug, +v))}
+                dir={lang === "syr" ? "rtl" : "ltr"}
+              >
+                <SelectTrigger
+                  aria-label="Chapter"
+                  title="Choose a chapter"
+                  className="h-auto cursor-pointer border-0 px-2 py-0.5 text-[length:inherit] leading-[inherit] shadow-none hover:bg-gray-100"
+                >
+                  <SelectValue>{title}</SelectValue>
+                </SelectTrigger>
+                <SelectContent className="max-h-96">
+                  {Array.from({ length: book.chapters }, (_, i) => (
+                    <SelectItem
+                      key={i}
+                      value={String(i + 1)}
+                      className={itemClass}
+                    >
+                      {peshittaName(book, lang, i + 1)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             ) : (
-              name(peshittaChapters[at])
+              title
             )}
           </h1>
           {reading && (
