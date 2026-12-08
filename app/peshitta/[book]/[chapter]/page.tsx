@@ -9,6 +9,7 @@ import {
   peshittaName,
 } from "@/lib/peshitta";
 import { getChapterRows } from "@/lib/peshitta-data";
+import { chapterRecordings } from "@/lib/peshitta-recordings-data";
 import {
   chapterJsonLd,
   bookPreview,
@@ -60,7 +61,12 @@ export default async function PeshittaChapterPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: chapterJsonLd(book, +chapter) }}
       />
-      <ChapterReader slug={slug} chapter={+chapter} rows={rows} />
+      <ChapterReader
+        slug={slug}
+        chapter={+chapter}
+        rows={rows}
+        recordings={chapterRecordings(slug, +chapter)}
+      />
       <p className="mx-auto max-w-3xl px-4 pb-10 text-center text-xs leading-relaxed text-muted-foreground">
         Syriac: Peshitta of the Dominican Fathers, Mosul, 1891, with the
         corrections of the Beirut reprint of 1951. Malayalam:{" "}

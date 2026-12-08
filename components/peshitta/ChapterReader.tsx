@@ -41,6 +41,8 @@ import {
   usePeshittaPrefs,
 } from "./PeshittaPrefs";
 import { ReportDialog, ReportSelection, type Mistake } from "./ReportMistake";
+import ChapterRecordings from "./ChapterRecordings";
+import type { PeshittaRecording } from "@/lib/peshitta-recordings";
 
 const COLUMNS = {
   s: { title: "Mosul Peshitta", lang: "syc" },
@@ -54,10 +56,12 @@ export default function ChapterReader({
   slug,
   chapter,
   rows,
+  recordings = [],
 }: {
   slug: string;
   chapter: number;
   rows: VerseRow[];
+  recordings?: PeshittaRecording[];
 }) {
   const router = useRouter();
   const { prefs, setPrefs } = usePeshittaPrefs();
@@ -461,6 +465,9 @@ export default function ChapterReader({
         >
           Found a mistake? Select the words, or tap the number of the verse.
         </p>
+
+        {/* stays in reading mode too, so a recording that is playing can still be paused */}
+        <ChapterRecordings recordings={recordings} className="mb-6" />
 
         <div
           className={cn(

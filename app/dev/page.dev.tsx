@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AudioWaveform, FolderDown } from "lucide-react";
+import { AudioWaveform, FolderDown, Mic } from "lucide-react";
 
 export const metadata = {
   title: "Dev tools",
@@ -19,6 +19,13 @@ const TOOLS = [
     description:
       "Save a Facebook (or any yt-dlp supported) video at the highest available quality straight into your Downloads folder.",
     icon: FolderDown,
+  },
+  {
+    href: "/dev/peshitta-recordings",
+    title: "Peshitta recordings",
+    description:
+      "Upload a recording of a Peshitta chapter to Firebase Storage, with whose voice it is and a short description. The site shows it after the next push.",
+    icon: Mic,
   },
 ];
 
