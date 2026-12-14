@@ -44,6 +44,9 @@ def syriac(book):
             continue
         t = proof.current(book, i)
         w = t.split()
+        # the book's title, in large type without vowels; on Matthew's first leaf it is cut in two, and ܕܡܬܝ stands in column 2
+        if re.fullmatch(r"[ܐ-ܯ ]+", t):
+            continue
         if skeleton(t).startswith("ܩܦܠܐܘܢ") and len(w) <= 5:
             ch, last = ch + (book not in ONE), 0
             continue
@@ -102,6 +105,8 @@ json.dump({k: build([n for n in range(a, b + 1) if n not in SKIP], len(LAST[k]) 
                     a, b = max(V[run[0] - 1]["v"]) + 1, min(V[run[-1] + 1]["v"]) - 1
                     v = [a, b] if len(run) == 1 else [a + run.index(k)]
                     assert len(run) in (1, b - a + 1), (book, c["n"], a, b)
+                    # what is left of the torn number ("[…]൨{?}." in John 21:10) is not part of the verse
+                    x = x | {"text": re.sub(r"^\s*\[…\][൦-൯]+(?:\{\?\})?\.\s*", "", x["text"])}
                 L.append([min(v), max(v), reading(x["text"], references=False)])
             out[book][c["n"]] = sorted(L + [TORN[k] for k in [(book, c["n"])] if k in TORN])
     return out
