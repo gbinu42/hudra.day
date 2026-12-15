@@ -118,11 +118,12 @@ export default function ChapterReader({
   const hasU = rows.some((r) => r.u);
   const hasR = rows.some((r) => r.r);
   const columns: Column[] = ["s"];
+  // the Malabar reading first, then the translations
+  if (hasR && prefs.malabar) columns.push("r");
   if (prefs.andumalil) columns.push("a");
   if (hasM && prefs.modern) columns.push("m");
   if (hasK && prefs.koonammakkal) columns.push("k");
   if (hasU && prefs.uppani) columns.push("u");
-  if (hasR && prefs.malabar) columns.push("r");
   // Each Syriac verse with the translations below it, one below the other, each with its name when there are several
   const chosen = columns.filter((c) => c !== "s");
   const stacked = chosen.length > 1;
@@ -141,7 +142,7 @@ export default function ChapterReader({
   // In reading mode the Syriac stands one verse to a line, without gaps; tapping a verse opens the translations chosen in the toolbar under it (all there are, if none is chosen)
   const translations: Column[] = chosen.length
     ? chosen
-    : (["a", "m", "k", "u", "r"] as const).filter((c) => rows.some((r) => r[c]));
+    : (["r", "a", "m", "k", "u"] as const).filter((c) => rows.some((r) => r[c]));
   const [open, setOpen] = useState<number[]>([]);
   useEffect(() => setOpen([]), [slug, chapter]);
   const toggleOpen = (first: number) =>
@@ -517,11 +518,11 @@ export default function ChapterReader({
             </SelectContent>
           </Select>
           <NameLangSwitch />
+          {hasR && toggle(COLUMNS.r.title, "malabar")}
           {toggle(COLUMNS.a.title, "andumalil")}
           {hasM && toggle("Mani Kathanar, modern", "modern")}
           {hasK && toggle("Koonammakkal", "koonammakkal")}
           {hasU && toggle(COLUMNS.u.title, "uppani")}
-          {hasR && toggle(COLUMNS.r.title, "malabar")}
           <button
             type="button"
             onClick={() => {
