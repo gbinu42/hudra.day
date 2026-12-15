@@ -265,13 +265,14 @@ export const formatNumber = (n: number, lang: NameLang): string =>
 /** [first verse, last verse, text]; a translation may join several verses in one paragraph */
 export type VerseText = [number, number, string];
 
-/** One row of the page: s Mosul Peshitta, a Mani Kathanar (Andumalil), m the same modernised (Gospels only), k Koonammakkal (Mark only), u Uppani */
+/** One row of the page: s Mosul Peshitta, a Mani Kathanar (Andumalil), m the same modernised (Gospels only), k Koonammakkal (Mark only), u Uppani, r the Malabar reading of the Syriac ("Malayalam\nLatin"; Matthew 1-10 so far) */
 export interface VerseRow {
   s?: VerseText[];
   a?: VerseText[];
   m?: VerseText[];
   k?: VerseText[];
   u?: VerseText[];
+  r?: VerseText[];
 }
 
 /** Books of the library whose text can be read here: their descriptions are followed by a sentence with a link */

@@ -12,6 +12,8 @@ interface Prefs {
   modern: boolean;
   koonammakkal: boolean;
   uppani: boolean;
+  /** The Malabar reading of the Syriac, where there is one */
+  malabar: boolean;
   /** Size of each text, as an index in SIZES */
   sizes: Record<Column, number>;
   /** Size of the list of books, as an index in SIZES */
@@ -40,13 +42,14 @@ export const SYRIAC_LINES = [
 ];
 
 const KEY = "peshitta-prefs";
-const DEFAULT_SIZES: Record<Column, number> = { s: 2, a: 2, m: 2, k: 2, u: 2 };
+const DEFAULT_SIZES: Record<Column, number> = { s: 2, a: 2, m: 2, k: 2, u: 2, r: 2 };
 const DEFAULTS: Prefs = {
   lang: "en",
   andumalil: true,
   modern: true,
   koonammakkal: true,
   uppani: true,
+  malabar: true,
   sizes: DEFAULT_SIZES,
   list: 2,
   fonts: DEFAULT_FONTS,
@@ -100,8 +103,14 @@ export function PeshittaPrefsProvider({
       }
       next.version = DEFAULTS.version;
       if (!["syr", "en", "ml"].includes(next.lang)) next.lang = DEFAULTS.lang;
-      for (const c of ["s", "a", "m", "k", "u"] as const)
-        if (!SIZES[next.sizes[c]]) next.sizes[c] = DEFAULT_SIZES[c];
+      for (const c of ["s", "a", "m", "k", "u", "r"] as const)
+        if (!SIZES[next.sizes[c]]) next.sizes[c] = c === "r" ? next.sizes.a : DEFAULT_SIZES[c];
+      // the Malabar reading came later: it takes the font the other translations share, or its own
+      if (!next.fonts.r)
+        next.fonts.r = TRANSLATIONS.slice(0, 4).every((c) => next.fonts[c] === DEFAULT_FONTS[c])
+          ? DEFAULT_FONTS.r
+          : next.fonts.a;
+      if (typeof next.malabar !== "boolean") next.malabar = DEFAULTS.malabar;
       if (!SIZES[next.list]) next.list = DEFAULTS.list;
       if (!SYRIAC_LINES[next.syriacLine]) next.syriacLine = DEFAULTS.syriacLine;
       if (typeof next.vowels !== "boolean") next.vowels = DEFAULTS.vowels;

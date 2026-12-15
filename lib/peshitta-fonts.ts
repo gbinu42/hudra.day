@@ -1,5 +1,5 @@
-/** The texts of the reader: Mosul Peshitta, Mani Kathanar (Andumalil), the same modernised, Koonammakkal, Uppani */
-export type Column = "s" | "a" | "m" | "k" | "u";
+/** The texts of the reader: Mosul Peshitta, Mani Kathanar (Andumalil), the same modernised, Koonammakkal, Uppani, the Malabar reading */
+export type Column = "s" | "a" | "m" | "k" | "u" | "r";
 
 interface ReaderFont {
   id: string;
@@ -143,7 +143,7 @@ const TRANSLATION: ReaderFont[] = [...MALAYALAM, NOTO_SERIF].flatMap((f) => {
 });
 
 /** The translations, which share one font menu and one size */
-export const TRANSLATIONS = ["a", "m", "k", "u"] as const;
+export const TRANSLATIONS = ["a", "m", "k", "u", "r"] as const;
 
 export const readerFonts: Record<Column, ReaderFont[]> = {
   s: SYRIAC,
@@ -151,6 +151,7 @@ export const readerFonts: Record<Column, ReaderFont[]> = {
   m: TRANSLATION,
   k: TRANSLATION,
   u: TRANSLATION,
+  r: TRANSLATION,
 };
 
 /** Each translation's own font, until a font is chosen for all of them */
@@ -160,6 +161,7 @@ export const DEFAULT_FONTS: Record<Column, string> = {
   m: "noto",
   k: "noto",
   u: "noto-serif",
+  r: "noto",
 };
 
 /** The chosen font; the default one if the choice is no longer offered */

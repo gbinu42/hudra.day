@@ -8,8 +8,10 @@ Sources (next to this repository, not part of it):
   claude/mani-kathanar-modern The same in modern Malayalam, the four Gospels only
   claude/nasrani-mark         Fr. Thomas Koonammakkal, Gospel of Mark, Kuravilangad 2017
   claude/uppani-peshitta      Fr. Mathew Uppani CMI, the whole Bible from the Syriac, Deepika Book House, Kottayam: its New Testament
+  claude/learn-east-syriac    the Malabar reading of the Syriac (Malayalam and Latin letters), for the chapters in READINGS, proofread
 
-One line of a file is one row of the page: {"s": [...], "a": [...], "m": [...], "k": [...], "u": [...]}, each a list of [first verse, last verse, text].
+One line of a file is one row of the page: {"s": [...], "a": [...], "m": [...], "k": [...], "u": [...], "r": [...]}, each a list of [first verse, last verse, text].
+In "r" (the Malabar reading) the text is the Malayalam reading, a line break, and the Latin reading.
 Verses stand in one row when a translation joins them in one paragraph.
 """
 
@@ -34,6 +36,7 @@ MISPRINT = {("Mark", 14, 71): 72}                          # what it should be (
 JOINED = {("romans", 9, 1): [1, 2]}        # the paragraph has no number; the next one is 3, 4
 TORN = {("john", 20): [11, 11, "[…]"]}      # lost with the foot of the leaf
 ONE = {"Philemon", "2 John", "3 John", "Jude"}
+READINGS = {"matthew": range(1, 11)}       # chapters of the Malabar reading that the user has proofread
 
 
 def syriac(book):
@@ -191,9 +194,17 @@ def rows(parts):
     return [{k: L for k, L in r.items() if L} for r in R]
 
 
+def readings():
+    """{(slug, chapter): [[verse, verse, "Malayalam\nLatin"]]} from claude/learn-east-syriac/scripts/docs_pages.py"""
+    sys.path.insert(0, str(WORK / "learn-east-syriac/scripts"))
+    import docs_pages
+    return {(slug, n): [[v, v, f"{ml}\n{tr}"] for v, ml, tr in docs_pages.readings(slug, n)]
+            for slug, chapters in READINGS.items() for n in chapters}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    A, M, K, U, size = andumalil(), modern(), koonammakkal(), uppani(), dict(s=0, a=0, m=0, k=0, u=0)
+    A, M, K, U, R, size = andumalil(), modern(), koonammakkal(), uppani(), readings(), dict(s=0, a=0, m=0, k=0, u=0, r=0)
     every, packed = "", 0
     for book, slug in zip(proof.BOOKS, A):
         S, chapters = syriac(book), []
@@ -204,6 +215,8 @@ def main():
             if slug == "mark" and K:
                 parts["k"] = K[n]
             parts["u"] = U[slug].get(n, [])
+            if (slug, n) in R:
+                parts["r"] = R[slug, n]
             for k, L in parts.items():
                 size[k] += sum(len(t.encode()) for *_, t in L)
                 have = [v for a, b, _ in L for v in range(a, b + 1)]

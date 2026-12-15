@@ -57,6 +57,7 @@ const COLUMNS = {
   m: { title: "Mani Kathanar, modern", lang: "ml" },
   k: { title: "Koonammakkal", lang: "ml" },
   u: { title: "Fr. Uppani (1997)", lang: "ml" },
+  r: { title: "Malabar reading", lang: "ml" },
 } as const;
 
 export default function ChapterReader({
@@ -115,11 +116,13 @@ export default function ChapterReader({
   const hasM = rows.some((r) => r.m);
   const hasK = rows.some((r) => r.k);
   const hasU = rows.some((r) => r.u);
+  const hasR = rows.some((r) => r.r);
   const columns: Column[] = ["s"];
   if (prefs.andumalil) columns.push("a");
   if (hasM && prefs.modern) columns.push("m");
   if (hasK && prefs.koonammakkal) columns.push("k");
   if (hasU && prefs.uppani) columns.push("u");
+  if (hasR && prefs.malabar) columns.push("r");
   // Each Syriac verse with the translations below it, one below the other, each with its name when there are several
   const chosen = columns.filter((c) => c !== "s");
   const stacked = chosen.length > 1;
@@ -138,7 +141,7 @@ export default function ChapterReader({
   // In reading mode the Syriac stands one verse to a line, without gaps; tapping a verse opens the translations chosen in the toolbar under it (all there are, if none is chosen)
   const translations: Column[] = chosen.length
     ? chosen
-    : (["a", "m", "k", "u"] as const).filter((c) => rows.some((r) => r[c]));
+    : (["a", "m", "k", "u", "r"] as const).filter((c) => rows.some((r) => r[c]));
   const [open, setOpen] = useState<number[]>([]);
   useEffect(() => setOpen([]), [slug, chapter]);
   const toggleOpen = (first: number) =>
@@ -176,7 +179,7 @@ export default function ChapterReader({
 
   const toggle = (
     label: string,
-    key: "andumalil" | "modern" | "koonammakkal" | "uppani",
+    key: "andumalil" | "modern" | "koonammakkal" | "uppani" | "malabar",
   ) => (
     <button
       type="button"
@@ -386,6 +389,37 @@ export default function ChapterReader({
     className: readerFont(c, prefs.fonts[c]).className,
   });
 
+  // the Malabar reading: the Malayalam reading (a soft ക, marked U+0331 in the data, underlined), then the Latin reading in small type
+  const malabarText = (text: string, adapt?: (t: string) => string) => {
+    const [ml, latin = ""] = text.split("\n");
+    const parts = (adapt ? adapt(ml) : ml).split(
+      /(\u0D15[\u0D3E-\u0D4D\u0D57]?\u0331)/,
+    );
+    return (
+      <>
+        {parts.map((p, i) =>
+          p.endsWith("\u0331") ? (
+            <u
+              key={i}
+              className="decoration-[1.5px] underline-offset-[3px]"
+              title="soft k"
+            >
+              {p.slice(0, -1)}
+            </u>
+          ) : (
+            p
+          ),
+        )}
+        <span
+          lang="en"
+          className="mt-0.5 block font-[system-ui] text-[0.8em] leading-normal text-gray-600"
+        >
+          {latin}
+        </span>
+      </>
+    );
+  };
+
   const verses = (
     list: VerseText[] | undefined,
     column: Column,
@@ -417,7 +451,13 @@ export default function ChapterReader({
           {to > from && `-${formatNumber(to, column === "s" ? "syr" : "en")}`}
           {column === "s" ? ":" : "."}
         </button>
-        {column === "s" ? syriacText(text) : adapt ? adapt(text) : text}
+        {column === "s"
+          ? syriacText(text)
+          : column === "r"
+            ? malabarText(text, adapt)
+            : adapt
+              ? adapt(text)
+              : text}
       </p>
     ));
   };
@@ -481,6 +521,7 @@ export default function ChapterReader({
           {hasM && toggle("Mani Kathanar, modern", "modern")}
           {hasK && toggle("Koonammakkal", "koonammakkal")}
           {hasU && toggle(COLUMNS.u.title, "uppani")}
+          {hasR && toggle(COLUMNS.r.title, "malabar")}
           <button
             type="button"
             onClick={() => {

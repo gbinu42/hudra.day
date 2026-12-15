@@ -77,6 +77,8 @@ export default async function PeshittaChapterPage({ params }: Props) {
         {slug === "mark" &&
           "; Malpan Koonammakkal Thoma Kathanar, Beth Aprem Nazrani Dayra, Kuravilangad, 2017"}
         {"; Fr. Mathew Uppani CMI, Deepika Book House, Kottayam, 1997."}{" "}
+        {rows.some((r) => r.r) &&
+          "Malabar reading: the Syriac in Malayalam and Latin letters as it is read in the Malabar tradition, proofread by hand. "}
         Transcribed by Claude Opus 5.5; manual proofreading is still going on.
       </p>
     </main>
