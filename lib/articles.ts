@@ -15,6 +15,33 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "mosul-peshitta-digital-edition",
+    title: "The Mosul Peshitta: How the Digital Edition Was Made",
+    subtitle:
+      "Transcribing the 1891 New Testament, its Malayalam translations, and bringing them online",
+    date: "2026-12-10",
+    author: "Binu George",
+    description:
+      "How the 1891 Mosul Peshitta New Testament and four Malayalam translations from the Syriac were transcribed from old scans and published online at hudra.day/peshitta.",
+    keywords: [
+      "Mosul Peshitta",
+      "Mosul Bible",
+      "Peshitta",
+      "Syriac New Testament",
+      "East Syriac",
+      "Dominican Press Mosul",
+      "Mani Kathanar",
+      "Emmanuel Andumalil",
+      "Fr. Mathew Uppani",
+      "Koonammakkal",
+      "Syriac digital edition",
+      "Syriac transcription",
+      "Malayalam Peshitta",
+    ],
+    image: "/images/peshitta.png",
+    imageAlt: "Peshitta in the East Syriac Mosul font",
+  },
+  {
     slug: "east-syriac-mosul",
     title: "East Syriac Mosul: A Font Based on the Mosul Peshitta",
     subtitle: "How the font was made, with a free download",

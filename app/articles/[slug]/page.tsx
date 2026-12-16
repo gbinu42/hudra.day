@@ -15,6 +15,7 @@ import QambelMaranCD from "@/components/articles/QambelMaranCD";
 import ReshQale from "@/components/articles/ReshQale";
 import EphremBedeRecordings from "@/components/articles/EphremBedeRecordings";
 import EastSyriacMosul from "@/components/articles/EastSyriacMosul";
+import MosulPeshittaEdition from "@/components/articles/MosulPeshittaEdition";
 import { ComponentType } from "react";
 import {
   Breadcrumb,
@@ -31,6 +32,7 @@ const articleContent: Record<string, ComponentType> = {
   "qambel-maran-cd": QambelMaranCD,
   "ephrem-bede-recordings": EphremBedeRecordings,
   "east-syriac-mosul": EastSyriacMosul,
+  "mosul-peshitta-digital-edition": MosulPeshittaEdition,
 };
 
 export const dynamic = "force-static";

@@ -96,7 +96,14 @@ export default function PeshittaPage() {
           Claude Opus 5.5. The transcription is followed by manual proofreading,
           which is still going on. If you find a mistake, select the words, or
           tap the number of the verse, and send us a report. You do not need an
-          account.
+          account. You can read more about{" "}
+          <Link
+            href="/articles/mosul-peshitta-digital-edition"
+            className={link}
+          >
+            how this digital edition was made
+          </Link>
+          .
         </p>
       </section>
     </main>
