@@ -247,15 +247,15 @@ export default function MosulPeshittaEdition() {
         misprinted <Syr>ܙܩܝܼܪܬܵܐ</Syr> (“woven”) as <Syr>ܙܩܝܼܦܬܵܐ</Syr>{" "}
         (“crucified”), likely carried over from <em>“when they had crucified
         him”</em> at the opening of the same verse. In 1951, the curved loop of{" "}
-        <em>Pe</em> was pared back and a dot added above it to make{" "}
-        <em>Resh</em>. Similar handwork tucked a missing <em>Dalath</em> into
+        <em>Pē</em> was pared back and a dot added above it to make{" "}
+        <em>Rēsh</em>. Similar handwork tucked a missing <em>Dālaṯ</em> into
         Matthew 5:40 and restored the dropped first letter of “idols” (
         <Syr>ܦܬܲܟ݂ܪܹ̈ܐ</Syr>) in the closing verse of 1 John.
       </p>
 
       <Figure
         src="/images/mosul-peshitta/reprint-john-19-23.png"
-        alt="John 19:23 in the 1891 Mosul print above and the 1951 Beirut reprint below, showing Pe retouched by hand into Resh"
+        alt="John 19:23 in the 1891 Mosul print above and the 1951 Beirut reprint below, showing Pē retouched by hand into Rēsh"
         width={1600}
         height={418}
       >
@@ -281,7 +281,7 @@ export default function MosulPeshittaEdition() {
         First, the bare consonants of our text were compared against an
         independent digital edition of the Syriac New Testament. That turned up
         13 misread letters across the entire volume, every one of them an{" "}
-        <em>E</em> (<Syr>ܥ</Syr>) or a <em>Yodh</em> (<Syr>ܝ</Syr>) taken for a
+        <em>ʿĒ</em> (<Syr>ܥ</Syr>) or a <em>Yōḏ</em> (<Syr>ܝ</Syr>) taken for a
         look-alike. Second, we pulled out 590 words (outside Matthew) whose
         vowels or dots differed from how the same word was pointed everywhere
         else in the New Testament, enlarged them, and had fresh readers inspect
@@ -320,7 +320,7 @@ export default function MosulPeshittaEdition() {
           scans of the same leaf that appeared twice in the PDF came back
           identical across all 69 lines. The book’s older letterforms were kept,
           including the crossed-tail <span lang="ml">ൿ</span> used for the soft
-          Syriac <em>kaph</em> and the dot <em>reph</em> (
+          Syriac <em>Kāp</em> and the dot <em>reph</em> (
           <span lang="ml">ൎ</span>), while the commentary and marginal
           references were left out so the verses could align with the Syriac.
           Where the closing leaves of John are torn in the scanned copy, missing
@@ -375,7 +375,7 @@ export default function MosulPeshittaEdition() {
         Above the translations, a Malabar reading gives the sound of each
         verse: the Syriac written out in Malayalam script, with a Latin
         transliteration beneath it, as it is read according to the Malabar
-        tradition. The soft <em>kaph</em> is marked with a line under{" "}
+        tradition. The soft <em>Kāp</em> is marked with a line under{" "}
         <span lang="ml">ക</span>. This is still a work in progress. So far
         Matthew 1–10 has been proofread and is online, and further chapters
         will be added as they are checked. It can be turned off with the same
