@@ -306,5 +306,33 @@
     "duration": 82.198639,
     "size": 1330187,
     "added": "2026-12-09T10:01:55.390Z"
+  },
+  {
+    "id": "e3b8b26f-7a56-4ea2-8504-b700e3b16047",
+    "book": "john",
+    "chapter": 20,
+    "voice": "Mar Joseph Kallarangatt",
+    "description": "Evangelion reading - verses 24-29",
+    "courtesy": "Aramaic Project",
+    "url": "https://firebasestorage.googleapis.com/v0/b/hudra-d80ee.firebasestorage.app/o/peshitta%2Frecordings%2Fjohn%2F20%2F1796886032932-mar-joseph-kallarangatt.m4a?alt=media&token=32fc1bbe-c30a-4d1b-934e-801a242d0bef",
+    "path": "peshitta/recordings/john/20/1796886032932-mar-joseph-kallarangatt.m4a",
+    "type": "audio/x-m4a",
+    "duration": 94.830295,
+    "size": 1534038,
+    "added": "2026-12-10T07:00:42.383Z"
+  },
+  {
+    "id": "465260b5-ee1e-4c9d-aabd-e440710de354",
+    "book": "luke",
+    "chapter": 1,
+    "voice": "Fr. Paul Kodamullil",
+    "description": "Evangelion reading - verses 26-27, 37-38",
+    "courtesy": "Aramaic Project",
+    "url": "https://firebasestorage.googleapis.com/v0/b/hudra-d80ee.firebasestorage.app/o/peshitta%2Frecordings%2Fluke%2F1%2F1796887134190-fr-paul-kodamullil.m4a?alt=media&token=30c0dd19-9bb8-4e30-bcc7-85625de220d6",
+    "path": "peshitta/recordings/luke/1/1796887134190-fr-paul-kodamullil.m4a",
+    "type": "audio/x-m4a",
+    "duration": 69.566984,
+    "size": 1125939,
+    "added": "2026-12-10T07:19:03.808Z"
   }
 ]
