@@ -372,6 +372,16 @@ export default function MosulPeshittaEdition() {
         verse to a line; tapping a verse opens its translations below it.
       </p>
       <p>
+        Above the translations, a Malabar reading gives the sound of each
+        verse: the Syriac written out in Malayalam script, with a Latin
+        transliteration beneath it, as it is read according to the Malabar
+        tradition. The soft <em>kaph</em> is marked with a line under{" "}
+        <span lang="ml">ക</span>. This is still a work in progress. So far
+        Matthew 1–10 has been proofread and is online, and further chapters
+        will be added as they are checked. It can be turned off with the same
+        switches as the translations.
+      </p>
+      <p>
         Audio recordings have also begun to join the text on the chapter pages.
         The first set brought Matthew 1–8 read by Malpan Koonammakkal Thoma
         Kathanar (courtesy of Beth Aprem Nasrani Dayra), followed by liturgical
