@@ -2427,9 +2427,6 @@ export default function BookViewer({
                                       <SelectItem value="East Syriac Ctesiphon">
                                         East Syriac Ctesiphon
                                       </SelectItem>
-                                      <SelectItem value="Karshon">
-                                        Karshon
-                                      </SelectItem>
                                       <SelectItem value="Estrangelo Edessa">
                                         Estrangelo Edessa
                                       </SelectItem>

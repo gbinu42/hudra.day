@@ -315,7 +315,7 @@ export default function SyriacKeyboard({
             ${isSpecial ? "text-sm bg-gray-100" : ""}
           `}
           style={{
-            fontFamily: "East Syriac Adiabene, East Syriac Malankara, Karshon",
+            fontFamily: "East Syriac Adiabene, East Syriac Malankara",
             padding: "1px 0",
             margin: 0,
             minWidth: 0,
@@ -336,7 +336,7 @@ export default function SyriacKeyboard({
         onMouseDown={handleMousePress}
         title={title}
         style={{
-          fontFamily: "East Syriac Adiabene, East Syriac Malankara, Karshon",
+          fontFamily: "East Syriac Adiabene, East Syriac Malankara",
         }}
       >
         {display || char}

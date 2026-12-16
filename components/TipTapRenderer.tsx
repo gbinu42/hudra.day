@@ -132,8 +132,6 @@ export default function TipTapRenderer({
     // Return the font name directly as it should match the font family name
     // Add fallbacks for each Syriac font
     switch (fontType) {
-      case "Karshon":
-        return 'Karshon, "East Syriac Adiabene", "East Syriac Malankara", serif';
       case "East Syriac Adiabene":
         return '"East Syriac Adiabene", "East Syriac Malankara", serif';
       case "East Syriac Malankara":

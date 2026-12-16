@@ -1,6 +1,8 @@
+/* "Karshon" was an older build of East Syriac Adiabene. Pages saved with that
+   font name still ask for it, so the name now points at Adiabene. */
 @font-face {
   font-family: "Karshon";
-  src: url("/fonts/Karshon.ttf") format("truetype");
+  src: url("/fonts/SyrCOMAdiabene.ttf?v=12") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -299,36 +301,6 @@
 
   .font-syriac {
     font-family: "East Syriac Adiabene", serif;
-    font-feature-settings:
-      "liga" 1,
-      "clig" 1,
-      "calt" 1,
-      "ccmp" 1,
-      "locl" 1,
-      "mark" 1,
-      "mkmk" 1;
-    font-variant-ligatures: common-ligatures contextual;
-    text-rendering: optimizeLegibility;
-    -webkit-font-feature-settings:
-      "liga" 1,
-      "clig" 1,
-      "calt" 1,
-      "ccmp" 1,
-      "locl" 1,
-      "mark" 1,
-      "mkmk" 1;
-    -moz-font-feature-settings:
-      "liga" 1,
-      "clig" 1,
-      "calt" 1,
-      "ccmp" 1,
-      "locl" 1,
-      "mark" 1,
-      "mkmk" 1;
-  }
-
-  .font-karshon {
-    font-family: "Karshon", serif;
     font-feature-settings:
       "liga" 1,
       "clig" 1,
@@ -783,7 +755,6 @@
   }
 
   /* Better spacing for Syriac fonts */
-  .font-karshon .ProseMirror,
   .font-east-syriac-malankara .ProseMirror,
   .font-east-syriac-malankara-classical .ProseMirror {
     line-height: 2;

@@ -51,7 +51,6 @@ const fonts = [
   },
   { name: "East Syriac Mosul", value: "East Syriac Mosul" },
   { name: "East Syriac Mosul Joined", value: "East Syriac Mosul Joined" },
-  { name: "Karshon", value: "Karshon" },
   { name: "East Syriac Ctesiphon", value: "East Syriac Ctesiphon" },
   { name: "Estrangela Edessa", value: "Estrangelo Edessa" },
   { name: "Estrangela Qenneshrin", value: "Estrangelo Qenneshrin" },
