@@ -34,36 +34,36 @@ const TEXTS = [
 ];
 
 const LETTERS: [string, string][] = [
-  ["ܐ", "Alap"],
-  ["ܒ", "Beth"],
-  ["ܓ", "Gamal"],
-  ["ܕ", "Dalath"],
-  ["ܗ", "He"],
-  ["ܘ", "Waw"],
+  ["ܐ", "Ālap"],
+  ["ܒ", "Bēṯ"],
+  ["ܓ", "Gāmal"],
+  ["ܕ", "Dālaṯ"],
+  ["ܗ", "Hē"],
+  ["ܘ", "Wāw"],
   ["ܙ", "Zain"],
-  ["ܚ", "Heth"],
-  ["ܛ", "Teth"],
-  ["ܝ", "Yodh"],
-  ["ܟ", "Kaph"],
-  ["ܠ", "Lamadh"],
-  ["ܡ", "Mim"],
-  ["ܢ", "Nun"],
-  ["ܣ", "Semkath"],
-  ["ܥ", "E"],
-  ["ܦ", "Pe"],
-  ["ܨ", "Sadhe"],
-  ["ܩ", "Qoph"],
-  ["ܪ", "Rish"],
-  ["ܫ", "Shin"],
-  ["ܬ", "Taw"],
+  ["ܚ", "Ḥēṯ"],
+  ["ܛ", "Ṭēṯ"],
+  ["ܝ", "Yōḏ"],
+  ["ܟ", "Kāp"],
+  ["ܠ", "Lāmaḏ"],
+  ["ܡ", "Mīm"],
+  ["ܢ", "Nūn"],
+  ["ܣ", "Semkaṯ"],
+  ["ܥ", "ʿĒ"],
+  ["ܦ", "Pē"],
+  ["ܨ", "Ṣāḏē"],
+  ["ܩ", "Qōp"],
+  ["ܪ", "Rēsh"],
+  ["ܫ", "Shīn"],
+  ["ܬ", "Tāw"],
 ];
 
 const POINTS: [string, string][] = [
   ["ܲ", "Pthaha, short a"],
-  ["ܵ", "Zqapha, long a"],
-  ["ܸ", "Zlama, short e"],
-  ["ܹ", "Zlama, long e"],
-  ["ܼ", "Hbasa, i or u"],
+  ["ܵ", "Zqapa, long a"],
+  ["ܸ", "Zlama pshiqa, short e"],
+  ["ܹ", "Zlama qashya, long e"],
+  ["ܼ", "Hbasa or Rwasa, i or u"],
   ["ܿ", "Rwaha, o"],
   ["݁", "Qushshaya, hard"],
   ["݂", "Rukkakha, soft"],
@@ -364,7 +364,7 @@ export default function MosulPlayground() {
             disabled={!isMosul}
             onChange={(e) => setSecondTaw(e.target.checked)}
           />
-          Second form of Taw
+          Second form of Tāw
         </label>
         <label className="flex items-center gap-2">
           <input
@@ -374,7 +374,7 @@ export default function MosulPlayground() {
             disabled={!isMosul}
             onChange={(e) => setCrossedLamadh(e.target.checked)}
           />
-          Lamadh and Alap crossed
+          Lāmaḏ and Ālap crossed
         </label>
       </div>
     </div>

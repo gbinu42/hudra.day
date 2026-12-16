@@ -141,11 +141,11 @@ export default function EastSyriacMosul() {
 
       <Figure
         src="/images/mosul/semkath.jpg"
-        alt="Semkath three times: a single print, the average of many prints, and the outline drawn over it"
+        alt="Semkaṯ three times: a single print, the average of many prints, and the outline drawn over it"
         width={1608}
         height={520}
       >
-        The letter Semkath as printed in one place, the average of 160 prints,
+        The letter Semkaṯ as printed in one place, the average of 160 prints,
         and the outline used in the font.
       </Figure>
 
@@ -171,26 +171,26 @@ export default function EastSyriacMosul() {
 
       <Heading>Vowels and other details</Heading>
       <p>
-        When I compared the font with the book again, I noticed that the zqapha
-        (the long a) is not the same on every letter. On Yodh it is slanted and
-        low, while on Lamadh it is almost upright. The reason is that the
+        When I compared the font with the book again, I noticed that the zqapa
+        (the long a) is not the same on every letter. On Yōḏ it is slanted and
+        low, while on Lāmaḏ it is almost upright. The reason is that the
         letters were cast together with their vowels, so each letter has its own
-        zqapha. I had the vowels and dots measured on all the pages, and the
+        zqapa. I had the vowels and dots measured on all the pages, and the
         font now places them the way the book does.
       </p>
 
       <Figure
         src="/images/mosul/long-a.png"
-        alt="Yodh, Dalath, Mim, He, Semkath and Lamadh with the long a, in print and in the font"
+        alt="Yōḏ, Dālaṯ, Mīm, Hē, Semkaṯ and Lāmaḏ with the long a, in print and in the font"
         width={1600}
         height={635}
       >
-        Zqapha on Yodh, Dalath, Mim, He, Semkath and Lamadh, in the print (above)
+        Zqapa on Yōḏ, Dālaṯ, Mīm, Hē, Semkaṯ and Lāmaḏ, in the print (above)
         and in the font (below).
       </Figure>
 
       <p>
-        There is also a second form of Taw, which appears only now and then: 343
+        There is also a second form of Tāw, which appears only now and then: 343
         times in the whole New Testament, out of about 24,000. I could not find
         any rule for when it is used. Two examples are in the Lord’s Prayer, in
         the words for “kingdom” and “glory”. The font includes this form, but it
@@ -199,13 +199,13 @@ export default function EastSyriacMosul() {
 
       <Figure
         src="/images/mosul/second-taw.png"
-        alt="The Syriac words for kingdom and glory with the second form of Taw, in print and in the font"
+        alt="The Syriac words for kingdom and glory with the second form of Tāw, in print and in the font"
         width={1600}
         height={455}
       >
         The words for “kingdom” (right) and “and glory” (left) in Matthew 6:13,
-        in the print (above) and in the font (below). The Taw before the last
-        Alap is the second form.
+        in the print (above) and in the font (below). The Tāw before the last
+        Ālap is the second form.
       </Figure>
 
       <p>
