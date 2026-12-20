@@ -4,6 +4,7 @@ import { UnidentifiedRecording } from "@/lib/types/hymn";
 import UnidentifiedRecordingAdminActions from "@/components/hymns/UnidentifiedRecordingAdminActions";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
+import { isHttpUrl, openExternal } from "@/lib/safe-url";
 
 export default function UnidentifiedRecordingActions({
   recording,
@@ -12,25 +13,25 @@ export default function UnidentifiedRecordingActions({
 }) {
   const showOpen =
     (recording.type === "audio" || recording.type === "video") &&
-    recording.originalUrl &&
-    !recording.originalUrl.includes("firebasestorage.googleapis.com");
+    isHttpUrl(recording.originalUrl) &&
+    !recording.originalUrl!.includes("firebasestorage.googleapis.com");
 
   return (
     <div className="flex gap-2 shrink-0">
-      {recording.type === "youtube" && recording.url !== "pending" && (
+      {recording.type === "youtube" && isHttpUrl(recording.url) && (
         <Button
           size="sm"
           variant="outline"
-          onClick={() => window.open(recording.url, "_blank")}
+          onClick={() => openExternal(recording.url)}
         >
           Watch
         </Button>
       )}
-      {recording.type === "link" && recording.url !== "pending" && (
+      {recording.type === "link" && isHttpUrl(recording.url) && (
         <Button
           size="sm"
           variant="outline"
-          onClick={() => window.open(recording.url, "_blank")}
+          onClick={() => openExternal(recording.url)}
         >
           Visit
         </Button>
@@ -39,7 +40,7 @@ export default function UnidentifiedRecordingActions({
         <Button
           size="sm"
           variant="outline"
-          onClick={() => window.open(recording.originalUrl, "_blank")}
+          onClick={() => openExternal(recording.originalUrl)}
           className="flex items-center gap-1"
         >
           <ExternalLink className="h-4 w-4" />

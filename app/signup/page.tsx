@@ -26,6 +26,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { toast } from "sonner";
+import { authErrorMessage } from "@/lib/firebase-errors";
 import { Eye, EyeOff } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -84,11 +85,9 @@ export default function SignUpPage() {
       router.push("/");
     } catch (error: unknown) {
       console.error("Signup error:", error);
-      const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "Failed to create account. Please try again.";
-      toast.error(errorMessage);
+      toast.error(
+        authErrorMessage(error, "Could not create the account. Please try again.")
+      );
     } finally {
       setIsSubmitting(false);
     }

@@ -1,3 +1,5 @@
+import { ENABLE_EXPERIMENTAL_FEATURES } from "./config";
+
 export function formatFileSize(bytes: number): string {
   if (bytes === 0) return "0 Bytes";
   const k = 1024;
@@ -83,6 +85,13 @@ export function isAcceptedRecordingFile(
   // Audio field accepts audio files and video containers (audio will be stripped)
   return isAudioFile(file) || shouldExtractAudioFromVideo(file);
 }
+
+/**
+ * Taking the audio out of a video needs ffmpeg behind /api/extract-audio,
+ * which only runs under `next dev`. The live site is static files on GitHub
+ * Pages, where that address answers 405, so there a video stays a video.
+ */
+export const CAN_EXTRACT_AUDIO = ENABLE_EXPERIMENTAL_FEATURES;
 
 export async function extractAudioFromVideoFile(file: File): Promise<File> {
   const formData = new FormData();

@@ -159,6 +159,8 @@ export interface UnidentifiedRecording {
   description?: string;
   church?: string;
   suspectedHymnTitle?: string;
+  /** Missing on recordings from before reviews began: those count as approved. */
+  status?: RecordingStatus;
   createdAt: Date;
 }
 
@@ -178,6 +180,7 @@ export interface CreateUnidentifiedRecordingData {
   description?: string;
   church?: string;
   suspectedHymnTitle?: string;
+  status?: RecordingStatus;
 }
 
 // Main Hymn entity

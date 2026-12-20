@@ -1,0 +1,217 @@
+// Firestore security rules for hudra.day.
+// The live rules are the ones published in the Firebase console
+// (Firestore Database → Rules); this file is the copy to paste there.
+// Changes against the rules of 2026-12-20 are marked "CHANGED".
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check user role
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return request.auth != null && getUserRole() == 'admin';
+    }
+
+    function isEditor() {
+      return request.auth != null && getUserRole() == 'editor';
+    }
+
+    function isValidRecordingType(type) {
+      return type in ['audio', 'video', 'youtube', 'link'];
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // CHANGED: a recording's address must be a plain web address. A
+    // "javascript:" address would run code on hudra.day when someone
+    // (an admin reviewing it, say) clicks Watch, Visit or Open.
+    function isWebUrl(url) {
+      return url is string && url.matches('https?://.+');
+    }
+
+    // Users collection rules
+    match /users/{userId} {
+      // Users can read their own profile; admins can read all (user management)
+      allow read: if request.auth != null &&
+        (request.auth.uid == userId || getUserRole() == 'admin');
+
+      // CHANGED: a new profile is always a viewer. Before, "write" let anyone
+      // signed in give their own profile the role "admin".
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.role == 'viewer';
+
+      // CHANGED: people may update their own profile (name etc.), but not
+      // their own role or whether the account is active.
+      allow update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.get('isActive', true) == resource.data.get('isActive', true);
+
+      // Admins can update other users' roles and status
+      // (not other admins, not themselves, and nobody can be made admin here)
+      allow update: if isAdmin() &&
+        resource.data.role != 'admin' && request.auth.uid != userId &&
+        request.resource.data.role in ['viewer', 'editor'];
+    }
+
+    // Books
+    // CHANGED: "write" includes delete, so editors could delete books, pages
+    // and quiz answers although the rules meant only admins to.
+    match /books/{bookId} {
+      allow read: if true;
+      allow create, update: if isAdmin() || isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // Pages
+    match /pages/{pageId} {
+      allow read: if true;
+      allow create, update: if isAdmin() || isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // Liturgy images
+    match /liturgies/{liturgyId}/pages/{imageUrl} {
+      allow read: if true;
+      allow create, update: if isAdmin() || isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // General liturgy files (if needed for other documents, etc.)
+    match /liturgies/{liturgyId}/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAdmin() || isEditor();
+      allow delete: if isAdmin();
+    }
+
+    match /texts/{document=**} {
+      // All authenticated users can read texts
+      allow read: if request.auth != null;
+      // Editors and admins can create and update
+      allow create, update: if isAdmin() || isEditor();
+      // Only admins can delete
+      allow delete: if isAdmin();
+    }
+
+    // CHANGED: lets anyone signed in add one recording of their own to a
+    // hymn, waiting for review, and change nothing else. The hymn page has
+    // always offered this ("Submit an Audio/Video Recording"), but the rules
+    // allowed hymn updates to admins and editors only, so every viewer's
+    // recording was refused after its file had been uploaded.
+    function addsOwnPendingRecording() {
+      let before = resource.data.get('recordings', []);
+      let after = request.resource.data.get('recordings', []);
+      let added = after[after.size() - 1];
+      return isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['recordings', 'updatedAt'])
+        && after.size() == before.size() + 1
+        && after.hasAll(before)
+        && added is map
+        && added.status == 'pending'
+        && added.contributorId == request.auth.uid
+        && isValidRecordingType(added.type)
+        && isWebUrl(added.url)
+        && !('adminAudioUrl' in added);
+    }
+
+    // Hymns collection - public read, editors/admins can write
+    match /hymns/{hymnId} {
+      allow read: if true;
+      allow create: if isAdmin() || isEditor();
+      allow update: if isAdmin() || isEditor() || addsOwnPendingRecording();
+      allow delete: if isAdmin();
+    }
+
+    // Persons collection (authors, composers, etc.)
+    match /persons/{personId} {
+      allow read: if true;
+      allow create, update: if isAdmin() || isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // Quiz
+    match /quizAnswers/{questionId} {
+      allow read: if true;
+      allow create, update: if isAdmin() || isEditor();
+      allow delete: if isAdmin();
+    }
+
+    // Comments collection rules
+    match /comments/{commentId} {
+      // Anyone can read approved comments
+      allow read: if resource.data.status == 'approved';
+
+      // Authenticated users can read their own comments (regardless of status)
+      allow read: if request.auth != null &&
+                     resource.data.userId == request.auth.uid;
+
+      // Admins can read all comments
+      allow read: if isAdmin();
+
+      // Anyone (authenticated or not) can create comments, but they must start as 'pending'
+      allow create: if request.resource.data.status == 'pending' &&
+                       request.resource.data.comment is string &&
+                       request.resource.data.name is string &&
+                       request.resource.data.email is string &&
+                       request.resource.data.resourceType is string &&
+                       request.resource.data.resourceId is string;
+
+      // Only admins can update or delete comments
+      allow update, delete: if isAdmin();
+    }
+
+    match /unidentifiedRecordings/{recordingId} {
+      // Anyone can browse the list (the page hides recordings waiting for
+      // review from everyone but their sender and admins)
+      allow read: if true;
+
+      // CHANGED: signed-in users can submit; the record is written once, after
+      // the file is uploaded, so it must carry a real web address. Others'
+      // recordings wait for review (status "pending"); admins' are approved.
+      allow create: if isSignedIn()
+        && request.resource.data.contributorId == request.auth.uid
+        && request.resource.data.contributorName is string
+        && isValidRecordingType(request.resource.data.type)
+        && isWebUrl(request.resource.data.url)
+        && request.resource.data.createdAt is timestamp
+        && (request.resource.data.get('status', '') == 'pending' || isAdmin());
+
+      // CHANGED: only admins edit, approve or reject. (The creator no longer
+      // needs to fill in the address after uploading.)
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // --- resh qale (tune models) ---
+    match /reshQale/{reshQalaId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /reports/{id} {
+      function short(field, size) {
+        return request.resource.data[field] is string &&
+          request.resource.data[field].size() <= size;
+      }
+
+      allow create: if request.resource.data.keys().hasOnly(
+          ['path', 'place', 'column', 'text', 'correction', 'note', 'name', 'status', 'createdAt'])
+        && short('path', 100)
+        && short('place', 100)
+        && short('column', 1)
+        && short('text', 3000)
+        && short('correction', 3000)
+        && short('note', 1000)
+        && short('name', 100)
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt is timestamp;
+
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

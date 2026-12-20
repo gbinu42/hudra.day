@@ -25,6 +25,9 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { hymnService } from "@/lib/hymn-services";
+import { saveErrorMessage } from "@/lib/firebase-errors";
+import { checkUploadSize } from "@/lib/storage-upload";
+import { FormError, UploadProgress } from "@/components/ui/upload-progress";
 import {
   HymnImageGroup,
   CHURCH_TRADITIONS,
@@ -44,7 +47,14 @@ type HymnImageFormData = z.infer<typeof hymnImageSchema>;
 interface HymnImagesManagerProps {
   hymnId: string;
   imageGroups?: HymnImageGroup[];
-  onUpdate: () => void;
+  onUpdate: () => Promise<void> | void;
+}
+
+/** Firestore refuses undefined values, e.g. when no church is chosen. */
+function cleanGroup(group: HymnImageGroup): HymnImageGroup {
+  return Object.fromEntries(
+    Object.entries(group).filter(([, value]) => value !== undefined && value !== "")
+  ) as unknown as HymnImageGroup;
 }
 
 export default function HymnImagesManager({
@@ -54,6 +64,12 @@ export default function HymnImagesManager({
 }: HymnImagesManagerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<{
+    file: number;
+    of: number;
+    percent: number;
+  } | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [editingGroupIndex, setEditingGroupIndex] = useState<number | null>(
@@ -83,7 +99,26 @@ export default function HymnImagesManager({
   });
 
   const processFiles = useCallback((files: File[]) => {
+    const accepted: File[] = [];
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) {
+        toast.error(`“${file.name}” is not an image and was left out.`);
+        continue;
+      }
+      try {
+        checkUploadSize(file, "images");
+        accepted.push(file);
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : String(error));
+      }
+    }
+    files = accepted;
+    setSubmitError(null);
     setSelectedFiles(files);
+    if (files.length === 0) {
+      setPreviewUrls([]);
+      return;
+    }
 
     // Create preview URLs in the correct order
     const previews: string[] = new Array(files.length);
@@ -111,7 +146,6 @@ export default function HymnImagesManager({
 
   const handlePaste = useCallback(
     async (e: ClipboardEvent) => {
-      e.preventDefault();
       const items = e.clipboardData?.items;
       if (!items) return;
 
@@ -138,6 +172,9 @@ export default function HymnImagesManager({
       }
 
       if (imageFiles.length > 0) {
+        // Only take over the paste when it holds images, so that text can
+        // still be pasted into the description and source fields.
+        e.preventDefault();
         // Combine with existing files, maintaining order
         const allFiles = [...selectedFiles, ...imageFiles];
         processFiles(allFiles);
@@ -176,19 +213,42 @@ export default function HymnImagesManager({
   };
 
   const handleCancelEdit = () => {
+    setSubmitError(null);
     setEditingGroupIndex(null);
     reset();
     clearSelectedFiles();
     setIsOpen(false);
   };
 
+  // Files uploaded during the current save, removed again if it fails.
+  const uploadedUrls = useRef<string[]>([]);
+
+  const uploadSelected = async (): Promise<string[]> => {
+    const urls: string[] = [];
+    for (let i = 0; i < selectedFiles.length; i++) {
+      setUploadProgress({ file: i + 1, of: selectedFiles.length, percent: 0 });
+      const url = await hymnService.uploadFile(
+        hymnId,
+        selectedFiles[i],
+        "images",
+        (percent) =>
+          setUploadProgress({ file: i + 1, of: selectedFiles.length, percent })
+      );
+      urls.push(url);
+      uploadedUrls.current.push(url);
+    }
+    return urls;
+  };
+
   const onSubmit = async (data: HymnImageFormData) => {
     if (!isEditing && selectedFiles.length === 0) {
-      toast.error("Please select at least one image file");
+      setSubmitError("Please choose at least one image.");
       return;
     }
 
+    setSubmitError(null);
     setIsUploading(true);
+    uploadedUrls.current = [];
     try {
       // Get current hymn data
       const hymnDoc = await hymnService.getHymnById(hymnId);
@@ -205,42 +265,38 @@ export default function HymnImagesManager({
         const existingGroup = updatedGroups[editingGroupIndex!];
 
         // Upload new images if any were selected
+        if (!existingGroup) {
+          throw new Error(
+            "this image group was changed by someone else. Reload the page and try again"
+          );
+        }
         let imageUrls = existingGroup.images;
         if (selectedFiles.length > 0) {
-          const newUrls: string[] = [];
-          for (const file of selectedFiles) {
-            const url = await hymnService.uploadFile(hymnId, file, "images");
-            newUrls.push(url);
-          }
-          imageUrls = [...existingGroup.images, ...newUrls];
+          imageUrls = [...existingGroup.images, ...(await uploadSelected())];
         }
 
-        updatedGroups[editingGroupIndex!] = {
+        updatedGroups[editingGroupIndex!] = cleanGroup({
           churchName: data.churchName,
           images: imageUrls,
           description: data.description,
           source: data.source,
-        };
+        });
 
         await hymnService.updateHymn(hymnId, {
           hymnImageGroups: updatedGroups,
         });
 
-        toast.success("Hymn image group updated successfully!");
+        toast.success("Image group updated.");
       } else {
         // Add new image group
-        const imageUrls: string[] = [];
-        for (const file of selectedFiles) {
-          const url = await hymnService.uploadFile(hymnId, file, "images");
-          imageUrls.push(url);
-        }
+        const imageUrls = await uploadSelected();
 
-        const newGroup: HymnImageGroup = {
+        const newGroup: HymnImageGroup = cleanGroup({
           churchName: data.churchName,
           images: imageUrls,
           description: data.description,
           source: data.source,
-        };
+        });
 
         const updatedGroups = [...currentGroups, newGroup];
 
@@ -248,16 +304,28 @@ export default function HymnImagesManager({
           hymnImageGroups: updatedGroups,
         });
 
-        toast.success("Hymn images added successfully!");
+        toast.success(
+          `${imageUrls.length} image${imageUrls.length === 1 ? "" : "s"} added.`
+        );
       }
 
       handleCancelEdit();
-      onUpdate();
+      await onUpdate();
     } catch (error) {
       console.error("Error saving hymn images:", error);
-      toast.error(`Failed to ${isEditing ? "update" : "add"} hymn images`);
+      // Remove images uploaded in this attempt: they were not saved.
+      for (const url of uploadedUrls.current) {
+        hymnService.deleteFile(url).catch(() => undefined);
+      }
+      const message = saveErrorMessage(
+        error,
+        isEditing ? "update the image group" : "add the images"
+      );
+      setSubmitError(message);
+      toast.error(message, { duration: 10000 });
     } finally {
       setIsUploading(false);
+      setUploadProgress(null);
     }
   };
 
@@ -271,11 +339,11 @@ export default function HymnImagesManager({
       await hymnService.updateHymn(hymnId, {
         hymnImageGroups: updatedGroups,
       });
-      toast.success("Hymn image group deleted successfully!");
-      onUpdate();
+      toast.success("Image group deleted.");
+      await onUpdate();
     } catch (error) {
       console.error("Error deleting hymn image group:", error);
-      toast.error("Failed to delete hymn image group");
+      toast.error(saveErrorMessage(error, "delete the image group"));
     }
   };
 
@@ -404,11 +472,24 @@ export default function HymnImagesManager({
                   />
                 </div>
 
+                {uploadProgress && (
+                  <UploadProgress
+                    percent={uploadProgress.percent}
+                    fileName={
+                      uploadProgress.of > 1
+                        ? `image ${uploadProgress.file} of ${uploadProgress.of}`
+                        : selectedFiles[0]?.name
+                    }
+                  />
+                )}
+                <FormError message={submitError} />
+
                 <div className="flex justify-end gap-2">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handleCancelEdit}
+                    disabled={isUploading}
                   >
                     Cancel
                   </Button>
@@ -443,7 +524,12 @@ export default function HymnImagesManager({
           </div>
         ) : (
           <div className="space-y-6">
-            {sortByChurchPriority(imageGroups).map((group, groupIndex) => {
+            {sortByChurchPriority(
+              // Keep each group's place in the saved list: edit and delete
+              // go by it, and the sorted order is different.
+              imageGroups.map((group, savedIndex) => ({ ...group, savedIndex }))
+            ).map((group) => {
+              const groupIndex = group.savedIndex;
               const isExpanded = expandedImageGroups[groupIndex];
               const hasMultipleImages = group.images.length > 1;
 

@@ -10,15 +10,11 @@ import {
   type DocumentData,
   type QuerySnapshot,
 } from "firebase/firestore";
-import {
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject,
-} from "firebase/storage";
-import { db, storage } from "./firebase";
+import { db } from "./firebase";
+import { deleteFileByUrl, fileExtension, uploadFileWithProgress } from "./storage-upload";
 import {
   CreateUnidentifiedRecordingData,
+  RecordingStatus,
   UnidentifiedRecording,
 } from "./types/hymn";
 
@@ -34,6 +30,17 @@ function parseRecordingDoc(
   } as UnidentifiedRecording;
 }
 
+/** Recordings from before reviews began have no status: they count as approved. */
+export function recordingStatus(recording: { status?: RecordingStatus }): RecordingStatus {
+  return recording.status || "approved";
+}
+
+function withoutUndefined<T extends object>(data: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(data).filter(([, value]) => value !== undefined)
+  ) as Partial<T>;
+}
+
 export const unidentifiedRecordingService = {
   async getAll(): Promise<UnidentifiedRecording[]> {
     const recordingsQuery = query(
@@ -47,67 +54,73 @@ export const unidentifiedRecordingService = {
     );
   },
 
-  async create(
-    recordingData: CreateUnidentifiedRecordingData
-  ): Promise<string> {
+  /**
+   * Save a new recording. A file, if any, is uploaded first and the record is
+   * written once, with the file's address, so a failed upload leaves nothing
+   * half-made behind. Returns the saved recording.
+   */
+  async submit(
+    recordingData: CreateUnidentifiedRecordingData,
+    file?: File | null,
+    onProgress?: (percent: number) => void
+  ): Promise<UnidentifiedRecording> {
     const docRef = doc(collection(db, "unidentifiedRecordings"));
-    const newRecording = Object.fromEntries(
-      Object.entries({
-        ...recordingData,
-        createdAt: new Date(),
-      }).filter(([, value]) => value !== undefined)
-    );
+    let url = recordingData.url;
 
-    await setDoc(docRef, newRecording);
-    return docRef.id;
-  },
+    if (file && (recordingData.type === "audio" || recordingData.type === "video")) {
+      url = await this.uploadFile(docRef.id, file, recordingData.type, onProgress);
+    }
 
-  async updateUrl(recordingId: string, url: string): Promise<void> {
-    await updateDoc(doc(db, "unidentifiedRecordings", recordingId), { url });
+    const createdAt = new Date();
+    const newRecording = withoutUndefined({ ...recordingData, url, createdAt });
+
+    try {
+      await setDoc(docRef, newRecording);
+    } catch (error) {
+      // Don't leave an orphaned file behind when the record can't be saved.
+      if (url !== recordingData.url) {
+        await deleteFileByUrl(url).catch(() => undefined);
+      }
+      throw error;
+    }
+
+    return { id: docRef.id, ...newRecording, createdAt } as UnidentifiedRecording;
   },
 
   async updateFields(
     recordingId: string,
     fields: Partial<CreateUnidentifiedRecordingData>
   ): Promise<void> {
-    const cleanFields = Object.fromEntries(
-      Object.entries(fields).filter(([, value]) => value !== undefined)
+    await updateDoc(
+      doc(db, "unidentifiedRecordings", recordingId),
+      withoutUndefined(fields)
     );
-    await updateDoc(doc(db, "unidentifiedRecordings", recordingId), cleanFields);
+  },
+
+  async setStatus(recordingId: string, status: RecordingStatus): Promise<void> {
+    await updateDoc(doc(db, "unidentifiedRecordings", recordingId), { status });
   },
 
   async uploadFile(
     recordingId: string,
     file: File,
-    folder: "audio" | "video"
+    folder: "audio" | "video",
+    onProgress?: (percent: number) => void
   ): Promise<string> {
-    const fileExtension = file.name.split(".").pop() || "file";
-    const timestamp = Date.now();
-    const path = `unidentified-recordings/${recordingId}/${folder}/${timestamp}.${fileExtension}`;
-    const storageRef = ref(storage, path);
-    const uploadResult = await uploadBytes(storageRef, file);
-    return await getDownloadURL(uploadResult.ref);
+    const path = `unidentified-recordings/${recordingId}/${folder}/${Date.now()}.${fileExtension(file, folder === "audio" ? "mp3" : "mp4")}`;
+    return uploadFileWithProgress(path, file, folder, onProgress);
   },
 
   async deleteStorageFile(fileUrl?: string): Promise<void> {
-    if (!fileUrl?.includes("firebasestorage.googleapis.com")) {
-      return;
-    }
-
     try {
-      const url = new URL(fileUrl);
-      const pathMatch = url.pathname.match(/\/o\/(.+)\?/);
-      if (pathMatch) {
-        const filePath = decodeURIComponent(pathMatch[1]);
-        await deleteObject(ref(storage, filePath));
-      }
+      await deleteFileByUrl(fileUrl);
     } catch (error) {
       console.error("Error deleting storage file:", error);
     }
   },
 
   async delete(recordingId: string, fileUrl?: string): Promise<void> {
-    await this.deleteStorageFile(fileUrl);
     await deleteDoc(doc(db, "unidentifiedRecordings", recordingId));
+    await this.deleteStorageFile(fileUrl);
   },
 };

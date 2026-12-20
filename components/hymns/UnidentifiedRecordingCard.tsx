@@ -27,13 +27,17 @@ interface UnidentifiedRecordingCardProps {
   number: number;
   recording: UnidentifiedRecording;
   initialComments: Comment[];
+  /** The recording was sent by the person viewing the page. */
+  isOwn?: boolean;
 }
 
 export default function UnidentifiedRecordingCard({
   number,
   recording,
   initialComments,
+  isOwn = false,
 }: UnidentifiedRecordingCardProps) {
+  const status = recording.status || "approved";
   const metadataParts: string[] = [];
 
   if (recording.suspectedHymnTitle) {
@@ -85,6 +89,24 @@ export default function UnidentifiedRecordingCard({
             {recording.contributorName && (
               <p className="text-xs text-muted-foreground">
                 Added by {recording.contributorName}
+              </p>
+            )}
+            {status !== "approved" && (
+              <p className="text-xs">
+                <span
+                  className={`inline-block px-2 py-0.5 rounded-full font-medium ${
+                    status === "pending"
+                      ? "bg-yellow-100 text-yellow-800"
+                      : "bg-red-100 text-red-800"
+                  }`}
+                >
+                  {status === "pending" ? "Waiting for review" : "Not approved"}
+                </span>
+                {isOwn && status === "pending" && (
+                  <span className="text-muted-foreground ml-2">
+                    Only you and the admins can see this until it is approved.
+                  </span>
+                )}
               </p>
             )}
             <UnidentifiedRecordingPlayer recording={recording} />

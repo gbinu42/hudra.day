@@ -1,7 +1,10 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import UnidentifiedRecordingsClient from "@/components/hymns/UnidentifiedRecordingsClient";
-import { unidentifiedRecordingService } from "@/lib/unidentified-recording-services";
+import {
+  recordingStatus,
+  unidentifiedRecordingService,
+} from "@/lib/unidentified-recording-services";
 import { commentService } from "@/lib/comment-services";
 import { Comment } from "@/lib/types/comment";
 import { UnidentifiedRecording } from "@/lib/types/hymn";
@@ -75,7 +78,11 @@ export default async function UnidentifiedRecordingsPage() {
   let commentsByRecordingId: Record<string, Comment[]> = {};
 
   try {
-    recordings = await unidentifiedRecordingService.getAll();
+    // Only approved recordings go into the page that is built for everyone;
+    // ones waiting for review are added in the browser for their sender.
+    recordings = (await unidentifiedRecordingService.getAll()).filter(
+      (recording) => recordingStatus(recording) === "approved"
+    );
   } catch (error) {
     console.error("Error fetching unidentified recordings:", error);
   }

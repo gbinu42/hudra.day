@@ -1,5 +1,6 @@
 "use client";
 
+import { openExternal } from "@/lib/safe-url";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -228,7 +229,7 @@ export default function HymnDetail({
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => window.open(recording.url, "_blank")}
+                onClick={() => openExternal(recording.url)}
               >
                 Watch
               </Button>
@@ -237,7 +238,7 @@ export default function HymnDetail({
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => window.open(recording.url, "_blank")}
+                onClick={() => openExternal(recording.url)}
               >
                 Visit
               </Button>
@@ -250,7 +251,7 @@ export default function HymnDetail({
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => window.open(recording.originalUrl, "_blank")}
+                  onClick={() => openExternal(recording.originalUrl)}
                   className="flex items-center gap-1"
                 >
                   <ExternalLink className="h-4 w-4" />

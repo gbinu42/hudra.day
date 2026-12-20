@@ -26,6 +26,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { toast } from "sonner";
+import { authErrorMessage } from "@/lib/firebase-errors";
 import { Eye, EyeOff } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -71,11 +72,12 @@ export default function SignInPage() {
       router.push("/");
     } catch (error: unknown) {
       console.error("Signin error:", error);
-      const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "Failed to sign in. Please check your credentials and try again.";
-      toast.error(errorMessage);
+      toast.error(
+        authErrorMessage(
+          error,
+          "Could not sign in. Please check your email and password and try again."
+        )
+      );
     } finally {
       setIsSubmitting(false);
     }

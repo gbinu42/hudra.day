@@ -10,18 +10,18 @@ import {
   query,
   where,
   onSnapshot,
+  arrayUnion,
   type DocumentData,
   type QuerySnapshot,
   type DocumentSnapshot,
   type Unsubscribe,
 } from "firebase/firestore";
+import { db } from "./firebase";
 import {
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject,
-} from "firebase/storage";
-import { db, storage } from "./firebase";
+  deleteFileByUrl,
+  fileExtension,
+  uploadFileWithProgress,
+} from "./storage-upload";
 import {
   CreateHymnData,
   CreatePersonData,
@@ -323,32 +323,26 @@ export const hymnService = {
     hymnId: string,
     recordingData: CreateRecordingData,
     userRole?: string,
-  ): Promise<void> {
-    const hymnDoc = await this.getHymnById(hymnId);
-    if (!hymnDoc.exists()) {
-      throw new Error("Hymn not found");
-    }
-
-    const hymnData = hymnDoc.data();
-    const currentRecordings = hymnData?.recordings || [];
-
+  ): Promise<HymnRecording> {
     // Set status based on user role
     const status: RecordingStatus =
       userRole === "admin" ? "approved" : "pending";
 
     const newRecording: HymnRecording = {
-      id: `rec_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+      id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`,
       ...recordingData,
       status,
       createdAt: new Date(),
     };
 
-    const updatedRecordings = [...currentRecordings, newRecording];
-
+    // Appended with arrayUnion rather than by rewriting the list, so two
+    // people adding at once don't lose each other's recording, and so the
+    // Firestore rules can let contributors add (only) their own recording.
     await updateDoc(doc(db, "hymns", hymnId), {
-      recordings: updatedRecordings,
+      recordings: arrayUnion(newRecording),
       updatedAt: new Date(),
     });
+    return newRecording;
   },
 
   // Update recording in hymn
@@ -436,33 +430,18 @@ export const hymnService = {
     hymnId: string,
     file: File,
     folder: "images" | "audio" | "video",
+    onProgress?: (percent: number) => void,
   ): Promise<string> {
-    const fileExtension = file.name.split(".").pop() || "file";
-    const timestamp = Date.now();
-    const path = `hymns/${hymnId}/${folder}/${timestamp}.${fileExtension}`;
-    const storageRef = ref(storage, path);
-    const uploadResult = await uploadBytes(storageRef, file);
-    return await getDownloadURL(uploadResult.ref);
+    const fallback = folder === "images" ? "jpg" : folder === "audio" ? "mp3" : "mp4";
+    // A random tail keeps two files picked in the same millisecond apart.
+    const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const path = `hymns/${hymnId}/${folder}/${name}.${fileExtension(file, fallback)}`;
+    return uploadFileWithProgress(path, file, folder, onProgress);
   },
 
-  // Delete a file from Firebase Storage
+  // Delete a file from Firebase Storage, given its download URL
   async deleteFile(fileUrl: string): Promise<void> {
-    try {
-      // Extract the file path from the Firebase Storage URL
-      const url = new URL(fileUrl);
-      if (url.hostname === "firebasestorage.googleapis.com") {
-        // Extract the path from the URL
-        const pathMatch = url.pathname.match(/\/o\/(.+)\?/);
-        if (pathMatch) {
-          const filePath = decodeURIComponent(pathMatch[1]);
-          const fileRef = ref(storage, filePath);
-          await deleteObject(fileRef);
-        }
-      }
-    } catch (error) {
-      console.error("Error deleting file:", error);
-      throw error;
-    }
+    await deleteFileByUrl(fileUrl);
   },
 
   // Search hymns by category

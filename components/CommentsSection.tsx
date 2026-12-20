@@ -18,6 +18,8 @@ import { MessageSquare, Send, CheckCircle, Reply } from "lucide-react";
 import { commentService } from "@/lib/comment-services";
 import { Comment, ResourceType } from "@/lib/types/comment";
 import { useAuth } from "@/lib/hooks/useAuth";
+import { saveErrorMessage } from "@/lib/firebase-errors";
+import { toast } from "sonner";
 
 interface CommentsSectionProps {
   resourceType: ResourceType;
@@ -253,7 +255,9 @@ export default function CommentsSection({
       setSuccessDialogOpen(true);
     } catch (error) {
       console.error("Error submitting comment:", error);
-      alert("Failed to submit comment. Please try again.");
+      toast.error(saveErrorMessage(error, "send your comment"), {
+        duration: 10000,
+      });
     } finally {
       setSubmitting(false);
     }

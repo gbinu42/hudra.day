@@ -11,12 +11,15 @@ interface RecordingsClientProps {
   hymnId: string;
   recordings: HymnRecording[] | undefined;
   hymnName?: string;
+  /** Reloads the hymn's current recordings after a change. */
+  onUpdate: () => Promise<void> | void;
 }
 
 export default function RecordingsClient({
   hymnId,
   recordings,
   hymnName,
+  onUpdate,
 }: RecordingsClientProps) {
   const { user, userProfile } = useAuth();
   const [isClient, setIsClient] = useState(false);
@@ -45,11 +48,6 @@ export default function RecordingsClient({
     return null; // Don't show anything for non-logged-in users
   }
 
-  const handleRefresh = () => {
-    // Trigger a refresh by re-rendering
-    window.location.reload();
-  };
-
   return (
     <RecordingsManager
       hymnId={hymnId}
@@ -57,7 +55,7 @@ export default function RecordingsClient({
       contributorId={user.uid}
       contributorName={userProfile?.displayName || user.email || "Anonymous"}
       userRole={userProfile?.role}
-      onUpdate={handleRefresh}
+      onUpdate={onUpdate}
       hymnName={hymnName}
     />
   );

@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { authErrorMessage } from "@/lib/firebase-errors";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -59,23 +60,12 @@ export default function ForgotPasswordPage() {
       setIsEmailSent(true);
     } catch (error: unknown) {
       console.error("Password reset error:", error);
-      let errorMessage =
-        "Failed to send password reset email. Please try again.";
-
-      if (error instanceof Error) {
-        // Handle specific Firebase error codes
-        if (error.message.includes("auth/user-not-found")) {
-          errorMessage = "No account found with this email address.";
-        } else if (error.message.includes("auth/invalid-email")) {
-          errorMessage = "Please enter a valid email address.";
-        } else if (error.message.includes("auth/too-many-requests")) {
-          errorMessage = "Too many requests. Please try again later.";
-        } else {
-          errorMessage = error.message;
-        }
-      }
-
-      toast.error(errorMessage);
+      toast.error(
+        authErrorMessage(
+          error,
+          "Could not send the password reset email. Please try again."
+        )
+      );
     } finally {
       setIsSubmitting(false);
     }

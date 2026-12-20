@@ -46,10 +46,15 @@ import AudioTrimmer from "./AudioTrimmer";
 import { ENABLE_EXPERIMENTAL_FEATURES } from "@/lib/config";
 import {
   AUDIO_UPLOAD_ACCEPT,
+  CAN_EXTRACT_AUDIO,
   extractAudioFromVideoFile,
   isAcceptedRecordingFile,
   shouldExtractAudioFromVideo,
 } from "@/lib/format-file-size";
+import { saveErrorMessage } from "@/lib/firebase-errors";
+import { checkUploadSize } from "@/lib/storage-upload";
+import { isHttpUrl, openExternal } from "@/lib/safe-url";
+import { FormError, UploadProgress } from "@/components/ui/upload-progress";
 import { getYoutubeEmbedSrc } from "@/lib/youtube";
 import RecordingEmbed from "@/components/articles/RecordingEmbed";
 
@@ -86,17 +91,12 @@ const recordingSchema = z
     (data) => {
       // If URL is provided, it must be a valid URL
       if (data.url && data.url.length > 0) {
-        try {
-          new URL(data.url);
-          return true;
-        } catch {
-          return false;
-        }
+        return isHttpUrl(data.url);
       }
       return true;
     },
     {
-      message: "Please enter a valid URL",
+      message: "Please enter a full web address, starting with https://",
       path: ["url"],
     }
   );
@@ -109,7 +109,7 @@ interface RecordingsManagerProps {
   contributorId: string;
   contributorName: string;
   userRole?: string;
-  onUpdate: () => void;
+  onUpdate: () => Promise<void> | void;
   hymnName?: string;
 }
 
@@ -137,6 +137,8 @@ export default function RecordingsManager({
     MultiSelectOption[]
   >([]);
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [adminAudioFile, setAdminAudioFile] = useState<File | null>(null);
   const [downloadYoutubeAudio, setDownloadYoutubeAudio] = useState(false);
@@ -293,11 +295,37 @@ export default function RecordingsManager({
     }
 
     if (!isAcceptedRecordingFile(file, recordingType)) {
-      toast.error(`Please select a valid ${recordingType} file`);
+      toast.error(
+        recordingType === "audio"
+          ? `“${file.name}” is not an audio file. Please choose an MP3, M4A, WAV, OGG, OPUS, AAC, FLAC or WebM file.`
+          : `“${file.name}” is not a video file. Please choose an MP4, MOV, WebM, MKV or AVI file.`
+      );
       return;
     }
 
-    if (recordingType === "audio" && shouldExtractAudioFromVideo(file)) {
+    const isVideoForAudio =
+      recordingType === "audio" && shouldExtractAudioFromVideo(file);
+    try {
+      checkUploadSize(file, isVideoForAudio && !CAN_EXTRACT_AUDIO ? "video" : recordingType);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : String(error));
+      return;
+    }
+    setSubmitError(null);
+
+    if (isVideoForAudio && !CAN_EXTRACT_AUDIO) {
+      // The audio can't be taken out here, so add the file as a video.
+      setValue("type", "video");
+      setUploadFile(file);
+      setShowTrimmer(false);
+      setFileToTrim(null);
+      toast.info(
+        `“${file.name}” is a video file, so it will be added as a video recording.`
+      );
+      return;
+    }
+
+    if (isVideoForAudio) {
       setIsExtractingAudio(true);
       const toastId = toast.loading("Extracting audio from video...");
       try {
@@ -408,6 +436,8 @@ export default function RecordingsManager({
     setOriginalFileSize(0);
     setCompressedFileSize(0);
     setTitleManuallyEdited(false);
+    setSubmitError(null);
+    setUploadProgress(null);
   };
 
   // Handle YouTube audio download when checkbox is checked
@@ -682,7 +712,26 @@ export default function RecordingsManager({
   }, [compressAudio, uploadFile, isCompressing, recordingType]);
 
   const onSubmit = async (data: RecordingFormData) => {
+    if (
+      !isEditing &&
+      (data.type === "audio" || data.type === "video") &&
+      !uploadFile
+    ) {
+      setSubmitError("Please choose an audio or video file to upload.");
+      return;
+    }
+    if ((data.type === "youtube" || data.type === "link") && !data.url) {
+      setSubmitError("Please enter the web address of the recording.");
+      return;
+    }
+
+    setSubmitError(null);
     setIsUploading(true);
+    // Files uploaded in this attempt: removed again if saving fails.
+    const uploadedUrls: string[] = [];
+    const currentRecording = isEditing
+      ? recordings.find((r) => r.id === editingRecordingId)
+      : undefined;
     try {
       let finalUrl = "";
       let adminAudioUrl: string | undefined;
@@ -690,50 +739,28 @@ export default function RecordingsManager({
       // Handle file upload for audio/video (this becomes the main recording URL)
       if ((data.type === "audio" || data.type === "video") && uploadFile) {
         const folder = data.type === "audio" ? "audio" : "video";
-
-        // If editing, delete the old file before uploading the new one
-        if (isEditing) {
-          const currentRecording = recordings.find(
-            (r) => r.id === editingRecordingId
-          );
-          if (currentRecording && currentRecording.url) {
-            try {
-              await hymnService.deleteFile(currentRecording.url);
-            } catch (error) {
-              console.warn("Failed to delete old file:", error);
-              // Continue with upload even if deletion fails
-            }
-          }
-        }
-
-        finalUrl = await hymnService.uploadFile(hymnId, uploadFile, folder);
-      } else if (data.type === "audio" || data.type === "video") {
-        // For audio/video types, file upload is required only for new recordings
-        if (!isEditing) {
-          toast.error("Please upload a file for audio/video recordings");
-          setIsUploading(false);
-          return;
-        }
-        // For editing, we can keep the existing URL if no new file is uploaded
+        setUploadProgress(0);
+        finalUrl = await hymnService.uploadFile(
+          hymnId,
+          uploadFile,
+          folder,
+          setUploadProgress
+        );
+        uploadedUrls.push(finalUrl);
       } else if (data.type === "youtube" || data.type === "link") {
-        // For YouTube and external links, URL is required
         finalUrl = data.url || "";
-        if (!finalUrl) {
-          toast.error(
-            "Please provide a URL for YouTube videos and external links"
-          );
-          setIsUploading(false);
-          return;
-        }
       }
 
       // Handle admin audio upload for YouTube videos
       if (data.type === "youtube" && adminAudioFile && isAdmin) {
+        setUploadProgress(0);
         adminAudioUrl = await hymnService.uploadFile(
           hymnId,
           adminAudioFile,
-          "audio"
+          "audio",
+          setUploadProgress
         );
+        uploadedUrls.push(adminAudioUrl);
       }
 
       // Convert selected performers to performer objects
@@ -796,7 +823,22 @@ export default function RecordingsManager({
           editingRecordingId!,
           recordingData
         );
-        toast.success("Recording updated successfully!");
+        // The new file is saved, so the replaced one can go now.
+        if (uploadFile && currentRecording?.url && currentRecording.url !== finalUrl) {
+          hymnService.deleteFile(currentRecording.url).catch((error) =>
+            console.warn("Could not delete the replaced file:", error)
+          );
+        }
+        if (
+          adminAudioUrl &&
+          currentRecording?.adminAudioUrl &&
+          currentRecording.adminAudioUrl !== adminAudioUrl
+        ) {
+          hymnService.deleteFile(currentRecording.adminAudioUrl).catch((error) =>
+            console.warn("Could not delete the replaced admin audio:", error)
+          );
+        }
+        toast.success("Recording updated.");
       } else {
         // Add new recording
         const selectedUser =
@@ -842,19 +884,31 @@ export default function RecordingsManager({
 
         await hymnService.addRecording(hymnId, newRecordingData, userRole);
         if (userRole === "admin") {
-          toast.success("Recording added successfully!");
+          toast.success("Recording added. Everyone can see it now.");
         } else {
-          toast.success("Recording submitted for review!");
+          toast.success(
+            "Thank you! Your recording has been sent for review. It is shown to you below, marked “Waiting for review”; others will see it once an admin approves it.",
+            { duration: 10000 }
+          );
         }
       }
 
       handleCancelEdit();
-      onUpdate();
+      await onUpdate();
     } catch (error) {
       console.error("Error saving recording:", error);
-      toast.error(`Failed to ${isEditing ? "update" : "add"} recording`);
+      for (const url of uploadedUrls) {
+        hymnService.deleteFile(url).catch(() => undefined);
+      }
+      const message = saveErrorMessage(
+        error,
+        isEditing ? "update the recording" : "save your recording"
+      );
+      setSubmitError(message);
+      toast.error(message, { duration: 10000 });
     } finally {
       setIsUploading(false);
+      setUploadProgress(null);
     }
   };
 
@@ -865,22 +919,22 @@ export default function RecordingsManager({
 
     try {
       await hymnService.deleteRecording(hymnId, recordingId);
-      toast.success("Recording deleted successfully!");
-      onUpdate();
+      toast.success("Recording deleted.");
+      await onUpdate();
     } catch (error) {
       console.error("Error deleting recording:", error);
-      toast.error("Failed to delete recording");
+      toast.error(saveErrorMessage(error, "delete the recording"));
     }
   };
 
   const handleApprove = async (recordingId: string) => {
     try {
       await hymnService.updateRecordingStatus(hymnId, recordingId, "approved");
-      toast.success("Recording approved!");
-      onUpdate();
+      toast.success("Recording approved. Everyone can see it now.");
+      await onUpdate();
     } catch (error) {
       console.error("Error approving recording:", error);
-      toast.error("Failed to approve recording");
+      toast.error(saveErrorMessage(error, "approve the recording"));
     }
   };
 
@@ -891,11 +945,11 @@ export default function RecordingsManager({
 
     try {
       await hymnService.updateRecordingStatus(hymnId, recordingId, "rejected");
-      toast.success("Recording rejected!");
-      onUpdate();
+      toast.success("Recording rejected. Only its contributor and admins can see it.");
+      await onUpdate();
     } catch (error) {
       console.error("Error rejecting recording:", error);
-      toast.error("Failed to reject recording");
+      toast.error(saveErrorMessage(error, "reject the recording"));
     }
   };
 
@@ -976,10 +1030,11 @@ export default function RecordingsManager({
                             : "bg-red-100 text-red-800"
                         }`}
                       >
-                        {(recording.status || "approved")
-                          .charAt(0)
-                          .toUpperCase() +
-                          (recording.status || "approved").slice(1)}
+                        {(recording.status || "approved") === "pending"
+                          ? "Waiting for review"
+                          : (recording.status || "approved") === "rejected"
+                          ? "Not approved"
+                          : "Approved"}
                       </span>
                       {isAdmin &&
                         (recording.status || "approved") === "pending" && (
@@ -1003,6 +1058,14 @@ export default function RecordingsManager({
                           </div>
                         )}
                     </div>
+                    {!isAdmin &&
+                      recording.contributorId === contributorId &&
+                      (recording.status || "approved") === "pending" && (
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Only you and the admins can see this recording until
+                          it is approved.
+                        </p>
+                      )}
                     {/* Audio/Video/YouTube Player */}
                     {(recording.type === "audio" ||
                       recording.type === "video") && (
@@ -1067,7 +1130,7 @@ export default function RecordingsManager({
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => window.open(recording.url, "_blank")}
+                      onClick={() => openExternal(recording.url)}
                     >
                       Watch
                     </Button>
@@ -1076,7 +1139,7 @@ export default function RecordingsManager({
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => window.open(recording.url, "_blank")}
+                      onClick={() => openExternal(recording.url)}
                     >
                       Visit
                     </Button>
@@ -1089,9 +1152,7 @@ export default function RecordingsManager({
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() =>
-                          window.open(recording.originalUrl, "_blank")
-                        }
+                        onClick={() => openExternal(recording.originalUrl)}
                       >
                         Open
                       </Button>
@@ -1195,8 +1256,9 @@ export default function RecordingsManager({
                       </p>
                       {recordingType === "audio" && (
                         <p className="text-xs text-muted-foreground mb-2">
-                          Video files are accepted - audio will be extracted
-                          automatically
+                          {CAN_EXTRACT_AUDIO
+                            ? "Video files are accepted - audio will be extracted automatically"
+                            : "A video file chosen here is added as a video recording"}
                         </p>
                       )}
                       {isExtractingAudio && (
@@ -1227,7 +1289,8 @@ export default function RecordingsManager({
                     {uploadFile && (
                       <div className="space-y-2 mt-2">
                         <p className="text-sm text-muted-foreground">
-                          Selected: {uploadFile.name}
+                          Selected: {uploadFile.name} (
+                          {formatFileSize(uploadFile.size)})
                         </p>
                         {recordingType === "audio" &&
                           ENABLE_EXPERIMENTAL_FEATURES && (
@@ -1655,6 +1718,14 @@ export default function RecordingsManager({
                   />
                 </div>
 
+                {uploadProgress !== null && (
+                  <UploadProgress
+                    percent={uploadProgress}
+                    fileName={uploadFile?.name ?? adminAudioFile?.name}
+                  />
+                )}
+                <FormError message={submitError} />
+
                 <div className="flex justify-end gap-2">
                   <Button
                     type="button"
@@ -1664,13 +1735,25 @@ export default function RecordingsManager({
                   >
                     Cancel
                   </Button>
-                  <Button type="submit" disabled={isUploading || isDownloading}>
+                  <Button
+                    type="submit"
+                    disabled={
+                      isUploading ||
+                      isDownloading ||
+                      isCompressing ||
+                      isExtractingAudio
+                    }
+                  >
                     {isDownloading
                       ? "Downloading audio..."
+                      : isExtractingAudio
+                      ? "Extracting audio..."
+                      : isCompressing
+                      ? "Compressing audio..."
                       : isUploading
-                      ? isEditing
-                        ? "Updating..."
-                        : "Uploading..."
+                      ? uploadProgress !== null && uploadProgress < 100
+                        ? `Uploading… ${uploadProgress}%`
+                        : "Saving..."
                       : isEditing
                       ? "Update Recording"
                       : "Submit Recording"}

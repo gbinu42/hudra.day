@@ -10,11 +10,14 @@ import { HymnImageGroup } from "@/lib/types/hymn";
 interface ImagesClientProps {
   hymnId: string;
   imageGroups: HymnImageGroup[] | undefined;
+  /** Reloads the hymn's current images after a change. */
+  onUpdate: () => Promise<void> | void;
 }
 
 export default function ImagesClient({
   hymnId,
   imageGroups,
+  onUpdate,
 }: ImagesClientProps) {
   const { user, userProfile } = useAuth();
   const [isClient, setIsClient] = useState(false);
@@ -50,16 +53,11 @@ export default function ImagesClient({
     return null; // Don't show anything for non-admins
   }
 
-  const handleRefresh = () => {
-    // Trigger a refresh by re-rendering
-    window.location.reload();
-  };
-
   return (
     <HymnImagesManager
       hymnId={hymnId}
       imageGroups={imageGroups}
-      onUpdate={handleRefresh}
+      onUpdate={onUpdate}
     />
   );
 }

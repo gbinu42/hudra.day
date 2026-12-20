@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -18,8 +17,13 @@ import { unidentifiedRecordingService } from "@/lib/unidentified-recording-servi
 import { useAuth } from "@/lib/hooks/useAuth";
 import { useYoutubeAudioDownload } from "@/lib/hooks/useYoutubeAudioDownload";
 import { ENABLE_EXPERIMENTAL_FEATURES } from "@/lib/config";
+import { saveErrorMessage } from "@/lib/firebase-errors";
+import { checkUploadSize } from "@/lib/storage-upload";
+import { isHttpUrl } from "@/lib/safe-url";
+import { FormError, UploadProgress } from "@/components/ui/upload-progress";
 import {
   AUDIO_UPLOAD_ACCEPT,
+  CAN_EXTRACT_AUDIO,
   extractAudioFromVideoFile,
   formatFileSize,
   isAcceptedRecordingFile,
@@ -79,17 +83,12 @@ const recordingSchema = z
   .refine(
     (data) => {
       if (data.url && data.url.length > 0) {
-        try {
-          new URL(data.url);
-          return true;
-        } catch {
-          return false;
-        }
+        return isHttpUrl(data.url);
       }
       return true;
     },
     {
-      message: "Please enter a valid URL",
+      message: "Please enter a full web address, starting with https://",
       path: ["url"],
     }
   );
@@ -99,17 +98,22 @@ type RecordingFormData = z.infer<typeof recordingSchema>;
 interface UnidentifiedRecordingSubmitCardProps {
   editingRecording?: UnidentifiedRecording | null;
   onEditingRecordingChange?: (recording: UnidentifiedRecording | null) => void;
+  /** Called after a recording is submitted or updated, to show the current list. */
+  onSaved?: (recording?: UnidentifiedRecording) => Promise<void> | void;
 }
 
 export default function UnidentifiedRecordingSubmitCard({
   editingRecording = null,
   onEditingRecordingChange,
+  onSaved,
 }: UnidentifiedRecordingSubmitCardProps) {
   const isEditing = editingRecording !== null;
-  const router = useRouter();
   const { user, userProfile } = useAuth();
+  const isAdmin = userProfile?.role === "admin";
   const [showForm, setShowForm] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [compressAudio, setCompressAudio] = useState(false);
   const [isCompressing, setIsCompressing] = useState(false);
@@ -228,6 +232,7 @@ export default function UnidentifiedRecordingSubmitCard({
     setFileToTrim(null);
     setAudioBitrate("");
     setAudioDuration("");
+    setSubmitError(null);
     resetDownload();
   }, [editingRecording, reset]);
 
@@ -273,6 +278,8 @@ export default function UnidentifiedRecordingSubmitCard({
     setAudioBitrate("");
     setAudioDuration("");
     setSelectedPerformers([]);
+    setSubmitError(null);
+    setUploadProgress(null);
     resetDownload();
     reset();
     clearEditingState();
@@ -298,15 +305,43 @@ export default function UnidentifiedRecordingSubmitCard({
   };
 
   const handleFileSelect = async (file: File) => {
-    if (
-      (recordingType === "audio" || recordingType === "video") &&
-      !isAcceptedRecordingFile(file, recordingType)
-    ) {
-      toast.error(`Please select a valid ${recordingType} file`);
+    if (recordingType !== "audio" && recordingType !== "video") return;
+
+    if (!isAcceptedRecordingFile(file, recordingType)) {
+      toast.error(
+        recordingType === "audio"
+          ? `“${file.name}” is not an audio file. Please choose an MP3, M4A, WAV, OGG, OPUS, AAC, FLAC or WebM file.`
+          : `“${file.name}” is not a video file. Please choose an MP4, MOV, WebM, MKV or AVI file.`
+      );
       return;
     }
 
-    if (recordingType === "audio" && shouldExtractAudioFromVideo(file)) {
+    const isVideoForAudio =
+      recordingType === "audio" && shouldExtractAudioFromVideo(file);
+    try {
+      checkUploadSize(
+        file,
+        isVideoForAudio && !CAN_EXTRACT_AUDIO ? "video" : recordingType
+      );
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : String(error));
+      return;
+    }
+    setSubmitError(null);
+
+    if (isVideoForAudio && !CAN_EXTRACT_AUDIO) {
+      // The audio can't be taken out here, so add the file as a video.
+      setValue("type", "video");
+      setUploadFile(file);
+      setFileToTrim(null);
+      setShowTrimmer(false);
+      toast.info(
+        `“${file.name}” is a video file, so it will be added as a video recording.`
+      );
+      return;
+    }
+
+    if (isVideoForAudio) {
       setIsExtractingAudio(true);
       const toastId = toast.loading("Extracting audio from video...");
       try {
@@ -454,7 +489,7 @@ export default function UnidentifiedRecordingSubmitCard({
 
   const onSubmit = async (data: RecordingFormData) => {
     if (!user) {
-      toast.error("You must be signed in to submit a recording");
+      setSubmitError("Please sign in to submit a recording.");
       return;
     }
 
@@ -463,15 +498,16 @@ export default function UnidentifiedRecordingSubmitCard({
       (data.type === "audio" || data.type === "video") &&
       !uploadFile
     ) {
-      toast.error("Please upload a file for audio/video recordings");
+      setSubmitError("Please choose an audio or video file to upload.");
       return;
     }
 
     if ((data.type === "youtube" || data.type === "link") && !data.url) {
-      toast.error("Please provide a URL for YouTube videos and external links");
+      setSubmitError("Please enter the web address of the recording.");
       return;
     }
 
+    setSubmitError(null);
     setIsUploading(true);
 
     try {
@@ -504,67 +540,79 @@ export default function UnidentifiedRecordingSubmitCard({
           updateFields.originalUrl = data.url;
         }
 
+        let replacedUrl: string | null = null;
         if ((data.type === "audio" || data.type === "video") && uploadFile) {
-          await unidentifiedRecordingService.deleteStorageFile(
-            editingRecording.url
-          );
-          const finalUrl = await unidentifiedRecordingService.uploadFile(
+          setUploadProgress(0);
+          updateFields.url = await unidentifiedRecordingService.uploadFile(
             editingRecording.id,
             uploadFile,
-            data.type
+            data.type,
+            setUploadProgress
           );
-          updateFields.url = finalUrl;
+          replacedUrl = editingRecording.url;
         }
 
-        await unidentifiedRecordingService.updateFields(
-          editingRecording.id,
-          updateFields
-        );
-
-        toast.success("Recording updated successfully!");
-      } else if ((data.type === "audio" || data.type === "video") && uploadFile) {
-        const recordingData = {
-          url: "pending",
-          contributorId,
-          contributorName,
-          ...metadataFields,
-        };
-
-        const recordingId =
-          await unidentifiedRecordingService.create(recordingData);
-
-        const finalUrl = await unidentifiedRecordingService.uploadFile(
-          recordingId,
-          uploadFile,
-          data.type
-        );
-        await unidentifiedRecordingService.updateUrl(recordingId, finalUrl);
-
-        if (data.url) {
-          await unidentifiedRecordingService.updateFields(recordingId, {
-            originalUrl: data.url,
-          });
+        try {
+          await unidentifiedRecordingService.updateFields(
+            editingRecording.id,
+            updateFields
+          );
+        } catch (error) {
+          if (typeof updateFields.url === "string" && replacedUrl) {
+            await unidentifiedRecordingService.deleteStorageFile(
+              updateFields.url
+            );
+          }
+          throw error;
         }
-        toast.success("Unidentified recording submitted successfully!");
+        // Only now that the new file is saved is the old one removed.
+        if (replacedUrl) {
+          await unidentifiedRecordingService.deleteStorageFile(replacedUrl);
+        }
+
+        toast.success("Recording updated.");
+        handleCancel();
+        await onSaved?.();
       } else {
-        const recordingData = {
-          url: data.url || "",
-          contributorId,
-          contributorName,
-          ...metadataFields,
-        };
+        const hasFile =
+          (data.type === "audio" || data.type === "video") && !!uploadFile;
+        if (hasFile) setUploadProgress(0);
+        const saved = await unidentifiedRecordingService.submit(
+          {
+            url: hasFile ? "" : data.url || "",
+            ...(hasFile && data.url ? { originalUrl: data.url } : {}),
+            contributorId,
+            contributorName,
+            // Admins' recordings are shown at once; others' wait for review.
+            status: isAdmin ? "approved" : "pending",
+            ...metadataFields,
+          },
+          hasFile ? uploadFile : null,
+          setUploadProgress
+        );
 
-        await unidentifiedRecordingService.create(recordingData);
-        toast.success("Unidentified recording submitted successfully!");
+        if (isAdmin) {
+          toast.success("Recording added. Everyone can see it now.");
+        } else {
+          toast.success(
+            "Thank you! Your recording has been sent for review. It is shown to you in the list, marked “Waiting for review”; others will see it once an admin approves it.",
+            { duration: 10000 }
+          );
+        }
+        handleCancel();
+        await onSaved?.(saved);
       }
-
-      handleCancel();
-      router.refresh();
     } catch (error) {
       console.error("Error saving recording:", error);
-      toast.error(`Failed to ${isEditing ? "update" : "submit"} recording`);
+      const message = saveErrorMessage(
+        error,
+        isEditing ? "update the recording" : "submit your recording"
+      );
+      setSubmitError(message);
+      toast.error(message, { duration: 10000 });
     } finally {
       setIsUploading(false);
+      setUploadProgress(null);
     }
   };
 
@@ -655,8 +703,9 @@ export default function UnidentifiedRecordingSubmitCard({
                       </p>
                       {recordingType === "audio" && (
                         <p className="text-xs text-muted-foreground mb-2">
-                          Video files are accepted - audio will be extracted
-                          automatically
+                          {CAN_EXTRACT_AUDIO
+                            ? "Video files are accepted - audio will be extracted automatically"
+                            : "A video file chosen here is added as a video recording"}
                         </p>
                       )}
                       {isExtractingAudio && (
@@ -1013,6 +1062,14 @@ export default function UnidentifiedRecordingSubmitCard({
                   />
                 </div>
 
+                {uploadProgress !== null && (
+                  <UploadProgress
+                    percent={uploadProgress}
+                    fileName={uploadFile?.name}
+                  />
+                )}
+                <FormError message={submitError} />
+
                 <div className="flex justify-end gap-2">
                   <Button
                     type="button"
@@ -1024,16 +1081,23 @@ export default function UnidentifiedRecordingSubmitCard({
                   </Button>
                     <Button
                       type="submit"
-                      disabled={isUploading || isDownloading || isCompressing}
+                      disabled={
+                        isUploading ||
+                        isDownloading ||
+                        isCompressing ||
+                        isExtractingAudio
+                      }
                     >
                       {isCompressing
                         ? "Compressing audio..."
+                        : isExtractingAudio
+                          ? "Extracting audio..."
                         : isDownloading
                           ? "Downloading audio..."
                           : isUploading
-                            ? isEditing
-                              ? "Updating..."
-                              : "Uploading..."
+                            ? uploadProgress !== null && uploadProgress < 100
+                              ? `Uploading… ${uploadProgress}%`
+                              : "Saving..."
                             : isEditing
                               ? "Update Recording"
                               : "Submit Recording"}

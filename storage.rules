@@ -1,0 +1,108 @@
+// Firebase Storage security rules for hudra.day — PROPOSED.
+// The live rules are the ones published in the Firebase console
+// (Storage → Rules). Compare with those before publishing this: it covers
+// every path the site's code writes to, but not paths used only by other tools.
+//
+// The first time rules that read Firestore are published, the console asks
+// to let Storage read Firestore; allow it (needed for the role checks).
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return signedIn() && role() == 'admin';
+    }
+
+    function isEditor() {
+      return signedIn() && role() in ['admin', 'editor'];
+    }
+
+    // Keep these limits in step with MAX_UPLOAD_BYTES in lib/storage-upload.ts.
+    function underMB(mb) {
+      return request.resource.size <= mb * 1024 * 1024;
+    }
+
+    function isAudio() {
+      // Browsers call some WebM audio "video/webm".
+      return request.resource.contentType.matches('audio/.+')
+        || request.resource.contentType == 'video/webm';
+    }
+
+    function isVideo() {
+      return request.resource.contentType.matches('video/.+');
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.+');
+    }
+
+    // The site tags each upload with its uploader (customMetadata.uploadedBy),
+    // so that people can remove a file of theirs when saving its record fails.
+    function taggedAsMine() {
+      return request.resource.metadata != null
+        && request.resource.metadata.uploadedBy == request.auth.uid;
+    }
+
+    function uploadedByMe() {
+      return signedIn() && resource.metadata != null
+        && resource.metadata.uploadedBy == request.auth.uid;
+    }
+
+    // Recordings sent by visitors: any signed-in person may upload a file.
+    // Whether it is shown is decided by the Firestore record (reviewed by admins).
+    match /hymns/{hymnId}/audio/{file} {
+      allow read: if true;
+      allow create: if signedIn() && isAudio() && underMB(200)
+        && (isEditor() || taggedAsMine());
+      allow delete: if isAdmin() || uploadedByMe();
+    }
+
+    match /hymns/{hymnId}/video/{file} {
+      allow read: if true;
+      allow create: if signedIn() && isVideo() && underMB(500)
+        && (isEditor() || taggedAsMine());
+      allow delete: if isAdmin() || uploadedByMe();
+    }
+
+    match /unidentified-recordings/{recordingId}/audio/{file} {
+      allow read: if true;
+      allow create: if signedIn() && isAudio() && underMB(200)
+        && (isEditor() || taggedAsMine());
+      allow delete: if isAdmin() || uploadedByMe();
+    }
+
+    match /unidentified-recordings/{recordingId}/video/{file} {
+      allow read: if true;
+      allow create: if signedIn() && isVideo() && underMB(500)
+        && (isEditor() || taggedAsMine());
+      allow delete: if isAdmin() || uploadedByMe();
+    }
+
+    // Hymn images: admins (the site only offers this to admins) and editors.
+    match /hymns/{hymnId}/images/{file} {
+      allow read: if true;
+      allow create, update: if isEditor() && isImage() && underMB(25);
+      allow delete: if isAdmin();
+    }
+
+    // Book page scans: editors and admins (a page can be uploaded again).
+    match /pages/{bookId}/{file} {
+      allow read: if true;
+      allow create, update: if isEditor() && isImage();
+      allow delete: if isAdmin();
+    }
+
+    // Peshitta chapter recordings: added by the admin on the local dev page.
+    match /peshitta/recordings/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
