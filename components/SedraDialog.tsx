@@ -129,16 +129,39 @@ export default function SedraDialog({
       // Get the clicked word using a more precise method
       let clickedWord = "";
 
-      // Method 1: Try to get selected text first
+      // Method 1: Try to get selected text first. A selection made by
+      // dragging (or by a long press on a phone) is for copying: don't open
+      // the look-up over it. A double click selects one word: look that up.
       const selection = window.getSelection();
-      if (selection && selection.toString().trim()) {
-        clickedWord = selection.toString().trim();
+      const selectedText = selection?.toString().trim() || "";
+      if (selectedText && (mouseEvent.detail < 2 || /\s/.test(selectedText))) {
+        return;
+      }
+      if (selectedText) {
+        clickedWord = selectedText;
       } else {
         // Method 2: Get word at click position using range and text node
-        const range = document.caretRangeFromPoint(
-          mouseEvent.clientX,
-          mouseEvent.clientY
-        );
+        // caretRangeFromPoint in Safari and Chrome; Firefox only has
+        // caretPositionFromPoint
+        const doc = document as Document & {
+          caretPositionFromPoint?: (
+            x: number,
+            y: number
+          ) => { offsetNode: Node; offset: number } | null;
+        };
+        let range: Range | null = null;
+        if (typeof doc.caretRangeFromPoint === "function") {
+          range = doc.caretRangeFromPoint(mouseEvent.clientX, mouseEvent.clientY);
+        } else if (typeof doc.caretPositionFromPoint === "function") {
+          const position = doc.caretPositionFromPoint(
+            mouseEvent.clientX,
+            mouseEvent.clientY
+          );
+          if (position) {
+            range = document.createRange();
+            range.setStart(position.offsetNode, position.offset);
+          }
+        }
         if (range && range.startContainer.nodeType === Node.TEXT_NODE) {
           const textNode = range.startContainer;
           const text = textNode.textContent || "";
@@ -326,20 +349,11 @@ export default function SedraDialog({
 
     const containerElement = containerRef.current;
 
-    // Try both ProseMirror element and container
-    const proseMirrorElement = containerElement.querySelector(".ProseMirror");
-
-    if (proseMirrorElement) {
-      proseMirrorElement.addEventListener("click", handleWordClick);
-    }
-
-    // Also add to container as fallback
+    // One listener on the container: clicks in the text reach it too. (It
+    // was also on the text itself, so every click looked the word up twice.)
     containerElement.addEventListener("click", handleWordClick);
 
     return () => {
-      if (proseMirrorElement) {
-        proseMirrorElement.removeEventListener("click", handleWordClick);
-      }
       containerElement.removeEventListener("click", handleWordClick);
     };
   }, [language, handleWordClick, containerRef, enabled]);

@@ -11,6 +11,8 @@ import { peshittaOfBook } from "@/lib/peshitta";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { usePermissions } from "@/lib/rbac";
 import { bookService, pageService } from "@/lib/firebase-services";
+import { saveErrorMessage } from "@/lib/firebase-errors";
+import { toast } from "sonner";
 import { Book, BookStatus } from "@/lib/types/book";
 import {
   syriacToNumber,
@@ -246,6 +248,7 @@ export default function BookViewer({
   });
   const [addPageLoading, setAddPageLoading] = useState<boolean>(false);
   const [addPageError, setAddPageError] = useState<string>("");
+  const [addPageProgress, setAddPageProgress] = useState<string>("");
 
   // Edit book form state
   const [editBookDialogOpen, setEditBookDialogOpen] = useState<boolean>(false);
@@ -405,19 +408,41 @@ export default function BookViewer({
     );
   }, [editBookForm]);
 
+  // Going to another page leaves edit mode and shows that page's text, so
+  // unsaved changes would be lost without a word: ask first.
+  const confirmLeavePage = useCallback(() => {
+    if (
+      !editMode ||
+      !textContentJson ||
+      isContentEqual(textContentJson, originalTextContentJson)
+    ) {
+      return true;
+    }
+    return window.confirm(
+      "This page has changes that are not saved yet. Leave it and lose them? (Choose Cancel to stay and press Save.)"
+    );
+  }, [editMode, textContentJson, originalTextContentJson]);
+
+  const goToPage = useCallback(
+    (index: number) => {
+      if (index === selectedPageIndex || !confirmLeavePage()) return;
+      setEditMode(false);
+      setSelectedPageIndex(index);
+    },
+    [selectedPageIndex, confirmLeavePage]
+  );
+
   // Memoized navigation helpers
   const navigationHelpers = useMemo(() => {
     const pageCount = book?.pages?.length ?? 0;
     const goToPreviousPage = () => {
       if (selectedPageIndex > 0) {
-        setEditMode(false);
-        setSelectedPageIndex(selectedPageIndex - 1);
+        goToPage(selectedPageIndex - 1);
       }
     };
     const goToNextPage = () => {
       if (selectedPageIndex < pageCount - 1) {
-        setEditMode(false);
-        setSelectedPageIndex(selectedPageIndex + 1);
+        goToPage(selectedPageIndex + 1);
       }
     };
     return {
@@ -425,7 +450,7 @@ export default function BookViewer({
       goToNextPage,
       pageCount,
     };
-  }, [selectedPageIndex, book?.pages]);
+  }, [selectedPageIndex, book?.pages, goToPage]);
 
   const handleAddPageFormSubmit = async () => {
     if (!userProfile || addPageForm.files.length === 0) {
@@ -480,10 +505,10 @@ export default function BookViewer({
 
         try {
           // Update loading message to show progress
-          setAddPageError(
-            `Uploading page ${fileData.pageNumber} (${i + 1}/${
+          setAddPageProgress(
+            `Uploading page ${fileData.pageNumber} (${i + 1} of ${
               addPageForm.files.length
-            })...`
+            })…`
           );
 
           // Upload image
@@ -507,12 +532,14 @@ export default function BookViewer({
           console.error(`Error uploading page ${fileData.pageNumber}:`, err);
 
           // If any page fails, terminate the process and show error
+          setAddPageProgress("");
           setAddPageError(
-            `Failed to upload page ${fileData.pageNumber} (${
-              fileData.file.name
-            }). Process terminated. ${
+            `${saveErrorMessage(
+              err,
+              `upload page ${fileData.pageNumber} (${fileData.file.name})`
+            )} The remaining pages were not uploaded.${
               uploadedPageNumbers.length > 0
-                ? `${uploadedPageNumbers.length} page(s) were successfully uploaded before the error.`
+                ? ` Pages ${uploadedPageNumbers.join(", ")} were uploaded before this and are saved.`
                 : ""
             }`
           );
@@ -522,6 +549,12 @@ export default function BookViewer({
 
       // All pages uploaded successfully
       setAddPageError("");
+      setAddPageProgress("");
+      toast.success(
+        uploadedPageNumbers.length === 1
+          ? `Page ${uploadedPageNumbers[0]} added.`
+          : `${uploadedPageNumbers.length} pages added.`
+      );
 
       // Real-time listener will automatically update pages
       // Wait a moment for the listener to update, then select the first new page
@@ -541,9 +574,10 @@ export default function BookViewer({
       setAddPageDialogOpen(false);
     } catch (err) {
       console.error("Error in upload process:", err);
-      setAddPageError("Failed to add pages. Please try again.");
+      setAddPageError(saveErrorMessage(err, "add the pages"));
     } finally {
       setAddPageLoading(false);
+      setAddPageProgress("");
     }
   };
 
@@ -666,7 +700,7 @@ export default function BookViewer({
         );
       }
 
-      console.log("Save successful");
+      toast.success("Transcription saved.");
 
       // Update the original content to the saved content
       setOriginalTextContentJson(textContentJson);
@@ -675,8 +709,10 @@ export default function BookViewer({
       setEditMode(false);
     } catch (err) {
       console.error("Error saving transcription", err);
-      // Show error to user (you might want to add a toast notification here)
-      alert("Failed to save transcription. Please try again.");
+      toast.error(
+        `${saveErrorMessage(err, "save the transcription")} Your text is still in the editor.`,
+        { duration: 10000 }
+      );
     } finally {
       setSaving(false);
     }
@@ -776,7 +812,7 @@ export default function BookViewer({
       setPageStatusDialogOpen(false);
     } catch (err) {
       console.error("Error updating page status:", err);
-      alert("Failed to update page status. Please try again.");
+      toast.error(saveErrorMessage(err, "change the page status"));
     } finally {
       setPageStatusLoading(false);
     }
@@ -1309,8 +1345,7 @@ export default function BookViewer({
                   onValueChange={(value) => {
                     const pageNum = parseInt(value);
                     if (pageNum >= 1 && pageNum <= pageCount) {
-                      setEditMode(false);
-                      setSelectedPageIndex(pageNum - 1);
+                      goToPage(pageNum - 1);
                     }
                   }}
                 >
@@ -1388,8 +1423,7 @@ export default function BookViewer({
                   onValueChange={(value) => {
                     const pageNum = parseInt(value);
                     if (pageNum >= 1 && pageNum <= pageCount) {
-                      setEditMode(false);
-                      setSelectedPageIndex(pageNum - 1);
+                      goToPage(pageNum - 1);
                     }
                   }}
                 >
@@ -1604,8 +1638,16 @@ export default function BookViewer({
                         </div>
                       )}
 
+                      {addPageProgress && (
+                        <div
+                          className="bg-blue-50 border border-blue-200 rounded p-3"
+                          role="status"
+                        >
+                          <p className="text-sm text-blue-700">{addPageProgress}</p>
+                        </div>
+                      )}
                       {addPageError && (
-                        <div className="bg-red-50 border border-red-200 rounded p-3">
+                        <div className="bg-red-50 border border-red-200 rounded p-3" role="alert">
                           <p className="text-sm text-red-600">{addPageError}</p>
                         </div>
                       )}
@@ -2310,8 +2352,18 @@ export default function BookViewer({
                               </div>
                             )}
 
+                            {addPageProgress && (
+                              <div
+                                className="bg-blue-50 border border-blue-200 rounded p-3"
+                                role="status"
+                              >
+                                <p className="text-sm text-blue-700">
+                                  {addPageProgress}
+                                </p>
+                              </div>
+                            )}
                             {addPageError && (
-                              <div className="bg-red-50 border border-red-200 rounded p-3">
+                              <div className="bg-red-50 border border-red-200 rounded p-3" role="alert">
                                 <p className="text-sm text-red-600">
                                   {addPageError}
                                 </p>
@@ -2506,6 +2558,9 @@ export default function BookViewer({
                                     <Button
                                       size="sm"
                                       onClick={() => {
+                                        // Cancel sits next to Save: don't
+                                        // throw changes away on a mis-tap
+                                        if (!confirmLeavePage()) return;
                                         setEditMode(false);
                                         // Reset content to original values
                                         setTextContentJson(

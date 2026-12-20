@@ -293,77 +293,10 @@ export default function TipTapRenderer({
     }
   }, [editor, measureParagraphPositions]);
 
-  // Add word IDs to rendered content after TipTap renders - only when Sedra is enabled
-  useEffect(() => {
-    if (editor && containerRef.current && showSedraMeanings) {
-      const addWordIds = () => {
-        const proseMirrorElement =
-          containerRef.current?.querySelector(".ProseMirror");
-        if (!proseMirrorElement) return;
-
-        const textNodes: Text[] = [];
-        const walker = document.createTreeWalker(
-          proseMirrorElement,
-          NodeFilter.SHOW_TEXT,
-          null
-        );
-
-        let node;
-        while ((node = walker.nextNode())) {
-          textNodes.push(node as Text);
-        }
-
-        textNodes.forEach((textNode, nodeIndex) => {
-          const text = textNode.textContent || "";
-          if (text.trim()) {
-            const words = text.split(/(\s+)/);
-            if (words.length > 1) {
-              const fragment = document.createDocumentFragment();
-
-              words.forEach((word, wordIndex) => {
-                if (word.trim()) {
-                  const span = document.createElement("span");
-                  span.textContent = word;
-                  span.setAttribute(
-                    "data-word-id",
-                    `word-${Date.now()}-${nodeIndex}-${wordIndex}`
-                  );
-                  span.style.display = "inline";
-                  fragment.appendChild(span);
-                } else {
-                  // Keep whitespace as text nodes
-                  fragment.appendChild(document.createTextNode(word));
-                }
-              });
-
-              textNode.parentNode?.replaceChild(fragment, textNode);
-            }
-          }
-        });
-      };
-
-      // Run after editor renders
-      const timer = setTimeout(addWordIds, 100);
-
-      return () => clearTimeout(timer);
-    } else if (editor && containerRef.current && !showSedraMeanings) {
-      // Remove word wrapping when Sedra is disabled
-      const removeWordIds = () => {
-        const proseMirrorElement =
-          containerRef.current?.querySelector(".ProseMirror");
-        if (!proseMirrorElement) return;
-
-        const wordSpans = proseMirrorElement.querySelectorAll("[data-word-id]");
-        wordSpans.forEach((span) => {
-          const textNode = document.createTextNode(span.textContent || "");
-          span.parentNode?.replaceChild(textNode, span);
-        });
-      };
-
-      const timer = setTimeout(removeWordIds, 100);
-      return () => clearTimeout(timer);
-    }
-  }, [editor, content, showSedraMeanings]);
+  // Words are no longer wrapped in spans for the Sedra look-up: changing the
+  // editor's DOM behind ProseMirror's back made it map selections to the wrong
+  // places (a selection jumped elsewhere a moment after it was made). The
+  // look-up finds the word at the tap or click position instead.
 
   // Update font family and size dynamically
   useEffect(() => {
@@ -525,25 +458,12 @@ export default function TipTapRenderer({
           : ""}
 
         .ProseMirror ::selection {
-          background-color: #e5e7eb !important; /* Light gray */
+          background-color: rgba(37, 99, 235, 0.25) !important; /* light blue: grey was hard to see */
         }
 
         .ProseMirror ::-moz-selection {
-          background-color: #e5e7eb !important; /* Light gray for Firefox */
+          background-color: rgba(37, 99, 235, 0.25) !important;
         }
-
-        /* Ensure word spans are visible and clickable - only when Sedra is enabled */
-        ${showSedraMeanings
-          ? `
-        .ProseMirror [data-word-id] {
-          cursor: pointer !important;
-        }
-
-        .ProseMirror [data-word-id]:hover {
-          background-color: rgba(229, 231, 235, 0.5) !important;
-        }
-        `
-          : ""}
 
         /* Footnotes styling */
         .ProseMirror ol.footnotes {

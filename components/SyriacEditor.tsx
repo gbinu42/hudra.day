@@ -234,6 +234,7 @@ export default function SyriacEditor({
 
   // Line numbers state
   const containerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const [linePositions, setLinePositions] = useState<number[]>([]);
 
   // Set default keyboard state based on language and mobile
@@ -322,7 +323,11 @@ export default function SyriacEditor({
           processedText = processedText
             .replace(/ൻറെ/g, "ന്റെ")
             .replace(/ണ്ടു(?=[\s.,;:!?]|$)/g, "ണ്ട്")
-            .replace(/(?<!ന്)നു(?=[\s.,;:!?]|$)/g, "ന്")
+            .replace(/നു(?=[\s.,;:!?]|$)/g, (match, offset: number, text: string) =>
+              // not after ന് (a lookbehind, (?<!ന്), would stop the whole
+              // editor from loading in Safari before iOS 16.4)
+              text.slice(Math.max(0, offset - 2), offset) === "ന്" ? match : "ന്"
+            )
             .replace(/ത്തു(?=[\s.,;:!?]|$)/g, "ത്ത്")
             .replace(/ക്കു(?=[\s.,;:!?]|$)/g, "ക്ക്")
             .replace(/ട്ടു(?=[\s.,;:!?]|$)/g, "ട്ട്")
@@ -382,7 +387,11 @@ export default function SyriacEditor({
           processedHTML = processedHTML
             .replace(/ൻറെ/g, "ന്റെ")
             .replace(/ണ്ടു(?=[\s.,;:!?]|$)/g, "ണ്ട്")
-            .replace(/(?<!ന്)നു(?=[\s.,;:!?]|$)/g, "ന്")
+            .replace(/നു(?=[\s.,;:!?]|$)/g, (match, offset: number, text: string) =>
+              // not after ന് (a lookbehind, (?<!ന്), would stop the whole
+              // editor from loading in Safari before iOS 16.4)
+              text.slice(Math.max(0, offset - 2), offset) === "ന്" ? match : "ന്"
+            )
             .replace(/ത്തു(?=[\s.,;:!?]|$)/g, "ത്ത്")
             .replace(/ക്കു(?=[\s.,;:!?]|$)/g, "ക്ക്")
             .replace(/ട്ടു(?=[\s.,;:!?]|$)/g, "ട്ട്")
@@ -682,6 +691,52 @@ export default function SyriacEditor({
     }
   }, [keyboardCollapsed, isTouchDevice]);
 
+  // On phones and tablets the on-screen keyboard is fixed over the bottom of
+  // the page: when the editor scrolls the cursor into view, keep it above the
+  // keyboard (and below the sticky site header), not hidden behind it.
+  useEffect(() => {
+    if (!editor || !isTouchDevice) return;
+    const keyboardEl = document.querySelector(
+      '[data-keyboard="syriac"]'
+    ) as HTMLElement | null;
+    const bottom =
+      keyboardVisible && keyboardEl ? keyboardEl.offsetHeight + 40 : 20;
+    editor.setOptions({
+      editorProps: {
+        ...editor.options.editorProps,
+        scrollMargin: { top: 90, bottom, left: 5, right: 5 },
+        scrollThreshold: { top: 90, bottom, left: 0, right: 0 },
+      },
+    });
+  }, [editor, isTouchDevice, keyboardVisible, keyboardCollapsed]);
+
+  // On a phone the on-screen keyboard covers the lower half of the screen,
+  // and the editor usually starts below it (under the page or book header):
+  // when it opens, bring it up to just under the sticky site header.
+  const scrolledIntoViewRef = useRef(false);
+  useEffect(() => {
+    if (!editor || !editable || !isTouchDevice || !keyboardVisible) return;
+    if (scrolledIntoViewRef.current || !rootRef.current) return;
+    // Wait a frame for the keyboard to be laid out
+    const frame = requestAnimationFrame(() => {
+      if (!rootRef.current) return;
+      scrolledIntoViewRef.current = true;
+      const keyboardEl = document.querySelector('[data-keyboard="syriac"]');
+      const keyboardTop = keyboardEl
+        ? keyboardEl.getBoundingClientRect().top
+        : window.innerHeight;
+      const textTop = editor.view.dom.getBoundingClientRect().top;
+      const rootTop = rootRef.current.getBoundingClientRect().top;
+      if (textTop > keyboardTop - 80 || rootTop < 0) {
+        window.scrollTo({
+          top: window.scrollY + rootTop - 72,
+          behavior: "smooth",
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [editor, editable, isTouchDevice, keyboardVisible]);
+
   const handleFontChange = useCallback(
     (value: string) => {
       setSelectedFont(value);
@@ -775,17 +830,31 @@ export default function SyriacEditor({
 
   const handleKeyboardBackspace = useCallback(() => {
     if (!editor) return;
-    const { from, to } = editor.state.selection;
-    if (from === to && from > 0) {
-      // Delete character before cursor
+    const { from, to, $from } = editor.state.selection;
+    if (from !== to) {
+      // Delete selection
+      editor.chain().focus().deleteSelection().run();
+    } else if ($from.parentOffset > 0) {
+      // Delete the character before the cursor: a vowel or other mark on
+      // its own, but both halves of a surrogate pair (emoji), never one
+      const before = $from.parent.textBetween(
+        Math.max(0, $from.parentOffset - 2),
+        $from.parentOffset,
+        undefined,
+        "\ufffc"
+      );
+      const size = /^[\ud800-\udbff][\udc00-\udfff]$/.test(before) ? 2 : 1;
       editor
         .chain()
         .focus()
-        .deleteRange({ from: from - 1, to: from })
+        .deleteRange({ from: from - size, to: from })
         .run();
-    } else if (from !== to) {
-      // Delete selection
-      editor.chain().focus().deleteSelection().run();
+    } else {
+      // At the start of a paragraph: join it to the one before, as the
+      // Backspace key does (deleting the position before did nothing)
+      if (!editor.chain().focus().joinBackward().run()) {
+        editor.chain().focus().selectNodeBackward().run();
+      }
     }
   }, [editor]);
 
@@ -824,6 +893,7 @@ export default function SyriacEditor({
   return (
     <>
       <div
+        ref={rootRef}
         className={`w-full max-w-4xl mx-auto border border-border rounded-lg overflow-hidden bg-card flex flex-col ${className}`}
       >
         {/* Toolbar */}
@@ -1078,6 +1148,16 @@ export default function SyriacEditor({
         <div
           className="flex-1 p-6 lg:px-8 xl:px-8 focus-within:outline-none cursor-text overflow-y-auto"
           dir={isRTL ? "rtl" : "ltr"}
+          style={{
+            // Text without a font of its own (all newly typed text, as the
+            // font chosen at the start is lost as soon as the cursor moves)
+            // is shown in the chosen font; Adiabene supplies letters the
+            // chosen font lacks, e.g. Garshuni ones, which iPhones have no
+            // system font for.
+            fontFamily: `"${selectedFont}", "East Syriac Adiabene", "Hudra Syriac Fallback", serif`,
+            // the size such text has on the page when read (TipTapRenderer)
+            fontSize: "24pt",
+          }}
           onClick={() => {
             editor?.chain().focus().run();
             // On non-touch mobile devices, show keyboard when clicking editor area
@@ -1215,11 +1295,11 @@ export default function SyriacEditor({
             }
 
             .ProseMirror ::selection {
-              background-color: #e5e7eb !important; /* Light gray */
+              background-color: rgba(37, 99, 235, 0.25) !important; /* light blue: grey was hard to see */
             }
 
             .ProseMirror ::-moz-selection {
-              background-color: #e5e7eb !important; /* Light gray for Firefox */
+              background-color: rgba(37, 99, 235, 0.25) !important;
             }
 
             /* Ensure ligatures work for all Syriac fonts */

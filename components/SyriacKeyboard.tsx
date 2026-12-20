@@ -2,7 +2,15 @@
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { X, Move, Minimize2, Maximize2, Trash2 } from "lucide-react";
+import {
+  X,
+  Move,
+  Minimize2,
+  Maximize2,
+  Trash2,
+  CornerDownLeft,
+  Delete,
+} from "lucide-react";
 
 interface SyriacKeyboardProps {
   isVisible: boolean;
@@ -68,6 +76,30 @@ const playTapSound = (() => {
   };
 })();
 
+// The touch layout is also used on touch-screen laptops, where keys are
+// pressed with a mouse too. React makes touchstart listeners passive, so
+// preventDefault() in onTouchStart does not stop the mouse events the browser
+// sends after a tap; mouse presses that follow a touch are skipped instead.
+let lastTouchTime = 0;
+const pressHandlers = (action: () => void) => ({
+  onTouchStart: () => {
+    lastTouchTime = Date.now();
+    // Insert character FIRST (synchronous)
+    action();
+    // Play sound in background (fire-and-forget)
+    playTapSound();
+  },
+  onTouchEnd: () => {
+    lastTouchTime = Date.now();
+  },
+  onMouseDown: (e: React.MouseEvent) => {
+    // Keep the editor focused, as on the desktop keyboard
+    e.preventDefault();
+    if (Date.now() - lastTouchTime < 1000) return;
+    action();
+  },
+});
+
 const keyboardData = {
   basicLetters: [
     { char: "ܐ", title: "U+0710 - SYRIAC LETTER ALAPH" },
@@ -125,7 +157,7 @@ const keyboardData = {
     { char: "ܼ", title: "U+073C - SYRIAC HBASA-ESASA DOTTED", display: "ܘܼ" },
     { char: "ܿ", title: "U+073F - SYRIAC RWAHA", display: "ܘܿ" },
     { char: "̈", title: "U+0308 - COMBINING DIAERESIS (SYAME)", display: "ܘ̈" },
-    { char: "̤", title: "U+0308 - COMBINING DIAERESIS BELOW", display: "ܘ̤" },
+    { char: "̤", title: "U+0324 - COMBINING DIAERESIS BELOW", display: "ܘ̤" },
     { char: "݀", title: "U+0740 - SYRIAC FEMININE DOT", display: "ܘ݀" },
     { char: "݁", title: "U+0741 - SYRIAC QUSHAYA", display: "ܘ݁" },
     { char: "݂", title: "U+0742 - SYRIAC RUKKAKHA", display: "ܘ݂" },
@@ -288,15 +320,6 @@ export default function SyriacKeyboard({
     display?: string;
     isSpecial?: boolean;
   }) => {
-    const handlePress = (e: React.TouchEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      // Insert character FIRST (synchronous)
-      onKeyPress(char);
-      // Play sound in background (fire-and-forget)
-      playTapSound();
-    };
-
     const handleMousePress = (e: React.MouseEvent) => {
       e.preventDefault();
       onKeyPress(char);
@@ -306,7 +329,7 @@ export default function SyriacKeyboard({
     if (isTouchScreen) {
       return (
         <button
-          onTouchStart={handlePress}
+          {...pressHandlers(() => onKeyPress(char))}
           title={title}
           className={`
             h-8 text-2xl border border-gray-200 rounded-sm bg-white cursor-pointer
@@ -348,7 +371,7 @@ export default function SyriacKeyboard({
     <div
       data-keyboard="syriac"
       className={`
-        fixed z-[9999] bg-card border border-border shadow-lg select-none
+        fixed z-[9999] bg-card border border-border shadow-lg select-none touch-manipulation [-webkit-touch-callout:none]
         ${!isTouchScreen ? "rounded-lg max-w-80" : "bottom-0 left-0 right-0 w-full rounded-t-lg rounded-b-none border-b-0"}
       `}
       style={{
@@ -412,13 +435,11 @@ export default function SyriacKeyboard({
       {isTouchScreen && (
         <button
           className="absolute -top-7 left-4 w-12 h-7 text-lg font-bold bg-gradient-to-b from-white to-gray-100 border border-gray-400 rounded-t-full shadow-lg z-[10000] flex items-center justify-center"
-          onTouchStart={(e) => {
-            e.preventDefault();
+          {...pressHandlers(() => {
             const newCollapsed = !isCollapsed;
             setIsCollapsed(newCollapsed);
             onCollapseChange?.(newCollapsed);
-            playTapSound();
-          }}
+          })}
           style={{ lineHeight: "20px", pointerEvents: "auto" }}
         >
           {isCollapsed ? "▲" : "▼"}
@@ -566,11 +587,7 @@ export default function SyriacKeyboard({
                 <>
                   {/* ABC/123 Toggle */}
                   <button
-                    onTouchStart={(e) => {
-                      e.preventDefault();
-                      setShowNumbers(!showNumbers);
-                      playTapSound();
-                    }}
+                    {...pressHandlers(() => setShowNumbers(!showNumbers))}
                     className="h-8 w-10 text-xs border border-gray-200 rounded-sm bg-white flex items-center justify-center active:bg-gray-100"
                     style={{ padding: 0, margin: 0, minWidth: 0, boxSizing: "border-box" }}
                   >
@@ -578,11 +595,7 @@ export default function SyriacKeyboard({
                   </button>
 
                   <button
-                    onTouchStart={(e) => {
-                      e.preventDefault();
-                      onSpace();
-                      playTapSound();
-                    }}
+                    {...pressHandlers(onSpace)}
                     className="h-8 flex-1 text-xs border border-gray-200 rounded-sm bg-white flex items-center justify-center active:bg-gray-100"
                     style={{ padding: 0, margin: 0, minWidth: 0, boxSizing: "border-box" }}
                     title="Space"
@@ -591,37 +604,27 @@ export default function SyriacKeyboard({
                   </button>
 
                   <button
-                    onTouchStart={(e) => {
-                      e.preventDefault();
-                      onEnter();
-                      playTapSound();
-                    }}
+                    {...pressHandlers(onEnter)}
                     className="h-8 w-10 text-sm border border-gray-200 rounded-sm bg-white flex items-center justify-center active:bg-gray-100"
                     style={{ padding: 0, margin: 0, minWidth: 0, boxSizing: "border-box" }}
                     title="Enter"
+                    aria-label="Enter"
                   >
-                    ↵
+                    <CornerDownLeft size={16} />
                   </button>
 
                   <button
-                    onTouchStart={(e) => {
-                      e.preventDefault();
-                      onBackspace();
-                      playTapSound();
-                    }}
+                    {...pressHandlers(onBackspace)}
                     className="h-8 w-10 text-sm border border-gray-200 rounded-sm bg-white flex items-center justify-center active:bg-gray-100"
                     style={{ padding: 0, margin: 0, minWidth: 0, boxSizing: "border-box" }}
                     title="Backspace"
+                    aria-label="Backspace"
                   >
-                    ⌫
+                    <Delete size={16} />
                   </button>
 
                   <button
-                    onTouchStart={(e) => {
-                      e.preventDefault();
-                      onClear();
-                      playTapSound();
-                    }}
+                    {...pressHandlers(onClear)}
                     className="h-8 w-10 text-xs border border-red-200 rounded-sm bg-red-50 flex items-center justify-center active:bg-red-100"
                     style={{ padding: 0, margin: 0, minWidth: 0, boxSizing: "border-box" }}
                     title="Clear All"
@@ -665,8 +668,9 @@ export default function SyriacKeyboard({
                       onEnter();
                     }}
                     title="Enter"
+                    aria-label="Enter"
                   >
-                    ↵
+                    <CornerDownLeft size={16} />
                   </Button>
 
                   <Button
@@ -678,8 +682,9 @@ export default function SyriacKeyboard({
                       onBackspace();
                     }}
                     title="Backspace"
+                    aria-label="Backspace"
                   >
-                    ⌫
+                    <Delete size={16} />
                   </Button>
 
                   <Button
