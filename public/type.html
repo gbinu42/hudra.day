@@ -114,6 +114,25 @@
         font-style: normal;
         font-display: swap;
       }
+      /* The Mosul fonts have no Garshuni Malayalam letters and iPhones have no
+         system font with them (they showed as black bars): take just those
+         letters (U+0860-086A) from Adiabene. */
+      @font-face {
+        font-family: "EastSyriacMosul";
+        src: url("fonts/SyrCOMAdiabene.ttf?v=12") format("truetype");
+        unicode-range: U+0860-086A;
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "EastSyriacMosulJoined";
+        src: url("fonts/SyrCOMAdiabene.ttf?v=12") format("truetype");
+        unicode-range: U+0860-086A;
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
       :root {
         --font-size: 36px;
         --container-padding: 15px;
@@ -480,6 +499,8 @@
         border: 1px solid #ddd;
         border-radius: 4px;
         background: white;
+        /* black as in Chrome; Safari on iPhone and iPad colours button text blue */
+        color: #000;
         cursor: pointer;
         text-align: center;
         font-family: var(--current-font), Arial, sans-serif;
@@ -787,6 +808,35 @@
 
       body.touch-device .keyboard-key.clear-key:active {
         background-color: #f0f0f0;
+      }
+
+      /* A phone held sideways: the keyboard was taller than the screen and
+         hid the text, the round buttons and the collapse button */
+      @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+        body.touch-device .keyboard {
+          padding-top: 4px;
+          padding-bottom: 2px;
+        }
+        body.touch-device .keyboard-key {
+          min-height: 24px;
+          font-size: 1.1rem;
+          padding: 0 1px;
+        }
+        body.touch-device .keyboard-section {
+          margin-bottom: 1px;
+        }
+        body.touch-device .keyboard-grid {
+          gap: 1px;
+          margin-bottom: 1px;
+        }
+        body.touch-device .backspace-key,
+        body.touch-device .clear-key,
+        body.touch-device .enter-key,
+        body.touch-device .numeric-toggle-key,
+        body.touch-device .abc-toggle-key,
+        body.touch-device .space-key {
+          height: 28px;
+        }
       }
 
       .hidden {
@@ -1448,7 +1498,6 @@
       @media (max-width: 600px) {
         .collaborate-dialog {
           min-width: 320px;
-          margin: 20px;
         }
 
         .collaborate-features,
@@ -1925,8 +1974,8 @@
             </button>
             <button
               class="keyboard-key"
-              data-syriac="̈"
-              title="U+0308 - COMBINING DIAERESIS BELOW"
+              data-syriac="̤"
+              title="U+0324 - COMBINING DIAERESIS BELOW"
             >
               ܘ̤
             </button>
@@ -2602,21 +2651,43 @@
       Without proper Firebase setup, the app will fall back to localStorage mode.
       */
 
-      // Import only the Firebase services we need
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-      import {
+      // Firebase is loaded only for a collaborative session (see below), so
+      // the editor itself still works when Firebase can't be reached
+      let initializeApp,
         getDatabase,
         ref,
         set,
         get,
         onValue,
-        off,
         serverTimestamp,
         remove,
         goOffline,
-        goOnline,
-        onDisconnect,
-      } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+        goOnline;
+
+      // localStorage throws when site storage is blocked (some private modes,
+      // "block all cookies"); these never throw
+      const prefs = {
+        get(key) {
+          try {
+            return localStorage.getItem(key);
+          } catch (e) {
+            return null;
+          }
+        },
+        set(key, value) {
+          try {
+            localStorage.setItem(key, value);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        },
+        remove(key) {
+          try {
+            localStorage.removeItem(key);
+          } catch (e) {}
+        },
+      };
 
       // Firebase configuration - Replace with your own Firebase project credentials
       const firebaseConfig = {
@@ -2658,44 +2729,77 @@
         return urlParams.get(name);
       }
 
+      // A problem with the session link or the connection, shown to the user
+      // once the page is ready
+      let sessionProblem = null;
+
       // Check for ID parameter and initialize Firebase if needed
-      const urlId = getUrlParameter("id");
-      if (urlId) {
-        if (isValidDocumentId(urlId)) {
-          currentDocumentId = urlId;
-          collaborativeMode = true;
-
-          // Initialize Firebase with error handling
-          try {
-            firebaseApp = initializeApp(firebaseConfig);
-            database = getDatabase(firebaseApp);
-            console.log(
-              "Collaborative mode enabled for document:",
-              currentDocumentId
-            );
-          } catch (error) {
-            console.warn(
-              "Firebase initialization failed, falling back to localStorage:",
-              error
-            );
-            collaborativeMode = false;
-            currentDocumentId = null;
-            database = null;
-            firebaseApp = null;
-
-            // Show a user-friendly message
-            setTimeout(() => {
-              alert(
-                "Collaborative features are not available. Please check the Firebase configuration. Your work will be saved locally."
-              );
-            }, 1000);
-          }
+      let urlId = getUrlParameter("id");
+      if (urlId && !isValidDocumentId(urlId)) {
+        // Links pasted into chats often pick up capitals or a trailing dot
+        const cleaned = urlId.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const fixedUrl = new URL(window.location);
+        if (isValidDocumentId(cleaned)) {
+          urlId = cleaned;
+          fixedUrl.searchParams.set("id", cleaned);
         } else {
-          // Invalid ID format, redirect to generate a new one
-          const newId = generateDocumentId();
-          const currentUrl = new URL(window.location);
-          currentUrl.searchParams.set("id", newId);
-          window.location.href = currentUrl.toString();
+          urlId = null;
+          fixedUrl.searchParams.delete("id");
+          sessionProblem =
+            "This collaborative link is incomplete or wrong, so the shared text could not be opened. Please ask for the link again. You are in your own editor now.";
+        }
+        history.replaceState(null, "", fixedUrl.toString());
+      }
+      if (urlId) {
+        currentDocumentId = urlId;
+        collaborativeMode = true;
+
+        // Load and initialize Firebase, but don't let a slow or blocked
+        // connection hold up the editor for long
+        try {
+          const timeout = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("timed out")), 15000)
+          );
+          const [appModule, databaseModule] = await Promise.race([
+            Promise.all([
+              import(
+                "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js"
+              ),
+              import(
+                "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js"
+              ),
+            ]),
+            timeout,
+          ]);
+          ({ initializeApp } = appModule);
+          ({
+            getDatabase,
+            ref,
+            set,
+            get,
+            onValue,
+            serverTimestamp,
+            remove,
+            goOffline,
+            goOnline,
+          } = databaseModule);
+          firebaseApp = initializeApp(firebaseConfig);
+          database = getDatabase(firebaseApp);
+          console.log(
+            "Collaborative mode enabled for document:",
+            currentDocumentId
+          );
+        } catch (error) {
+          console.warn(
+            "Firebase initialization failed, falling back to localStorage:",
+            error
+          );
+          collaborativeMode = false;
+          currentDocumentId = null;
+          database = null;
+          firebaseApp = null;
+          sessionProblem =
+            "Could not connect to the collaborative session. Check your internet connection and reload the page. Until then, what you type is saved on this device only.";
         }
       }
 
@@ -2711,8 +2815,8 @@
         const contentSection = $(".content-section");
 
         // Load saved font size and color from localStorage
-        const savedFontSize = localStorage.getItem("fontSize") || "36";
-        const savedColor = localStorage.getItem("textColor") || "#000000";
+        const savedFontSize = prefs.get("fontSize") || "36";
+        const savedColor = prefs.get("textColor") || "#000000";
 
         // Apply saved font size and color
         document.documentElement.style.setProperty(
@@ -2741,7 +2845,7 @@
           const urlParams = new URLSearchParams(window.location.search);
           if (urlParams.has("forceTouch")) {
             const value = urlParams.get("forceTouch");
-            localStorage.setItem(
+            prefs.set(
               "forceTouch",
               value === "1" || value === "true"
             );
@@ -2749,7 +2853,7 @@
           }
 
           // 2. Check localStorage next
-          const savedPreference = localStorage.getItem("forceTouch");
+          const savedPreference = prefs.get("forceTouch");
           if (savedPreference !== null) {
             return savedPreference === "true";
           }
@@ -2883,7 +2987,7 @@
             newSize + "px"
           );
           // Save font size to localStorage
-          localStorage.setItem("fontSize", newSize);
+          prefs.set("fontSize", newSize);
           adjustTextareaHeight();
         });
 
@@ -2906,7 +3010,7 @@
           textarea.css("color", newColor);
           document.documentElement.style.setProperty("--text-color", newColor);
           // Save color to localStorage
-          localStorage.setItem("textColor", newColor);
+          prefs.set("textColor", newColor);
 
           colorLabel.find(".color-preview").css("background-color", newColor);
           colorOptions.removeClass("active");
@@ -2915,8 +3019,10 @@
           colorSelector.removeClass("active");
         });
 
-        // Set initial active color
-        colorOptions.first().addClass("active");
+        // Set initial active color (black, unless a saved colour is marked)
+        if (!colorOptions.filter(".active").length) {
+          colorOptions.first().addClass("active");
+        }
 
         // Toggle keyboard and content section
         $("#keyboardToggleShow, #keyboardToggleHide").on("change", function () {
@@ -2930,29 +3036,126 @@
           );
         });
 
+        // Insert text at the caret, replacing any selected text. execCommand
+        // keeps the browser's undo history and fires "input", which autosaves,
+        // syncs a collaborative session and resizes the textarea, just as
+        // typing does; setRangeText is the fallback where it is unsupported.
+        function insertAtCaret(str) {
+          const el = textarea[0];
+          if (document.activeElement !== el) el.focus();
+          let done = false;
+          try {
+            done = document.execCommand("insertText", false, str);
+          } catch (e) {
+            done = false;
+          }
+          if (!done) {
+            el.setRangeText(str, el.selectionStart, el.selectionEnd, "end");
+            textarea.trigger("input");
+          }
+          scrollCaretIntoView();
+        }
+
+        // Safari on iPhone and iPad does not scroll the textarea to the caret
+        // after the on-screen keyboard types or deletes, so the caret could go
+        // out of sight. Find the caret's line with a hidden copy of the text up
+        // to the caret, and scroll the textarea to it. (Only needed when the
+        // textarea scrolls inside, as it does above the phone keyboard.)
+        function scrollCaretIntoView() {
+          const el = textarea[0];
+          if (el.scrollHeight <= el.clientHeight) return;
+          const style = window.getComputedStyle(el);
+          const mirror = document.createElement("div");
+          [
+            "fontFamily",
+            "fontSize",
+            "fontFeatureSettings",
+            "fontVariantLigatures",
+            "lineHeight",
+            "letterSpacing",
+            "wordSpacing",
+            "textRendering",
+            "direction",
+            "paddingTop",
+            "paddingRight",
+            "paddingLeft",
+          ].forEach((name) => {
+            mirror.style[name] = style[name];
+          });
+          mirror.style.position = "absolute";
+          mirror.style.visibility = "hidden";
+          mirror.style.left = "-9999px";
+          mirror.style.top = "0";
+          mirror.style.boxSizing = "content-box";
+          mirror.style.whiteSpace = "pre-wrap";
+          mirror.style.overflowWrap = "break-word";
+          mirror.style.width =
+            el.clientWidth -
+            parseFloat(style.paddingLeft) -
+            parseFloat(style.paddingRight) +
+            "px";
+          mirror.textContent = el.value.slice(0, el.selectionEnd);
+          const marker = document.createElement("span");
+          marker.textContent = "\u200b";
+          mirror.appendChild(marker);
+          document.body.appendChild(mirror);
+          const lineHeight =
+            parseFloat(style.lineHeight) || marker.offsetHeight;
+          // From the top of the caret's line, not of its letters
+          const caretTop =
+            marker.offsetTop -
+            Math.max(0, (lineHeight - marker.offsetHeight) / 2);
+          mirror.remove();
+          const caretBottom = caretTop + lineHeight;
+          // Keep clear of the bottom padding, where the round buttons float
+          const visibleBottom =
+            el.scrollTop + el.clientHeight - parseFloat(style.paddingBottom);
+          if (caretTop < el.scrollTop) {
+            el.scrollTop = caretTop;
+          } else if (caretBottom > visibleBottom) {
+            el.scrollTop += caretBottom - visibleBottom;
+          }
+        }
+
+        // Keep the textarea focused (and its caret) when a key is pressed with
+        // the mouse; the click handler below does the typing
+        keyboardKeys.on("mousedown", function (e) {
+          e.preventDefault();
+        });
+
+        // Safari on iPhone and iPad sends no click when a key is held a little
+        // long (from about 0.7 s), so that letter was lost. On touch, type when
+        // the finger is lifted, if it is still on the key, and cancel the
+        // click that would follow, so nothing is typed twice. (Backspace has
+        // its own touch handling, with key repeat.)
+        keyboardKeys.not(".backspace-key").on("touchend", function (e) {
+          const touch =
+            e.originalEvent.changedTouches &&
+            e.originalEvent.changedTouches[0];
+          if (touch) {
+            const under = document.elementFromPoint(
+              touch.clientX,
+              touch.clientY
+            );
+            if (!under || under.closest(".keyboard-key") !== this) return;
+          }
+          e.preventDefault();
+          $(this).triggerHandler("click");
+        });
+
         // Handle keyboard key clicks
-        keyboardKeys.on("click", async function () {
+        keyboardKeys.on("click", async function (e) {
           const $key = $(this);
-          const cursorPos = textarea[0].selectionStart;
-          const text = textarea.val();
 
           // Handle special function keys
           if ($key.hasClass("backspace-key")) {
-            // Backspace - delete the character before cursor
-            if (cursorPos > 0) {
-              const newText =
-                text.slice(0, cursorPos - 1) + text.slice(cursorPos);
-              textarea.val(newText);
-              textarea[0].selectionStart = cursorPos - 1;
-              textarea[0].selectionEnd = cursorPos - 1;
-            }
+            // Mouse and touch presses are handled on mousedown/touchstart
+            // below (with key repeat); only a keyboard-activated click
+            // (Enter/Space on the focused key) is left to handle here
+            if (e.detail === 0) deleteChar();
           } else if ($key.hasClass("enter-key")) {
             // Enter - insert a new line
-            const newText =
-              text.slice(0, cursorPos) + "\n" + text.slice(cursorPos);
-            textarea.val(newText);
-            textarea[0].selectionStart = cursorPos + 1;
-            textarea[0].selectionEnd = cursorPos + 1;
+            insertAtCaret("\n");
           } else if ($key.hasClass("clear-key")) {
             // Clear - clear all text with confirmation
             if (
@@ -2961,8 +3164,15 @@
               )
             ) {
               textarea.val("");
-              await Storage.remove("syriacText");
               adjustTextareaHeight();
+              clearTimeout(saveTimeout);
+              if (collaborativeMode) {
+                // Save the empty text so everyone in the session sees it
+                // cleared (removing the document would not reach them)
+                await Storage.save("syriacText", "");
+              } else {
+                await Storage.remove("syriacText");
+              }
             }
           } else if ($key.hasClass("numeric-toggle-key")) {
             // Toggle numeric keyboard
@@ -2971,14 +3181,11 @@
             // Toggle back to regular keyboard
             toggleNumericKeyboard(false);
           } else {
-            // Regular character - insert at cursor position
-            const syriacChar = $key.data("syriac");
+            // Regular character - insert at cursor position. attr, not
+            // data(): data() turns "0" into the number 0, which was skipped
+            const syriacChar = $key.attr("data-syriac");
             if (syriacChar) {
-              const newText =
-                text.slice(0, cursorPos) + syriacChar + text.slice(cursorPos);
-              textarea.val(newText);
-              textarea[0].selectionStart = cursorPos + 1;
-              textarea[0].selectionEnd = cursorPos + 1;
+              insertAtCaret(syriacChar);
             }
           }
 
@@ -2990,10 +3197,28 @@
         let backspaceDelay = 500; // Initial delay before rapid deletion starts
         let backspaceSpeed = 75; // Interval between deletions in ms
 
+        // Stop the key repeat and reset the key's look
+        function stopBackspaceRepeat() {
+          if (backspaceInterval) {
+            clearTimeout(backspaceInterval);
+            clearInterval(backspaceInterval);
+            backspaceInterval = null;
+
+            // Reset visual appearance
+            $(".backspace-key").css("background-color", "");
+          }
+        }
+
         // Mousedown/touchstart handler for backspace
         $(".backspace-key").on("mousedown touchstart", function (e) {
-          e.preventDefault(); // Prevent default behavior
+          // Only the main mouse button (a right-click opens a menu, and the
+          // mouseup that would stop the repeat may never come)
+          if (e.type === "mousedown" && e.button !== 0) return;
+          e.preventDefault(); // Prevent default behavior (and the click)
           const $key = $(this);
+
+          // A second finger or press must not leave the first timer running
+          stopBackspaceRepeat();
 
           // First delete immediately
           deleteChar();
@@ -3008,41 +3233,68 @@
         });
 
         // Mouseup/touchend handler to stop deleting
-        $(document).on("mouseup touchend mouseleave touchcancel", function () {
-          if (backspaceInterval) {
-            clearTimeout(backspaceInterval);
-            clearInterval(backspaceInterval);
-            backspaceInterval = null;
+        $(document).on(
+          "mouseup touchend mouseleave touchcancel",
+          stopBackspaceRepeat
+        );
+        // Also stop if the page loses focus while the key is held
+        $(window).on("blur", stopBackspaceRepeat);
 
-            // Reset visual appearance
-            $(".backspace-key").css("background-color", "");
-          }
-        });
-
-        // Function to delete a character at cursor position
+        // Delete the selected text, or the one character before the caret: a
+        // vowel or other mark on its own, but an emoji or other character
+        // stored as a surrogate pair whole, never half of it
         function deleteChar() {
-          const cursorPos = textarea[0].selectionStart;
-          const text = textarea.val();
-
-          if (cursorPos > 0) {
-            const newText =
-              text.slice(0, cursorPos - 1) + text.slice(cursorPos);
-            textarea.val(newText);
-            textarea[0].selectionStart = cursorPos - 1;
-            textarea[0].selectionEnd = cursorPos - 1;
-
-            // Save after deletion with throttling
-            if (saveTimeout) {
-              clearTimeout(saveTimeout);
+          const el = textarea[0];
+          if (document.activeElement !== el) el.focus();
+          let start = el.selectionStart;
+          const end = el.selectionEnd;
+          if (start === end) {
+            if (start === 0) return;
+            start -= 1;
+            const code = el.value.charCodeAt(start);
+            if (start > 0 && code >= 0xdc00 && code <= 0xdfff) {
+              const before = el.value.charCodeAt(start - 1);
+              if (before >= 0xd800 && before <= 0xdbff) start -= 1;
             }
-            saveTimeout = setTimeout(async () => {
-              await Storage.save("syriacText", textarea.val());
-            }, 1000); // Less frequent saves during rapid deletion
+            el.setSelectionRange(start, end);
           }
+          // Like insertAtCaret: keeps undo and fires "input" (autosave)
+          let done = false;
+          try {
+            done = document.execCommand("delete", false);
+          } catch (e) {
+            done = false;
+          }
+          if (!done) {
+            el.setRangeText("", start, end, "end");
+            textarea.trigger("input");
+          }
+          scrollCaretIntoView();
         }
 
         // Function to adjust textarea height
         function adjustTextareaHeight() {
+          // On a phone or tablet the on-screen keyboard is fixed over the
+          // bottom of the page, and a textarea growing with its text put the
+          // caret and the lines being typed under it. While that keyboard is
+          // open, fit the textarea above it instead: it scrolls inside and
+          // keeps the caret in sight.
+          if (
+            isTouchDevice &&
+            !keyboard.hasClass("hidden") &&
+            !keyboard.hasClass("collapsed")
+          ) {
+            const space =
+              window.innerHeight -
+              keyboard[0].offsetHeight -
+              textarea.offset().top;
+            textarea.css({
+              height: Math.max(120, Math.floor(space)) + "px",
+              "min-height": "0",
+            });
+            return;
+          }
+          textarea.css("min-height", "");
           textarea.height("auto");
           const scrollHeight = textarea[0].scrollHeight;
           const minHeight = 300;
@@ -3058,6 +3310,16 @@
         adjustTextareaHeight();
 
         // Storage system with Firebase and localStorage fallbacks
+        // Tell the user when their text could not be saved; at most once a
+        // minute, as saving is retried on every pause in typing
+        let lastStorageWarning = 0;
+        function warnStorageProblem(message) {
+          if (Date.now() - lastStorageWarning > 60000) {
+            lastStorageWarning = Date.now();
+            showTemporaryMessage(message, "error");
+          }
+        }
+
         const Storage = {
           async save(key, value) {
             if (collaborativeMode && database && key === "syriacText") {
@@ -3075,8 +3337,12 @@
                 return true;
               } catch (e) {
                 console.warn("Firebase save failed:", e);
-                // Fallback to localStorage
-                return this.saveLocal(key, value);
+                warnStorageProblem(
+                  "Could not save to the collaborative session, so others won't see your latest changes. Your text is kept on this device for now."
+                );
+                // Fallback to localStorage, under this session's own key so
+                // the user's own (non-shared) text is not overwritten
+                return this.saveLocal(key + "_" + currentDocumentId, value);
               }
             } else {
               return this.saveLocal(key, value);
@@ -3093,7 +3359,12 @@
               console.warn("localStorage failed:", e);
               // Fallback to cookies for maximum compatibility
               this.setCookie(key, value, 365); // Store for 1 year
-              return true;
+              // A cookie holds only about 4 KB, and may be blocked too
+              if (this.getCookie(key) === (value || "")) return true;
+              warnStorageProblem(
+                "Your text could not be saved in this browser (storage is full or blocked), so it will be lost when you close the page. Copy it somewhere safe."
+              );
+              return false;
             }
           },
 
@@ -3114,8 +3385,12 @@
                 return null;
               } catch (e) {
                 console.warn("Firebase load failed:", e);
-                // Fallback to localStorage
-                return this.loadLocal(key);
+                showTemporaryMessage(
+                  "Could not load the collaborative session's text. Check your internet connection and reload the page.",
+                  "error"
+                );
+                // Fallback to this session's copy on this device, if any
+                return this.loadLocal(key + "_" + currentDocumentId);
               }
             } else {
               return this.loadLocal(key);
@@ -3232,10 +3507,40 @@
           }, 500);
         });
 
+        // Save at once when the page is hidden or closed, so the last
+        // keystrokes before closing are not lost to the 500ms wait
+        function flushPendingSave() {
+          if (saveTimeout) {
+            clearTimeout(saveTimeout);
+            saveTimeout = null;
+            Storage.save("syriacText", textarea.val());
+          }
+        }
+        window.addEventListener("pagehide", flushPendingSave);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) flushPendingSave();
+        });
+
+        // Set by the "Create Session" button just before it opened this page
+        let justCreatedSession = false;
+        try {
+          if (
+            collaborativeMode &&
+            sessionStorage.getItem("newCollaborativeSession") ===
+              currentDocumentId
+          ) {
+            justCreatedSession = true;
+            sessionStorage.removeItem("newCollaborativeSession");
+          }
+        } catch (e) {}
+
         // Load saved text when page loads (async)
+        let remoteTextArrived = false;
         async function loadSavedText() {
           const savedText = await Storage.load("syriacText");
-          if (savedText) {
+          // In a session the live listener may have filled the textarea
+          // already, with a newer text; don't put an older one over it
+          if (savedText && !remoteTextArrived) {
             textarea.val(savedText);
             adjustTextareaHeight();
           }
@@ -3247,9 +3552,9 @@
         // Set up real-time synchronization for collaborative mode
         if (collaborativeMode && database) {
           let lastSavedContent = "";
-          let isUpdatingFromRemote = false;
           let isConnected = true;
           let reconnectTimeout = null;
+          let sessionLoaded = false;
 
           // Listen for changes in Firebase
           const contentRef = ref(
@@ -3257,52 +3562,129 @@
             `documents/${currentDocumentId}/content`
           );
 
+          // The one stretch that differs between two texts:
+          // a.slice(start, endA) was replaced by b.slice(start, endB)
+          function changedRange(a, b) {
+            let start = 0;
+            const max = Math.min(a.length, b.length);
+            while (start < max && a[start] === b[start]) start++;
+            let endA = a.length;
+            let endB = b.length;
+            while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
+              endA--;
+              endB--;
+            }
+            return { start, endA, endB };
+          }
+
+          // Where a caret at pos in oldText belongs in newText, so it stays
+          // with the same words when someone else edits before it
+          function mapCaret(pos, oldText, newText) {
+            const c = changedRange(oldText, newText);
+            if (pos <= c.start) return pos;
+            if (pos >= c.endA) return pos + (newText.length - oldText.length);
+            return c.endB;
+          }
+
           const handleFirebaseUpdate = (snapshot) => {
             const remoteValue = snapshot.val();
-            const currentValue = textarea.val();
+            const firstAnswer = !sessionLoaded;
 
-            // Only update if we have remote content and it's different from current content
-            if (
-              remoteValue !== null &&
-              remoteValue !== currentValue &&
-              !isUpdatingFromRemote
-            ) {
-              isUpdatingFromRemote = true;
-
-              // Store cursor position
-              const cursorPos = textarea[0].selectionStart;
-              const cursorEnd = textarea[0].selectionEnd;
-
-              // Update textarea content
-              textarea.val(remoteValue);
-              adjustTextareaHeight();
-
-              // Restore cursor position (if still valid)
-              if (cursorPos <= remoteValue.length) {
-                textarea[0].selectionStart = cursorPos;
-                textarea[0].selectionEnd =
-                  cursorEnd <= remoteValue.length ? cursorEnd : cursorPos;
-              } else {
-                // Place cursor at end if previous position is invalid
-                textarea[0].selectionStart = remoteValue.length;
-                textarea[0].selectionEnd = remoteValue.length;
+            // First answer from the server: the session is open
+            if (!sessionLoaded) {
+              sessionLoaded = true;
+              if (!justCreatedSession) {
+                showTemporaryMessage(
+                  remoteValue
+                    ? "Joined the collaborative session. Changes appear live on every device with this link."
+                    : "Collaborative session opened. It is empty so far; what you type is shared live with everyone who has this link."
+                );
               }
+            }
 
+            if (typeof remoteValue !== "string") return;
+            remoteTextArrived = true;
+            const currentValue = textarea.val();
+            if (remoteValue === currentValue) {
               lastSavedContent = remoteValue;
-              console.log(
-                "Content updated from Firebase:",
-                remoteValue.substring(0, 50) + "..."
-              );
+              return;
+            }
 
-              // Reset flag after a short delay
-              setTimeout(() => {
-                isUpdatingFromRemote = false;
-              }, 50);
+            // Keep what this user typed since the last save (not sent yet)
+            // when it doesn't touch the stretch the other person changed;
+            // otherwise their text wins, as before. Not on the first answer:
+            // there is no common text to compare with yet.
+            let newValue = remoteValue;
+            if (!firstAnswer && currentValue !== lastSavedContent) {
+              const mine = changedRange(lastSavedContent, currentValue);
+              const theirs = changedRange(lastSavedContent, remoteValue);
+              const typed = currentValue.slice(mine.start, mine.endB);
+              if (mine.endA <= theirs.start) {
+                newValue =
+                  remoteValue.slice(0, mine.start) +
+                  typed +
+                  remoteValue.slice(mine.endA);
+              } else if (theirs.endA <= mine.start) {
+                const shift = remoteValue.length - lastSavedContent.length;
+                newValue =
+                  remoteValue.slice(0, mine.start + shift) +
+                  typed +
+                  remoteValue.slice(mine.endA + shift);
+              }
+            }
+
+            // Move the caret and selection along with the text
+            const el = textarea[0];
+            const selStart = mapCaret(el.selectionStart, currentValue, newValue);
+            const selEnd = mapCaret(el.selectionEnd, currentValue, newValue);
+
+            // Update textarea content
+            textarea.val(newValue);
+            adjustTextareaHeight();
+            el.setSelectionRange(selStart, Math.max(selStart, selEnd));
+
+            lastSavedContent = remoteValue;
+            console.log(
+              "Content updated from Firebase:",
+              remoteValue.substring(0, 50) + "..."
+            );
+
+            // Send the merged text, so the others get this user's typing too
+            if (newValue !== remoteValue) {
+              clearTimeout(saveTimeout);
+              saveTimeout = setTimeout(() => {
+                Storage.save("syriacText", textarea.val());
+              }, 300);
             }
           };
 
-          // Set up Firebase listener
-          const unsubscribe = onValue(contentRef, handleFirebaseUpdate);
+          // Set up Firebase listener; the second function runs if the server
+          // refuses or drops the session
+          const unsubscribe = onValue(
+            contentRef,
+            handleFirebaseUpdate,
+            (error) => {
+              console.warn("Firebase listener failed:", error);
+              showTemporaryMessage(
+                "The collaborative session could not be opened" +
+                  (/permission/i.test(String(error && error.message))
+                    ? " (access was refused)"
+                    : "") +
+                  ". You won't see others' changes; reload the page to try again.",
+                "error"
+              );
+            }
+          );
+
+          // Say so if the session hasn't answered after a while
+          setTimeout(() => {
+            if (!sessionLoaded) {
+              showTemporaryMessage(
+                "Still connecting to the collaborative session. Check your internet connection.",
+                "warning"
+              );
+            }
+          }, 10000);
 
           // Mobile-specific: Handle visibility changes
           const handleVisibilityChange = () => {
@@ -3318,9 +3700,9 @@
               );
               // Force reconnection after a short delay
               reconnectTimeout = setTimeout(() => {
-                goOffline();
+                goOffline(database);
                 setTimeout(() => {
-                  goOnline();
+                  goOnline(database);
                   console.log("Firebase reconnected");
                 }, 100);
               }, 500);
@@ -3333,9 +3715,9 @@
             // Force a fresh connection
             clearTimeout(reconnectTimeout);
             reconnectTimeout = setTimeout(() => {
-              goOffline();
+              goOffline(database);
               setTimeout(() => {
-                goOnline();
+                goOnline(database);
                 // Also force a save of current content to trigger sync
                 const currentContent = textarea.val();
                 if (currentContent !== lastSavedContent) {
@@ -3363,8 +3745,17 @@
 
           // Add connection state monitoring
           const connectedRef = ref(database, ".info/connected");
+          let offlineTimer = null;
+          let offlineWarned = false;
           onValue(connectedRef, (snapshot) => {
             if (snapshot.val() === true) {
+              clearTimeout(offlineTimer);
+              if (offlineWarned) {
+                offlineWarned = false;
+                showTemporaryMessage(
+                  "Back online. Your changes are being shared again."
+                );
+              }
               if (!isConnected) {
                 console.log("Firebase reconnected");
                 isConnected = true;
@@ -3377,13 +3768,25 @@
             } else {
               console.log("Firebase disconnected");
               isConnected = false;
+              // Brief drops (and the reconnect on focus) are not worth a
+              // message; a lasting one is
+              clearTimeout(offlineTimer);
+              if (sessionLoaded) {
+                offlineTimer = setTimeout(() => {
+                  offlineWarned = true;
+                  showTemporaryMessage(
+                    "Connection lost. Keep typing: your changes will be shared when the connection returns.",
+                    "warning"
+                  );
+                }, 5000);
+              }
             }
           });
 
           // Override the save function for collaborative mode
           const originalSave = Storage.save.bind(Storage);
           Storage.save = async function (key, value) {
-            if (key === "syriacText" && !isUpdatingFromRemote) {
+            if (key === "syriacText") {
               // Only save if content has actually changed
               if (value !== lastSavedContent) {
                 lastSavedContent = value;
@@ -3445,6 +3848,11 @@
           $(".collaborate-button").show().removeClass("active"); // Show button in default gray
         }
 
+        // A bad session link, or Firebase that could not be reached
+        if (sessionProblem) {
+          showTemporaryMessage(sessionProblem, "error");
+        }
+
         // Handle create collaborative session button - show dialog
         $(".collaborate-button").on("click", function () {
           if (collaborativeMode) {
@@ -3475,6 +3883,14 @@
           $(".collaborate-dialog-overlay").addClass("active");
         });
 
+        // Right after "Create Session": show the new link, ready to copy
+        if (justCreatedSession) {
+          $(".collaborate-button").first().trigger("click");
+          showTemporaryMessage(
+            "Collaborative session created. Copy the link below and send it to the people you want to edit with."
+          );
+        }
+
         // Handle collaborate dialog buttons
         $(".collaborate-cancel-button").on("click", function () {
           $(".collaborate-dialog").removeClass("active");
@@ -3495,8 +3911,21 @@
           const currentText = textarea.val();
           if (currentText.trim()) {
             // Store in localStorage temporarily to transfer to the new session
-            localStorage.setItem("tempCollaborativeText", currentText);
+            if (!prefs.set("tempCollaborativeText", currentText)) {
+              // Leaving now would lose the text: it can't be stored anywhere
+              showTemporaryMessage(
+                "Your text could not be carried into a new session because this browser blocks site storage. Copy your text first, clear the editor, create the session and paste the text there.",
+                "error"
+              );
+              return;
+            }
+          } else {
+            prefs.remove("tempCollaborativeText");
           }
+          // Lets the new page know it was just created (see justCreatedSession)
+          try {
+            sessionStorage.setItem("newCollaborativeSession", newId);
+          } catch (e) {}
 
           // Navigate to the new collaborative URL
           window.location.href = currentUrl.toString();
@@ -3553,47 +3982,81 @@
           document.body.appendChild(textArea);
           textArea.focus();
           textArea.select();
+          textArea.setSelectionRange(0, text.length); // needed on iOS
 
+          // execCommand returns false when copying is not allowed
+          let copied = false;
           try {
-            document.execCommand("copy");
-            showTemporaryMessage("URL copied to clipboard!");
+            copied = document.execCommand("copy");
           } catch (err) {
             console.error("Failed to copy URL:", err);
-            showTemporaryMessage(
-              "Failed to copy URL. Please copy manually from the address bar."
-            );
           }
 
           document.body.removeChild(textArea);
+
+          if (copied) {
+            showTemporaryMessage("URL copied to clipboard!");
+          } else {
+            // Leave the link selected in the dialog, ready to copy by hand
+            const urlInput = $(".session-url")[0];
+            if (urlInput && $(".collaborate-dialog").hasClass("active")) {
+              urlInput.focus();
+              urlInput.select();
+            }
+            showTemporaryMessage(
+              "Failed to copy URL. Please copy it by hand from the box above or from the address bar.",
+              "error"
+            );
+          }
         }
 
-        // Show temporary message function
-        function showTemporaryMessage(message) {
+        // Show temporary message function. type: none (success, green),
+        // "warning" or "error". One message at a time; a tap closes it.
+        function showTemporaryMessage(message, type) {
+          $(".temporary-message").remove();
+          const background =
+            type === "error"
+              ? "#d1001f"
+              : type === "warning"
+              ? "#e65100"
+              : "#4CAF50";
           const messageEl = $("<div>")
+            .addClass("temporary-message")
+            .attr("role", type === "error" ? "alert" : "status")
             .css({
               position: "fixed",
               top: "20px",
               right: "20px",
-              background: "#4CAF50",
+              maxWidth: "calc(100% - 40px)",
+              background: background,
               color: "white",
               padding: "10px 15px",
               borderRadius: "4px",
               zIndex: "10000",
               fontSize: "0.9rem",
               boxShadow: "0 2px 5px rgba(0,0,0,0.2)",
+              cursor: "pointer",
             })
-            .text(message);
+            .text(message)
+            .on("click", () => messageEl.remove());
 
           $("body").append(messageEl);
 
+          // Long enough to read; problems stay a little longer
+          const duration =
+            Math.max(2000, message.length * 55) + (type ? 2000 : 0);
           setTimeout(() => {
             messageEl.fadeOut(300, () => messageEl.remove());
-          }, 2000);
+          }, duration);
         }
 
-        // Check if we need to load temporary collaborative text
-        if (collaborativeMode) {
-          const tempText = localStorage.getItem("tempCollaborativeText");
+        // Check if we need to load temporary collaborative text (only into
+        // the session this tab just created, never into someone else's)
+        if (collaborativeMode && !justCreatedSession) {
+          prefs.remove("tempCollaborativeText");
+        }
+        if (collaborativeMode && justCreatedSession) {
+          const tempText = prefs.get("tempCollaborativeText");
           if (tempText) {
             // Only set if the Firebase document is empty
             (async () => {
@@ -3609,31 +4072,21 @@
                   adjustTextareaHeight();
                 }
                 // Clean up temporary storage
-                localStorage.removeItem("tempCollaborativeText");
+                prefs.remove("tempCollaborativeText");
               } catch (error) {
                 console.warn("Failed to check existing content:", error);
                 // If we can't check, just set the temp text anyway
                 textarea.val(tempText);
                 await Storage.save("syriacText", tempText);
                 adjustTextareaHeight();
-                localStorage.removeItem("tempCollaborativeText");
+                prefs.remove("tempCollaborativeText");
               }
             })();
           }
         }
 
-        // Update clear functionality to use the async storage system
-        $(".clear-key").on("click", async function () {
-          if (
-            confirm(
-              "Are you sure you want to clear all text? This cannot be undone."
-            )
-          ) {
-            textarea.val("");
-            await Storage.remove("syriacText");
-            adjustTextareaHeight();
-          }
-        });
+        // (The clear key is handled with the other keys above; a second
+        // handler here asked "Are you sure" twice.)
 
         // Function to toggle between numeric and regular keyboard
         function toggleNumericKeyboard(showNumeric) {
@@ -3670,6 +4123,9 @@
               .addClass("numeric-toggle-key")
               .text("123");
           }
+
+          // The keyboard is now taller or shorter
+          adjustTextareaHeight();
         }
 
         // Add share functionality
@@ -3809,6 +4265,8 @@
 
         // Function to create and share/download image
         function createAndShareImage(shouldShare) {
+          if (!canExport(false)) return;
+
           // Check if using iOS/iPadOS - show warning for all iOS users
           if (isiOS()) {
             // Show dialog and wait for user decision
@@ -3879,7 +4337,10 @@
                 "text-rendering": "optimizeLegibility",
                 "-webkit-font-smoothing": "antialiased",
               })
-              .html(textarea.val().replace(/\n/g, "<br>"));
+              // As text, not HTML: "<" or "&" in the text (or markup in a
+              // shared session) must not be read as HTML. pre-wrap keeps
+              // the line breaks.
+              .text(textarea.val());
 
             // Explicitly add a span with the current font to force preloading
             tempDiv.prepend(
@@ -3899,7 +4360,7 @@
             setTimeout(function () {
               // Convert the div to canvas with improved font handling
               html2canvas(tempDiv[0], {
-                scale: 4, // Higher resolution for better quality
+                scale: exportScale(tempDiv[0], 1.2), // Higher resolution for better quality, within canvas limits
                 useCORS: true,
                 backgroundColor: "white",
                 logging: false,
@@ -3907,6 +4368,9 @@
                 letterRendering: true,
                 fontFace: true,
                 onclone: function (clonedDoc) {
+                  // Keep words with Garshuni letters joined (see the function)
+                  keepWordsWhole(clonedDoc);
+
                   // Force additional font styling in the cloned document
                   const clonedElement = clonedDoc.body.querySelector("div");
                   if (clonedElement) {
@@ -3958,6 +4422,16 @@
                         src: url('fonts/EastSyriacMosulJoined-Regular.woff2') format('woff2');
                         font-weight: normal;
                         font-style: normal;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosul';
+                        src: url('fonts/SyrCOMAdiabene.ttf?v=12') format('truetype');
+                        unicode-range: U+0860-086A;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosulJoined';
+                        src: url('fonts/SyrCOMAdiabene.ttf?v=12') format('truetype');
+                        unicode-range: U+0860-086A;
                       }
                       .mosul-font {
                         font-family: 'EastSyriacMosul' !important;
@@ -4058,17 +4532,34 @@
                 // Convert the enhanced canvas to blob with higher quality
                 highQualityCanvas.toBlob(
                   (blob) => {
+                    // Remove loading indicator
+                    loadingIndicator.remove();
+                    tempDiv.remove();
+
+                    // No blob: the browser could not draw a picture this big
+                    if (!blob) {
+                      exportFailed(
+                        null,
+                        null,
+                        "The image could not be created: the text is too long for one picture. Try a smaller font size or export the text in parts.",
+                        new Error("toBlob returned null")
+                      );
+                      return;
+                    }
+
                     // Create a file from the blob
                     const file = new File([blob], "syriac-text.png", {
                       type: "image/png",
                     });
 
-                    // Remove loading indicator
-                    loadingIndicator.remove();
-                    tempDiv.remove();
-
                     // Check if we should share or download
-                    if (shouldShare && isTouchDevice && navigator.share) {
+                    if (
+                      shouldShare &&
+                      isTouchDevice &&
+                      navigator.share &&
+                      (!navigator.canShare ||
+                        navigator.canShare({ files: [file] }))
+                    ) {
                       // Share the file if the Web Share API is available
                       navigator
                         .share({
@@ -4076,22 +4567,103 @@
                           text: "Shared from East Syriac Text Editor",
                           files: [file],
                         })
+                        .then(() => {
+                          showTemporaryMessage("Image shared.");
+                        })
                         .catch((error) => {
+                          // The user closed the share sheet: nothing to do
+                          if (error && error.name === "AbortError") return;
                           console.error("Error sharing:", error);
                           // Fallback to download if sharing fails
                           downloadImage(blob);
+                          showTemporaryMessage(
+                            "Sharing didn't work here, so the image was downloaded instead (syriac-text.png).",
+                            "warning"
+                          );
                         });
                     } else {
                       // Download the file
                       downloadImage(blob);
+                      showTemporaryMessage(
+                        shouldShare && isTouchDevice
+                          ? "This browser can't share images, so the image was downloaded instead (syriac-text.png)."
+                          : "Image downloaded (syriac-text.png)."
+                      );
                     }
                   },
                   "image/png",
                   1.0
                 ); // Maximum quality (1.0)
+              }).catch((error) => {
+                exportFailed(
+                  loadingIndicator,
+                  tempDiv,
+                  "The image could not be created. Please try again; if the text is long, try a smaller font size.",
+                  error
+                );
               });
             }, 100); // Short timeout to ensure rendering is complete
           });
+        }
+
+        // Before exporting: is there text, and did the export tools load?
+        function canExport(needsPdf) {
+          if (!textarea.val().trim()) {
+            showTemporaryMessage(
+              "There is no text to export yet. Type something first.",
+              "warning"
+            );
+            return false;
+          }
+          if (
+            typeof html2canvas === "undefined" ||
+            (needsPdf && typeof jspdf === "undefined")
+          ) {
+            showTemporaryMessage(
+              "The export tool has not loaded. Check your internet connection and reload the page.",
+              "error"
+            );
+            return false;
+          }
+          return true;
+        }
+
+        // Clean up after a failed export and tell the user
+        function exportFailed(loadingIndicator, tempDiv, message, error) {
+          console.error("Export failed:", error);
+          if (loadingIndicator) loadingIndicator.remove();
+          if (tempDiv) tempDiv.remove();
+          showTemporaryMessage(message, "error");
+        }
+
+        // On iPhone, iPad and in Safari (WebKit), a word that has a Garshuni
+        // letter (U+0860-U+086A) gets an extra, empty rectangle besides its own.
+        // html2canvas takes two rectangles for a word broken over two lines
+        // and draws it letter by letter, so the letters lost their joins in
+        // the image and the PDF. Leaving out the empty rectangles in the copy
+        // of the page html2canvas draws from keeps such words whole, as in
+        // Chrome; a word really broken over two lines still has two.
+        function keepWordsWhole(clonedDoc) {
+          const ClonedRange = clonedDoc.defaultView && clonedDoc.defaultView.Range;
+          if (!ClonedRange) return;
+          const getClientRects = ClonedRange.prototype.getClientRects;
+          ClonedRange.prototype.getClientRects = function () {
+            const rects = Array.from(getClientRects.call(this));
+            const drawn = rects.filter((rect) => rect.width > 0);
+            return drawn.length ? drawn : rects;
+          };
+        }
+
+        // The highest html2canvas scale, up to 4, that keeps the picture
+        // (times the extra scaling applied afterwards) within what browsers
+        // can draw: iOS Safari refuses canvases over about 16.7 million
+        // pixels, and others refuse sides much over 16,000 pixels
+        function exportScale(element, extra) {
+          const width = Math.max(1, element.offsetWidth);
+          const height = Math.max(1, element.offsetHeight);
+          const byArea = Math.sqrt(16000000 / (width * height)) / extra;
+          const bySide = 16000 / (Math.max(width, height) * extra);
+          return Math.max(0.5, Math.min(4, byArea, bySide));
         }
 
         // Helper function to download image
@@ -4104,7 +4676,8 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          URL.revokeObjectURL(url);
+          // Revoking at once can cancel the download (Safari, Firefox)
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
         }
 
         // Function to detect iOS/iPadOS devices
@@ -4119,7 +4692,9 @@
         if (isTouchDevice) {
           // No longer need to reposition buttons since they're inside the keyboard
           function updateKeyboardHeightVar() {
-            // Empty function now that we're showing buttons always
+            // The keyboard's height or the window's changed: refit the
+            // textarea above the keyboard (see adjustTextareaHeight)
+            adjustTextareaHeight();
           }
 
           // Update on window resize and after keyboard is shown
@@ -4135,6 +4710,12 @@
           $(".keyboard-collapse").on("click", function () {
             setTimeout(updateKeyboardHeightVar, 300);
           });
+
+          // And whenever the keyboard's size changes: another font in the
+          // Settings, a font that finished loading, the number keys
+          if (window.ResizeObserver) {
+            new ResizeObserver(updateKeyboardHeightVar).observe(keyboard[0]);
+          }
         }
 
         // Add PDF functionality
@@ -4144,6 +4725,8 @@
 
         // Function to create and download PDF
         function createAndDownloadPDF() {
+          if (!canExport(true)) return;
+
           // Check if using iOS/iPadOS - show warning for all iOS users
           if (isiOS()) {
             // Show dialog and wait for user decision
@@ -4214,7 +4797,10 @@
                 "text-rendering": "optimizeLegibility",
                 "-webkit-font-smoothing": "antialiased",
               })
-              .html(textarea.val().replace(/\n/g, "<br>"));
+              // As text, not HTML: "<" or "&" in the text (or markup in a
+              // shared session) must not be read as HTML. pre-wrap keeps
+              // the line breaks.
+              .text(textarea.val());
 
             // Explicitly add a span with the current font to force preloading
             tempDiv.prepend(
@@ -4234,7 +4820,7 @@
             setTimeout(function () {
               // Convert the div to canvas with improved font handling
               html2canvas(tempDiv[0], {
-                scale: 4, // Higher resolution for better quality
+                scale: exportScale(tempDiv[0], 1), // Higher resolution for better quality, within canvas limits
                 useCORS: true,
                 backgroundColor: "white",
                 logging: false,
@@ -4242,6 +4828,9 @@
                 letterRendering: true,
                 fontFace: true,
                 onclone: function (clonedDoc) {
+                  // Keep words with Garshuni letters joined (see the function)
+                  keepWordsWhole(clonedDoc);
+
                   // Force additional font styling in the cloned document
                   const clonedElement = clonedDoc.body.querySelector("div");
                   if (clonedElement) {
@@ -4293,6 +4882,16 @@
                         src: url('fonts/EastSyriacMosulJoined-Regular.woff2') format('woff2');
                         font-weight: normal;
                         font-style: normal;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosul';
+                        src: url('fonts/SyrCOMAdiabene.ttf?v=12') format('truetype');
+                        unicode-range: U+0860-086A;
+                      }
+                      @font-face {
+                        font-family: 'EastSyriacMosulJoined';
+                        src: url('fonts/SyrCOMAdiabene.ttf?v=12') format('truetype');
+                        unicode-range: U+0860-086A;
                       }
                       .mosul-font {
                         font-family: 'EastSyriacMosul' !important;
@@ -4370,6 +4969,14 @@
 
                 // Save the PDF
                 pdf.save("syriac-text.pdf");
+                showTemporaryMessage("PDF downloaded (syriac-text.pdf).");
+              }).catch((error) => {
+                exportFailed(
+                  loadingIndicator,
+                  tempDiv,
+                  "The PDF could not be created. Please try again; if the text is long, try a smaller font size.",
+                  error
+                );
               });
             }, 100); // Short timeout to ensure rendering is complete
           });
@@ -4411,9 +5018,9 @@
           }
 
           // Load saved preferences
-          let savedFont = localStorage.getItem("syriacFont") || "EastSyriacAdiabene";
+          let savedFont = prefs.get("syriacFont") || "EastSyriacAdiabene";
           if (savedFont === "Karshon") savedFont = "EastSyriacAdiabene";
-          const savedLineHeight = localStorage.getItem("lineHeight") || "1.5";
+          const savedLineHeight = prefs.get("lineHeight") || "1.5";
 
           // Apply saved preferences
           document.documentElement.style.setProperty(
@@ -4438,14 +5045,14 @@
           lineHeightSelect.val(savedLineHeight);
 
           // Check if this is the first visit
-          const hasVisitedBefore = localStorage.getItem("hasVisitedBefore");
+          const hasVisitedBefore = prefs.get("hasVisitedBefore");
           if (!hasVisitedBefore) {
             // First visit - show settings dialog
             setTimeout(function () {
               settingsDialog.addClass("active");
               settingsOverlay.addClass("active");
               // Set the flag to indicate the user has visited before
-              localStorage.setItem("hasVisitedBefore", "true");
+              prefs.set("hasVisitedBefore", "true");
             }, 500); // Short delay to ensure everything is loaded
           }
 
@@ -4477,6 +5084,13 @@
           function hideSettings() {
             settingsDialog.removeClass("active");
             settingsOverlay.removeClass("active");
+            // Undo the line-height preview if the dialog was not saved
+            textarea.css(
+              "line-height",
+              document.documentElement.style
+                .getPropertyValue("--line-height")
+                .trim() || "1.5"
+            );
           }
 
           settingsOverlay.on("click", hideSettings);
@@ -4507,8 +5121,8 @@
             });
 
             // Save to localStorage
-            localStorage.setItem("syriacFont", selectedFont);
-            localStorage.setItem("lineHeight", selectedLineHeight);
+            prefs.set("syriacFont", selectedFont);
+            prefs.set("lineHeight", selectedLineHeight);
 
             hideSettings();
           });
@@ -4522,8 +5136,8 @@
       });
     </script>
     <!-- Add html2canvas library -->
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script defer src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <!-- Add jsPDF library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   </body>
 </html>
