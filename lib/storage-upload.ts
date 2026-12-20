@@ -13,6 +13,8 @@ export const MAX_UPLOAD_BYTES = {
   audio: 200 * 1024 * 1024,
   video: 500 * 1024 * 1024,
   images: 25 * 1024 * 1024,
+  // Book page scans (the Storage rules have allowed at most 20 MB).
+  pages: 20 * 1024 * 1024,
 } as const;
 
 export type UploadKind = keyof typeof MAX_UPLOAD_BYTES;
@@ -68,7 +70,7 @@ export function checkUploadSize(file: File, kind: UploadKind): void {
   const max = MAX_UPLOAD_BYTES[kind];
   if (file.size > max) {
     throw new UploadTooLargeError(
-      `“${file.name}” is ${formatFileSize(file.size)}. Files of this kind can be at most ${formatFileSize(max)}. Please shorten or compress it and try again.`
+      `“${file.name}” is ${formatFileSize(file.size)}. Files of this kind can be at most ${formatFileSize(max)}. Please ${kind === "audio" || kind === "video" ? "shorten or compress it" : "save it at a smaller size"} and try again.`
     );
   }
   if (file.size === 0) {

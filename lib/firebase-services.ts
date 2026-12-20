@@ -38,6 +38,7 @@ import {
   type UploadResult,
 } from "firebase/storage";
 import { auth, db, storage } from "./firebase";
+import { fileExtension, uploadFileWithProgress } from "./storage-upload";
 import { UserRole, UserProfile, ROLE_PERMISSIONS } from "./types/auth";
 import { CreateBookData, BookPage } from "./types/book";
 import { JSONContent } from "@tiptap/react";
@@ -894,11 +895,11 @@ export const pageService = {
     pageNumber: number,
     file: File
   ): Promise<string> {
-    // Get file extension
-    const fileExtension = file.name.split(".").pop() || "jpg";
     // Use pageNumber as filename in /pages/{bookId}/ path
-    const path = `pages/${bookId}/${pageNumber}.${fileExtension}`;
-    return await storageService.uploadFile(path, file);
+    const path = `pages/${bookId}/${pageNumber}.${fileExtension(file, "jpg")}`;
+    // Checks the size first and sets the content type, which the Storage
+    // rules check (some browsers leave it empty).
+    return await uploadFileWithProgress(path, file, "pages");
   },
 
   // Add an edit/version to a page

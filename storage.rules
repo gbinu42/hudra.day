@@ -1,10 +1,11 @@
-// Firebase Storage security rules for hudra.day — PROPOSED.
+// Firebase Storage security rules for hudra.day.
 // The live rules are the ones published in the Firebase console
-// (Storage → Rules). Compare with those before publishing this: it covers
-// every path the site's code writes to, but not paths used only by other tools.
+// (Storage → Rules); this file is the copy to paste there.
+// Changes against the rules of 2026-12-20 are marked "CHANGED".
 //
-// The first time rules that read Firestore are published, the console asks
-// to let Storage read Firestore; allow it (needed for the role checks).
+// CHANGED: these rules look up the user's role in Firestore. The first time
+// they are published, the console asks to let Storage read Firestore: allow
+// it, or the role checks below fail (and editors and admins are refused).
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
@@ -50,58 +51,84 @@ service firebase.storage {
         && request.resource.metadata.uploadedBy == request.auth.uid;
     }
 
+    // New files only: the site gives every upload a new name, so this keeps
+    // anyone from replacing a recording someone else uploaded.
+    function isNewFile() {
+      return resource == null;
+    }
+
     function uploadedByMe() {
       return signedIn() && resource.metadata != null
         && resource.metadata.uploadedBy == request.auth.uid;
     }
 
+    /** Public read of already-approved pages
+     *  Anyone can *view* an image once the matching Firestore page doc
+     *  says {status:"approved"} (see Firestore rules / CF trigger).
+     */
+    match /pages/{bookId}/{imageId} {
+      allow read: if true;
+
+      // CHANGED: editors and admins only (the site offers adding pages only
+      // to them). Before, anyone signed in could replace any page scan, as
+      // the file names are simply the page numbers.
+      allow create, update: if isEditor() && isImage() && underMB(20);
+
+      // CHANGED: admins may delete a scan (before, nobody could).
+      allow delete: if isAdmin();
+    }
+
+    // CHANGED: the hymn and unidentified-recording rules below replace
+    //   match /hymns/{hymnId}/{folder}/{fileName} and
+    //   match /unidentified-recordings/{recordingId}/{folder}/{fileName},
+    // which let anyone signed in upload a file of any kind and size into any
+    // folder (a web page, say, served from your Storage), and let nobody
+    // delete one, so files replaced or left over were never removed.
+    // Now: only the audio, video and images folders the site uses, files of
+    // the right kind and size, and deleting by admins and by the uploader.
+
     // Recordings sent by visitors: any signed-in person may upload a file.
     // Whether it is shown is decided by the Firestore record (reviewed by admins).
-    match /hymns/{hymnId}/audio/{file} {
+    match /hymns/{hymnId}/audio/{fileName} {
       allow read: if true;
-      allow create: if signedIn() && isAudio() && underMB(200)
+      allow create: if signedIn() && isNewFile() && isAudio() && underMB(200)
         && (isEditor() || taggedAsMine());
       allow delete: if isAdmin() || uploadedByMe();
     }
 
-    match /hymns/{hymnId}/video/{file} {
+    match /hymns/{hymnId}/video/{fileName} {
       allow read: if true;
-      allow create: if signedIn() && isVideo() && underMB(500)
-        && (isEditor() || taggedAsMine());
-      allow delete: if isAdmin() || uploadedByMe();
-    }
-
-    match /unidentified-recordings/{recordingId}/audio/{file} {
-      allow read: if true;
-      allow create: if signedIn() && isAudio() && underMB(200)
-        && (isEditor() || taggedAsMine());
-      allow delete: if isAdmin() || uploadedByMe();
-    }
-
-    match /unidentified-recordings/{recordingId}/video/{file} {
-      allow read: if true;
-      allow create: if signedIn() && isVideo() && underMB(500)
+      allow create: if signedIn() && isNewFile() && isVideo() && underMB(500)
         && (isEditor() || taggedAsMine());
       allow delete: if isAdmin() || uploadedByMe();
     }
 
     // Hymn images: admins (the site only offers this to admins) and editors.
-    match /hymns/{hymnId}/images/{file} {
+    match /hymns/{hymnId}/images/{fileName} {
       allow read: if true;
       allow create, update: if isEditor() && isImage() && underMB(25);
       allow delete: if isAdmin();
     }
 
-    // Book page scans: editors and admins (a page can be uploaded again).
-    match /pages/{bookId}/{file} {
+    match /unidentified-recordings/{recordingId}/audio/{fileName} {
       allow read: if true;
-      allow create, update: if isEditor() && isImage();
-      allow delete: if isAdmin();
+      allow create: if signedIn() && isNewFile() && isAudio() && underMB(200)
+        && (isEditor() || taggedAsMine());
+      allow delete: if isAdmin() || uploadedByMe();
+    }
+
+    match /unidentified-recordings/{recordingId}/video/{fileName} {
+      allow read: if true;
+      allow create: if signedIn() && isNewFile() && isVideo() && underMB(500)
+        && (isEditor() || taggedAsMine());
+      allow delete: if isAdmin() || uploadedByMe();
     }
 
     // Peshitta chapter recordings: added by the admin on the local dev page.
-    match /peshitta/recordings/{allPaths=**} {
-      allow read: if true;
+    // CHANGED: admins only. Before, anyone signed in could replace or delete
+    // these recordings ("write" includes delete).
+    match /peshitta/recordings/{all=**} {
+      allow read;
       allow write: if isAdmin();
     }
   }
