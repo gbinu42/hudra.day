@@ -81,7 +81,8 @@ export default function ChapterReader({
   useEffect(() => {
     if (!reading) return;
     const leave = (e: KeyboardEvent) =>
-      e.key === "Escape" && setPrefs({ reading: false });
+      // an open menu takes the first Escape for itself
+      e.key === "Escape" && !e.defaultPrevented && setPrefs({ reading: false });
     addEventListener("keydown", leave);
     return () => removeEventListener("keydown", leave);
   }, [reading, setPrefs]);
@@ -138,10 +139,7 @@ export default function ChapterReader({
       {TEXTS[c].title}
     </div>
   );
-  // In reading mode the Syriac stands one verse to a line, without gaps; tapping a verse opens the translations chosen in the toolbar under it (all there are, if none is chosen)
-  const translations = chosen.length
-    ? chosen
-    : COLUMNS.filter((c) => c !== "s" && has(c));
+  // In reading mode the Syriac stands one verse to a line, without gaps; tapping a verse opens the texts chosen in the menus under it
   const [open, setOpen] = useState<number[]>([]);
   useEffect(() => setOpen([]), [slug, chapter]);
   const toggleOpen = (first: number) =>
@@ -200,6 +198,41 @@ export default function ChapterReader({
         }))
       }
     />
+  );
+
+  // in the bar, and below the title in reading mode
+  const textMenus = (
+    <>
+      {translationMenu("Malayalam", MALAYALAM_TEXTS)}
+      {translationMenu("English", ENGLISH_TEXTS)}
+      {has("r") && (
+        <TextMenu
+          name="Transliteration"
+          choices={[
+            {
+              id: "ml",
+              title: "Malayalam letters",
+              detail: TEXTS.r.detail,
+              on: malabar.ml,
+            },
+            {
+              id: "latin",
+              title: "Latin letters",
+              detail: "The same, with ṯ ḵ ḥ ṭ ṣ and ā ē ī ō ū",
+              on: malabar.latin,
+            },
+          ]}
+          onChange={(ids, on) =>
+            setPrefs((p) => ({
+              malabar: {
+                ...p.malabar,
+                ...Object.fromEntries(ids.map((c) => [c, on])),
+              },
+            }))
+          }
+        />
+      )}
+    </>
   );
 
   const fontSelect = (c: Column) => (
@@ -474,14 +507,13 @@ export default function ChapterReader({
     className: readerFont(c, prefs.fonts[c]).className,
   });
 
-  // the Malabar reading, in the scripts chosen (both, where nothing is chosen and all is shown): the Malayalam reading (a soft ക, marked U+0331 in the data, underlined), then the Latin reading in small type
+  // the Malabar reading, in the scripts chosen: the Malayalam reading (a soft ക, marked U+0331 in the data, underlined), then the Latin reading in small type
   const malabarText = (text: string, adapt?: (t: string) => string) => {
     const [ml, latin = ""] = text.split("\n");
     const parts = (adapt ? adapt(ml) : ml).split(
       /(\u0D15[\u0D3E-\u0D4D\u0D57]?\u0331)/,
     );
-    const both = !malabar.ml && !malabar.latin;
-    const alone = !both && !malabar.ml;
+    const alone = !malabar.ml;
     return (
       <>
         {!alone &&
@@ -498,7 +530,7 @@ export default function ChapterReader({
               p
             ),
           )}
-        {(both || malabar.latin) && (
+        {malabar.latin && (
           <span
             lang="syc-Latn"
             className={cn(
@@ -632,35 +664,7 @@ export default function ChapterReader({
             aria-label="Texts below the Syriac"
             className="flex flex-wrap items-center justify-center gap-2 max-md:-order-1 max-md:w-full md:mx-1 md:border-x md:border-gray-200 md:px-3"
           >
-            {translationMenu("Malayalam", MALAYALAM_TEXTS)}
-            {translationMenu("English", ENGLISH_TEXTS)}
-            {has("r") && (
-              <TextMenu
-                name="Transliteration"
-                choices={[
-                  {
-                    id: "ml",
-                    title: "Malayalam letters",
-                    detail: TEXTS.r.detail,
-                    on: malabar.ml,
-                  },
-                  {
-                    id: "latin",
-                    title: "Latin letters",
-                    detail: "The same, with ṯ ḵ ḥ ṭ ṣ and ā ē ī ō ū",
-                    on: malabar.latin,
-                  },
-                ]}
-                onChange={(ids, on) =>
-                  setPrefs((p) => ({
-                    malabar: {
-                      ...p.malabar,
-                      ...Object.fromEntries(ids.map((c) => [c, on])),
-                    },
-                  }))
-                }
-              />
-            )}
+            {textMenus}
           </div>
           <button
             type="button"
@@ -764,6 +768,18 @@ export default function ChapterReader({
             </div>
           )}
         </div>
+        {reading && (
+          <div
+            role="group"
+            aria-label="Texts below the Syriac"
+            className="mb-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start"
+          >
+            {textMenus}
+            <span className="px-1 text-sm text-muted-foreground max-sm:w-full max-sm:text-center">
+              Tap a verse to see its translation.
+            </span>
+          </div>
+        )}
         <p
           className={cn(
             "mb-8 mt-3 text-center text-sm text-muted-foreground",
@@ -866,9 +882,14 @@ export default function ChapterReader({
                         dir="ltr"
                         className="my-1.5 space-y-2 rounded-md border-s-2 border-primary/30 bg-gray-50 px-3 py-2"
                       >
-                        {translations.map((c) => (
+                        {!chosen.length && (
+                          <p className="font-[system-ui] text-sm leading-normal text-muted-foreground">
+                            No translation is chosen in the menus above.
+                          </p>
+                        )}
+                        {chosen.map((c) => (
                           <div key={c} {...cell(c)}>
-                            {translations.length > 1 && label(c)}
+                            {stacked && label(c)}
                             {verses(row[c], c, first)}
                           </div>
                         ))}
