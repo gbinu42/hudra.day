@@ -174,10 +174,10 @@ export default function ChapterReader({
   const next = peshittaChapters[at + 1];
 
   const title =
-    lang === "en" && book.translit ? (
+    lang === "en" ? (
       <>
         {book.translit} {chapter}{" "}
-        <span className="text-muted-foreground">
+        <span className="inline-block text-muted-foreground">
           ({book.en} {chapter})
         </span>
       </>

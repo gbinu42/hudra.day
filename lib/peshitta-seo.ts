@@ -44,6 +44,8 @@ export function peshittaMetadata({
       ...keywords,
       "Peshitta",
       "Mosul Peshitta",
+      "ܦܫܝܛܬܐ ܕܡܘܨܠ",
+      "ܨܘܪܬ ܟܬܒ",
       "Syriac Old Testament",
       "Syriac New Testament",
       "East Syriac Bible",

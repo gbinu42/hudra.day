@@ -17,18 +17,6 @@ import {
   usePeshittaPrefs,
 } from "./PeshittaPrefs";
 
-/** A title in one line, or on phones with its second part, after the dash, on a line of its own */
-const onPhones = (title: string) => {
-  const [first, second] = title.split(" - ");
-  return (
-    <>
-      <span className="max-sm:block">{first}</span>
-      <span className="max-sm:hidden"> - </span>
-      <span className="max-sm:block">{second}</span>
-    </>
-  );
-};
-
 /** Every book with links to its chapters */
 export default function BookList() {
   const { prefs, setPrefs } = usePeshittaPrefs();
@@ -59,11 +47,11 @@ export default function BookList() {
               nameFont.syr,
             )}
           >
-            {onPhones(peshittaTitle.syr)}
+            {peshittaTitle.syr}
           </span>
-          <span className="block text-2xl">{onPhones(peshittaTitle.en)}</span>
+          <span className="block text-2xl">{peshittaTitle.en}</span>
           <span lang="ml" className={cn("block text-xl", nameFont.ml)}>
-            {onPhones(peshittaTitle.ml)}
+            {peshittaTitle.ml}
           </span>
         </h1>
         <nav
@@ -130,10 +118,10 @@ export default function BookList() {
                         : "text-[calc(1rem*var(--scale))] leading-[calc(2.25rem*var(--scale))]",
                     )}
                   >
-                    {lang === "en" && book.translit ? (
+                    {lang === "en" ? (
                       <>
                         {book.translit}{" "}
-                        <span className="text-muted-foreground">
+                        <span className="inline-block text-muted-foreground">
                           ({book.en})
                         </span>
                       </>

@@ -22,14 +22,6 @@ const books = [
   "john",
 ].map((slug) => getPeshittaBook(slug)!);
 
-/** A title with its second part, after the dash, on a line of its own */
-const lines = (title: string) =>
-  title.split(" - ").map((part) => (
-    <span key={part} className="block">
-      {part}
-    </span>
-  ));
-
 /** The Peshitta on the home page, with the beginning of the Gospel of John */
 export default function HomeFeature() {
   const rows = getChapterRows("john", 1).slice(0, 3);
@@ -44,10 +36,10 @@ export default function HomeFeature() {
               dir="rtl"
               className="block font-east-syriac-mosul text-[1.6rem] leading-relaxed text-primary sm:text-[2.6rem] sm:leading-relaxed"
             >
-              {lines(peshittaTitle.syr)}
+              {peshittaTitle.syr}
             </span>
             <span className="block text-2xl font-semibold sm:text-3xl">
-              {lines(peshittaTitle.en)}
+              {peshittaTitle.en}
             </span>
             <span lang="ml" className="block text-xl text-muted-foreground">
               {peshittaTitle.ml}
