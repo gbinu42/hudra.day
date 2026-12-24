@@ -9,7 +9,7 @@ import {
 
 const title = `${peshittaTitle.en} | ${bareSyriac(peshittaTitle.syr)} | ${peshittaTitle.ml}`;
 const description =
-  "Read the complete Mosul Peshitta (1887-1891) online, Old and New Testaments, in East Syriac script with all its vowels, with Malayalam translations made from the Peshitta beside it.";
+  "Read the complete Mosul Peshitta (1887-1891) online, Old and New Testaments, in East Syriac script with all its vowels, with Malayalam and English translations made from the Peshitta.";
 
 export const metadata = peshittaMetadata({
   title,
@@ -45,7 +45,7 @@ export default function PeshittaPage() {
           </Link>
           , a font based on the type of that edition.
         </p>
-        <p>These Malayalam translations can be shown beside it:</p>
+        <h3 className="pt-2 text-lg text-foreground">Malayalam translations</h3>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong className="font-medium text-foreground">
@@ -76,7 +76,7 @@ export default function PeshittaPage() {
           </li>
           <li>
             <strong className="font-medium text-foreground">
-              Koonammakkal.
+              Koonammakkal (2017).
             </strong>{" "}
             The Gospel of Mark, translated by Malpan Koonammakkal Thoma Kathanar
             and published by Beth Aprem Nazrani Dayra, Kuravilangad, in 2017.
@@ -94,14 +94,92 @@ export default function PeshittaPage() {
             side.
           </li>
         </ul>
+        <h3 className="pt-2 text-lg text-foreground">English translations</h3>
         <p>
-          The texts were transcribed from scans of the books with Claude: the
-          Old Testament in Syriac by Opus 5.6, the New Testament and the
-          Malayalam translations by Opus 5.5. The transcription is followed by manual
-          proofreading. It is still going on in the New Testament, and has not
-          begun in the Old Testament. If you find a mistake, select the words, or
-          tap the number of the verse, and send us a report. You do not need an
-          account. You can read more about{" "}
+          These were all made from the Syriac. Lamsa is shown at first, and the
+          others can be chosen in the menu English above a chapter.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong className="font-medium text-foreground">
+              Lamsa (1957).
+            </strong>{" "}
+            George M. Lamsa, the whole Bible, published in Philadelphia by A. J.
+            Holman. It is given here by permission. The books of the Old
+            Testament that are not in the Hebrew Bible are not in it, nor are
+            Esther 10:4-16 and Daniel 3:25-90, 13 and 14. Some verses, most of
+            them in Chronicles, are in Lamsa but not in the Mosul print. They
+            stand in a row without Syriac.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Murdock (1851).
+            </strong>{" "}
+            James Murdock, the New Testament, printed in New York.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Etheridge (1846-1849).
+            </strong>{" "}
+            John Wesley Etheridge, the New Testament, printed in London: the
+            Gospels in 1846, Acts to Revelation in 1849. It keeps many names and
+            words as they are in Syriac, such as Jeshu, Meshiha and Aloha. John
+            7:53-8:11, Luke 7:20 and 1 John 5:7 are not in it.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Norton (1889-1890).
+            </strong>{" "}
+            William Norton, the letters of Paul, Hebrews, James, 1 Peter and 1
+            John. The pages with 2 Timothy 2:24-4:8 are missing in the scan.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Oliver (1861).
+            </strong>{" "}
+            Andrew Oliver, the Psalms, published in Boston.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Charles (1918).
+            </strong>{" "}
+            R. H. Charles, the Letter of Baruch, from his translation of the
+            Syriac Apocalypse of Baruch.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Younan (2000).
+            </strong>{" "}
+            Paul Younan, the Gospels and Acts 1-16, from his{" "}
+            <a
+              href="https://www.atour.com/religion/docs/peshitta.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={link}
+            >
+              interlinear New Testament
+            </a>
+            . It gives the Syriac word for word, in the order of the Syriac, so
+            it is a help for reading the Syriac more than a text to read alone.
+          </li>
+        </ul>
+        <p>
+          The words in square brackets were supplied by the translators. Their
+          footnotes are not included. The verses have the numbers of the Mosul
+          print. Norton and Oliver were read from scans by computer and
+          corrected, and Lamsa is from a digital copy in which slips were
+          corrected. None of the three was proofread by hand, so small slips may
+          remain.
+        </p>
+        <h3 className="pt-2 text-lg text-foreground">The transcription</h3>
+        <p>
+          The Syriac and the Malayalam were transcribed from scans of the books
+          with Claude: the Old Testament in Syriac by Opus 5.6, the New
+          Testament and the Malayalam translations by Opus 5.5. The
+          transcription is followed by manual proofreading. It is still going on
+          in the New Testament, and has not begun in the Old Testament. If you
+          find a mistake, select the words, or tap the number of the verse, and
+          send us a report. You do not need an account. You can read more about{" "}
           <Link
             href="/articles/mosul-peshitta-digital-edition"
             className={link}

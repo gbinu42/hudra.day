@@ -53,6 +53,11 @@ export function peshittaMetadata({
       "Aramaic Bible",
       "Aramaic New Testament",
       "Malayalam Peshitta",
+      "Peshitta in English",
+      "Lamsa",
+      "Murdock",
+      "Etheridge",
+      "Younan",
       "Mani Kathanar",
       "Uppani",
       "ܦܫܝܛܬܐ",
@@ -108,7 +113,7 @@ export const bibleJsonLd = (description: string) =>
       description,
       url: `${SITE}/peshitta`,
       image: biblePreview.url,
-      inLanguage: ["syc", "ml"],
+      inLanguage: ["syc", "ml", "en"],
       genre: "Bible",
       bookFormat: "https://schema.org/EBook",
       isAccessibleForFree: true,
@@ -139,7 +144,11 @@ export const bibleJsonLd = (description: string) =>
   );
 
 /** Structured data of a chapter */
-export const chapterJsonLd = (book: PeshittaBook, chapter: number) => {
+export const chapterJsonLd = (
+  book: PeshittaBook,
+  chapter: number,
+  english: boolean,
+) => {
   const path = chapterPath(book.slug, chapter);
   const name = peshittaName(book, "en", chapter);
   return graph(
@@ -152,7 +161,7 @@ export const chapterJsonLd = (book: PeshittaBook, chapter: number) => {
       ],
       url: SITE + path,
       image: bookPreview(book).url,
-      inLanguage: ["syc", "ml"],
+      inLanguage: english ? ["syc", "ml", "en"] : ["syc", "ml"],
       isAccessibleForFree: true,
       isPartOf: {
         "@type": "Book",

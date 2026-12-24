@@ -10,11 +10,14 @@ Sources (next to this repository, not part of it):
   claude/nasrani-mark         Fr. Thomas Koonammakkal, Gospel of Mark, Kuravilangad 2017
   claude/uppani-peshitta      Fr. Mathew Uppani CMI, the whole Bible from the Syriac, Deepika Book House, Kottayam
   claude/learn-east-syriac    the Malabar reading of the Syriac (Malayalam and Latin letters), for the chapters in READINGS, proofread
+  claude/english-peshitta     English translations of the Peshitta (ENGLISH), with the verse numbers of the Mosul print: Lamsa, the whole Bible (used by permission);
+                              Murdock and Etheridge, New Testament; Norton, letters of Paul, James, 1 Peter, 1 John; Oliver, Psalms; Charles, Letter of Baruch
+                              (these in the public domain); Younan, the Gospels and Acts 1-16 (free to use)
 
-One line of a file is one row of the page: {"s": [...], "a": [...], "m": [...], "k": [...], "u": [...], "r": [...]}, each a list of [first verse, last verse, text].
+One line of a file is one row of the page: {"s": [...], "a": [...], ...}, the letters as in lib/peshitta-texts.ts, each a list of [first verse, last verse, text].
 In "r" (the Malabar reading) the text is the Malayalam reading, a line break, and the Latin reading.
 Verses stand in one row when a translation joins them in one paragraph.
-In the Old Testament there are only "s" and "u". A row may have "h", what the Mosul print has above the verse: the title of a psalm, a stanza letter.
+In the Old Testament there are only "s", "u" and "l", with "o" in the Psalms and "c" in the Letter of Baruch. A verse that the Mosul print lacks is a row without "s". A row may have "h", what the Mosul print has above the verse: the title of a psalm, a stanza letter.
 Uppani's verses carry the numbers of the Mosul print there, also where his own differ (RENUMBER).
 """
 
@@ -42,6 +45,7 @@ JOINED = {("romans", 9, 1): [1, 2]}        # the paragraph has no number; the ne
 MISPRINTS = {("matthew", 1, 1): ("പുത്രാനയ", "പുത്രനായ")}
 TORN = {("john", 20): [11, 11, "[…]"]}      # lost with the foot of the leaf
 ONE = {"Philemon", "2 John", "3 John", "Jude"}
+ENGLISH = dict(l="lamsa", d="murdock", e="etheridge", n="norton", o="oliver", c="charles", y="younan")
 READINGS = {"matthew": range(1, 11)}       # chapters of the Malabar reading that the user has proofread
 
 
@@ -377,13 +381,23 @@ def readings():
             for slug, chapters in READINGS.items() for n in chapters}
 
 
+def english():
+    """{(slug, chapter): {letter: [[verse, verse, text]]}}"""
+    out = {}
+    for k, name in ENGLISH.items():
+        for slug, chapters in json.loads((WORK / f"english-peshitta/data/mosul/{name}.json").read_text(encoding="utf-8")).items():
+            for n, L in chapters.items():
+                out.setdefault((slug, int(n)), {})[k] = [[v, v, t] for v, t in L]
+    return out
+
+
 def write(slug, chapters):
     body = "[\n" + ",\n".join("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in c) + "\n]" for c in chapters) + "\n]\n"
     (OUT / f"{slug}.json").write_text(body, encoding="utf-8")
     return len(body.encode()), sum(len(gzip.compress(json.dumps(c, ensure_ascii=False).encode())) for c in chapters)
 
 
-def old_testament(U):
+def old_testament(U, E):
     total = Counter()
     for book, L in leaves().items():
         slug, (S, H) = OLD[book], old(book, L)
@@ -396,7 +410,7 @@ def old_testament(U):
                 print(f"{slug} {n}, u: out of order", have)
             if lack := sorted({v for v, *_ in s} - set(have)):
                 print(f"{slug} {n}: not in u {lack}")
-            chapters.append(rows(dict(s=s, u=u), {v: h.strip() for (c, v), h in H.items() if c == n}))
+            chapters.append(rows(dict(s=s, u=u) | E.get((slug, n), {}), {v: h.strip() for (c, v), h in H.items() if c == n}))
             total.update(verses=len(s), s=sum(len(t.encode()) for *_, t in s), u=sum(len(t.encode()) for *_, t in u))
         size, packed = write(slug, chapters)
         total.update(chapters=len(chapters), files=size, gzip=packed)
@@ -405,9 +419,9 @@ def old_testament(U):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    A, M, K, U, R, size = andumalil(), modern(), koonammakkal(), uppani(), readings(), dict(s=0, a=0, m=0, k=0, u=0, r=0)
+    A, M, K, U, R, E, size = andumalil(), modern(), koonammakkal(), uppani(), readings(), english(), Counter()
     every, packed = 0, 0
-    old_testament(U)
+    old_testament(U, E)
     new = [b for b in proof.BOOKS if proof.VOL[b] == "3"]        # volumes 1 and 2 are the Old Testament
     for book, slug in zip(new, A, strict=True):
         S, chapters = syriac(book), []
@@ -420,6 +434,7 @@ def main():
             parts["u"] = U[slug].get(n, [])
             if (slug, n) in R:
                 parts["r"] = R[slug, n]
+            parts |= E.get((slug, n), {})
             for k, L in parts.items():
                 size[k] += sum(len(t.encode()) for *_, t in L)
                 have = [v for a, b, _ in L for v in range(a, b + 1)]
@@ -432,7 +447,7 @@ def main():
             chapters.append(rows(parts))
         a, b = write(slug, chapters)
         every, packed = every + a, packed + b
-    print("New Testament, text in bytes:", size, sum(size.values()), "| files:", every, "| gzip, chapter by chapter:", packed)
+    print("New Testament, text in bytes:", dict(size), sum(size.values()), "| files:", every, "| gzip, chapter by chapter:", packed)
 
 
 main()

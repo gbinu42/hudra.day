@@ -1,5 +1,8 @@
-/** The texts of the reader: Mosul Peshitta, Mani Kathanar (Andumalil), the same modernised, Koonammakkal, Uppani, the Malabar reading */
-export type Column = "s" | "a" | "m" | "k" | "u" | "r";
+import {
+  ENGLISH_TEXTS,
+  MALAYALAM_TEXTS,
+  type Column,
+} from "@/lib/peshitta-texts";
 
 interface ReaderFont {
   id: string;
@@ -128,7 +131,7 @@ const NOTO_SERIF: ReaderFont = {
 };
 
 /**
- * One list for all the translations, chosen once for all of them.
+ * One list for all the Malayalam translations, chosen once for all of them.
  * Mani Kathanar (1940) has the dot reph: each font with it, as printed, and dotless, named with ർ.
  * Short names, so that the menu stays narrow
  */
@@ -142,8 +145,26 @@ const TRANSLATION: ReaderFont[] = [...MALAYALAM, NOTO_SERIF].flatMap((f) => {
       ];
 });
 
-/** The translations, which share one font menu and one size */
-export const TRANSLATIONS = ["a", "m", "k", "u", "r"] as const;
+const ENGLISH: ReaderFont[] = [
+  {
+    id: "serif",
+    name: "Serif",
+    className: "font-[Georgia,'Times_New_Roman',serif]",
+    scale: 1,
+  },
+  {
+    id: "sans",
+    name: "Sans",
+    className: "font-[system-ui]",
+    scale: 1,
+  },
+];
+
+/** The texts that share one font menu and one size: the Malayalam ones with the Malabar reading, and the English ones */
+export const TOGETHER = {
+  ml: ["r", ...MALAYALAM_TEXTS],
+  en: ENGLISH_TEXTS,
+} as const;
 
 export const readerFonts: Record<Column, ReaderFont[]> = {
   s: SYRIAC,
@@ -152,6 +173,13 @@ export const readerFonts: Record<Column, ReaderFont[]> = {
   k: TRANSLATION,
   u: TRANSLATION,
   r: TRANSLATION,
+  l: ENGLISH,
+  d: ENGLISH,
+  e: ENGLISH,
+  n: ENGLISH,
+  o: ENGLISH,
+  c: ENGLISH,
+  y: ENGLISH,
 };
 
 /** Each translation's own font, until a font is chosen for all of them */
@@ -162,6 +190,13 @@ export const DEFAULT_FONTS: Record<Column, string> = {
   k: "noto",
   u: "noto-serif",
   r: "noto",
+  l: "serif",
+  d: "serif",
+  e: "serif",
+  n: "serif",
+  o: "serif",
+  c: "serif",
+  y: "serif",
 };
 
 /** The chosen font; the default one if the choice is no longer offered */

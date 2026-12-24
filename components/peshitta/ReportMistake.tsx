@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import type { Column } from "@/lib/peshitta-fonts";
+import type { Column } from "@/lib/peshitta-texts";
 import { cn } from "@/lib/utils";
 
 /** What is reported: the verse in one of the texts, and its words or some of them */

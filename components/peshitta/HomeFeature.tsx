@@ -52,7 +52,9 @@ export default function HomeFeature() {
             font made after the type of the book. Malayalam translations made
             from the Peshitta stand beside it verse by verse: that of Fr. Uppani
             (1997) for the whole Bible, and that of Mani Kathanar, printed at
-            Mannanam between 1935 and 1940, for the New Testament.
+            Mannanam between 1935 and 1940, for the New Testament. There are
+            English translations too, among them that of George M. Lamsa (1957)
+            for the whole Bible.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-primary">
             {books.map((book) => (

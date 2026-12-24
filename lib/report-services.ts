@@ -8,7 +8,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import app, { db } from "@/lib/firebase";
-import type { Column } from "@/lib/peshitta-fonts";
+import type { Column } from "@/lib/peshitta-texts";
 
 /*
  * Mistakes that readers report in the texts, in the collection "reports".

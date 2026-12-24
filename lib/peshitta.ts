@@ -1,3 +1,4 @@
+import { COLUMNS, type Column } from "@/lib/peshitta-texts";
 import { numberToSyriac } from "@/lib/utils/syriacNumerals";
 
 /** The script in which names of books and numbers are shown */
@@ -693,25 +694,15 @@ export const formatNumber = (n: number, lang: NameLang): string =>
 /** [first verse, last verse, text]; a translation may join several verses in one paragraph */
 export type VerseText = [number, number, string];
 
-/** One row of the page: s Mosul Peshitta, a Mani Kathanar (Andumalil), m the same modernised (Gospels only), k Koonammakkal (Mark only), u Uppani, r the Malabar reading of the Syriac ("Malayalam\nLatin"; Matthew 1-10 so far). The Old Testament has only s and u */
-export interface VerseRow {
+/** One row of the page: the verses of each text that has them, by its letter in TEXTS. The Malabar reading, r, is "Malayalam\nLatin" */
+export interface VerseRow extends Partial<Record<Column, VerseText[]>> {
   /** Printed above the verse in the Mosul edition: the title of a psalm, the letter of a stanza; one below the other when there are two */
   h?: string;
-  s?: VerseText[];
-  a?: VerseText[];
-  m?: VerseText[];
-  k?: VerseText[];
-  u?: VerseText[];
-  r?: VerseText[];
 }
 
 /** Number of the first verse of a row */
 export const firstVerse = (row: VerseRow) =>
-  Math.min(
-    ...(["s", "a", "m", "k", "u", "r"] as const).flatMap(
-      (c) => row[c]?.[0][0] ?? [],
-    ),
-  );
+  Math.min(...COLUMNS.flatMap((c) => row[c]?.[0][0] ?? []));
 
 /** Books of the library whose text can be read here: their descriptions are followed by a sentence with a link */
 export const peshittaOfBook: Record<

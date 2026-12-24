@@ -2,18 +2,26 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { NameLang } from "@/lib/peshitta";
-import { DEFAULT_FONTS, TRANSLATIONS, type Column } from "@/lib/peshitta-fonts";
+import { DEFAULT_FONTS, TOGETHER } from "@/lib/peshitta-fonts";
+import { COLUMNS, type Column, type Translation } from "@/lib/peshitta-texts";
 import { cn } from "@/lib/utils";
+
+export type Script = "ml" | "latin";
 
 interface Prefs {
   lang: NameLang;
-  andumalil: boolean;
-  modern: boolean;
-  koonammakkal: boolean;
-  uppani: boolean;
-  /** The Malabar reading of the Syriac, where there is one */
-  malabar: boolean;
+  /** Which translations stand below the Syriac, where there are any */
+  shown: Record<Translation, boolean>;
+  /** The Malabar reading of the Syriac, where there is one: in Malayalam letters, in Latin letters, or in both */
+  malabar: Record<Script, boolean>;
   /** Size of each text, as an index in SIZES */
   sizes: Record<Column, number>;
   /** Size of the list of books, as an index in SIZES */
@@ -26,7 +34,7 @@ interface Prefs {
   vowels: boolean;
   /** Reading mode: no menus, no space between the verses */
   reading: boolean;
-  /** 2 while Mani Kathanar (1940) was shown dotless by default (7 December 2026), 3 since it is Rachana with the dot again, 4 since the translations share one font menu and one size (8 December 2026) */
+  /** 2 while Mani Kathanar (1940) was shown dotless by default (7 December 2026), 3 since it is Rachana with the dot again, 4 since the translations share one font menu and one size (8 December 2026), 5 since there are English translations and the two scripts of the Malabar reading are chosen apart (24 December 2026) */
   version: number;
 }
 
@@ -42,21 +50,35 @@ export const SYRIAC_LINES = [
 ];
 
 const KEY = "peshitta-prefs";
-const DEFAULT_SIZES: Record<Column, number> = { s: 2, a: 2, m: 2, k: 2, u: 2, r: 2 };
+const DEFAULT_SIZES = Object.fromEntries(COLUMNS.map((c) => [c, 2])) as Record<
+  Column,
+  number
+>;
+const DEFAULT_SHOWN: Record<Translation, boolean> = {
+  a: true,
+  m: true,
+  k: true,
+  u: true,
+  // one English translation at a time, until more are chosen
+  l: true,
+  c: true,
+  d: false,
+  e: false,
+  n: false,
+  o: false,
+  y: false,
+};
 const DEFAULTS: Prefs = {
   lang: "en",
-  andumalil: true,
-  modern: true,
-  koonammakkal: true,
-  uppani: true,
-  malabar: true,
+  shown: DEFAULT_SHOWN,
+  malabar: { ml: true, latin: true },
   sizes: DEFAULT_SIZES,
   list: 2,
   fonts: DEFAULT_FONTS,
   syriacLine: 1,
   vowels: true,
   reading: false,
-  version: 4,
+  version: 5,
 };
 
 /** What changes, or how it follows from the choices so far */
@@ -82,9 +104,22 @@ export function PeshittaPrefsProvider({
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+      const {
+        andumalil: a = true,
+        modern: m = true,
+        koonammakkal: k = true,
+        uppani: u = true,
+        ...rest
+      } = saved;
       const next = {
         ...DEFAULTS,
-        ...saved,
+        ...rest,
+        // before version 5 each translation had a name of its own here
+        shown: { ...DEFAULT_SHOWN, a, m, k, u, ...saved.shown },
+        malabar:
+          typeof saved.malabar === "boolean"
+            ? { ml: saved.malabar, latin: saved.malabar }
+            : { ...DEFAULTS.malabar, ...saved.malabar },
         sizes: { ...DEFAULT_SIZES, ...saved.sizes },
         fonts: { ...DEFAULT_FONTS, ...saved.fonts },
       };
@@ -93,24 +128,26 @@ export function PeshittaPrefsProvider({
         next.fonts.a = DEFAULT_FONTS.a;
       // before version 4 each translation had its own font and size; now one choice holds for all of them
       if ((saved.version ?? 0) < 4) {
-        const fonts = TRANSLATIONS.map((c) => next.fonts[c]);
-        const own = TRANSLATIONS.every(
+        const fonts = TOGETHER.ml.map((c) => next.fonts[c]);
+        const own = TOGETHER.ml.every(
           (c) => next.fonts[c] === DEFAULT_FONTS[c],
         );
         if (!own && new Set(fonts).size > 1)
-          for (const c of TRANSLATIONS) next.fonts[c] = DEFAULT_FONTS[c];
-        for (const c of TRANSLATIONS) next.sizes[c] = next.sizes.a;
+          for (const c of TOGETHER.ml) next.fonts[c] = DEFAULT_FONTS[c];
+        for (const c of TOGETHER.ml) next.sizes[c] = next.sizes.a;
       }
       next.version = DEFAULTS.version;
       if (!["syr", "en", "ml"].includes(next.lang)) next.lang = DEFAULTS.lang;
-      for (const c of ["s", "a", "m", "k", "u", "r"] as const)
-        if (!SIZES[next.sizes[c]]) next.sizes[c] = c === "r" ? next.sizes.a : DEFAULT_SIZES[c];
+      for (const c of COLUMNS)
+        if (!SIZES[next.sizes[c]])
+          next.sizes[c] = c === "r" ? next.sizes.a : DEFAULT_SIZES[c];
       // the Malabar reading came later: it takes the font the other translations share, or its own
       if (!next.fonts.r)
-        next.fonts.r = TRANSLATIONS.slice(0, 4).every((c) => next.fonts[c] === DEFAULT_FONTS[c])
+        next.fonts.r = TOGETHER.ml.every(
+          (c) => c === "r" || next.fonts[c] === DEFAULT_FONTS[c],
+        )
           ? DEFAULT_FONTS.r
           : next.fonts.a;
-      if (typeof next.malabar !== "boolean") next.malabar = DEFAULTS.malabar;
       if (!SIZES[next.list]) next.list = DEFAULTS.list;
       if (!SYRIAC_LINES[next.syriacLine]) next.syriacLine = DEFAULTS.syriacLine;
       if (typeof next.vowels !== "boolean") next.vowels = DEFAULTS.vowels;
@@ -165,6 +202,43 @@ const CHOICES: { lang: NameLang; label: string; className: string }[] = [
   { lang: "en", label: "English", className: "text-sm" },
   { lang: "ml", label: "മലയാളം", className: cn(nameFont.ml, "text-sm") },
 ];
+
+/** The same choice as a small menu, for the bar above a chapter, where a row of languages would be taken for the translations */
+export function NameLangSelect() {
+  const { prefs, setPrefs } = usePeshittaPrefs();
+  const chosen = CHOICES.find((c) => c.lang === prefs.lang)!;
+  return (
+    <Select
+      value={prefs.lang}
+      onValueChange={(v) => setPrefs({ lang: v as NameLang })}
+    >
+      <SelectTrigger
+        aria-label="Language of book names and chapter numbers"
+        title="Language of book names and chapter numbers"
+        className="gap-1.5 bg-white"
+      >
+        <span className="text-sm text-muted-foreground">Names</span>
+        <SelectValue>
+          <span lang={nameLangCode[chosen.lang]} className={chosen.className}>
+            {chosen.label}
+          </span>
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        {CHOICES.map((c) => (
+          <SelectItem
+            key={c.lang}
+            value={c.lang}
+            lang={nameLangCode[c.lang]}
+            className={c.className}
+          >
+            {c.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
 
 export function NameLangSwitch() {
   const { prefs, setPrefs } = usePeshittaPrefs();

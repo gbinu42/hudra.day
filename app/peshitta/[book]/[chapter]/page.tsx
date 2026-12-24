@@ -17,6 +17,18 @@ import {
   bookPreview,
   peshittaMetadata,
 } from "@/lib/peshitta-seo";
+import { ENGLISH_TEXTS, type Column } from "@/lib/peshitta-texts";
+
+/** The printed books of the English translations, for the credits below a chapter */
+const ENGLISH_CREDITS: Record<(typeof ENGLISH_TEXTS)[number], string> = {
+  l: "George M. Lamsa, The Holy Bible from Ancient Eastern Manuscripts, Philadelphia, 1957, used by permission",
+  d: "James Murdock, The New Testament, New York, 1851",
+  e: "John Wesley Etheridge, London, 1846 (Gospels) and 1849 (Acts to Revelation)",
+  n: "William Norton, London, 1889 (Hebrews, James, 1 Peter, 1 John) and 1890 (letters of Paul)",
+  o: "Andrew Oliver, A Translation of the Syriac Peshito Version of the Psalms of David, Boston, 1861",
+  c: "R. H. Charles, The Apocalypse of Baruch, London, 1918",
+  y: "Paul D. Younan, Peshitta Aramaic/English Interlinear New Testament, 2000",
+};
 
 type Props = { params: Promise<{ book: string; chapter: string }> };
 
@@ -36,16 +48,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!book) return {};
   const name = peshittaName(book, "en", +chapter);
   const syriac = bareSyriac(peshittaName(book, "syr", +chapter));
+  const english = getChapterRows(slug, +chapter).some((r) =>
+    ENGLISH_TEXTS.some((c) => r[c]),
+  );
   const malayalam = peshittaName(book, "ml", +chapter);
   return peshittaMetadata({
     title: `${name} - Mosul Peshitta`,
-    description: `${name} in Syriac from the Mosul Peshitta, with all its vowels, and in Malayalam beside it. ${syriac}, ${malayalam}.`,
+    description: `${name} in Syriac from the Mosul Peshitta, with all its vowels, and in Malayalam${english ? " and English" : ""} translation. ${syriac}, ${malayalam}.`,
     path: chapterPath(slug, +chapter),
     image: bookPreview(book),
     keywords: [
       `${book.en} ${chapter}`,
       `${book.en} Peshitta`,
       `${book.en} in Syriac`,
+      ...(english ? [`${book.en} Peshitta in English`] : []),
       bareSyriac(book.syr),
       book.ml,
     ],
@@ -58,6 +74,8 @@ export default async function PeshittaChapterPage({ params }: Props) {
   const rows = book && getChapterRows(slug, +chapter);
   if (!rows) notFound();
   const old = isOldTestament(slug);
+  const has = (c: Column) => rows.some((r) => r[c]);
+  const english = ENGLISH_TEXTS.filter(has);
   // volume 1 of the Mosul edition ends with Esther, volume 2 begins with Job
   const books = peshittaBooks.map((b) => b.slug);
   const year = !old
@@ -69,7 +87,9 @@ export default async function PeshittaChapterPage({ params }: Props) {
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: chapterJsonLd(book, +chapter) }}
+        dangerouslySetInnerHTML={{
+          __html: chapterJsonLd(book, +chapter, english.length > 0),
+        }}
       />
       <ChapterReader
         slug={slug}
@@ -91,7 +111,9 @@ export default async function PeshittaChapterPage({ params }: Props) {
         {slug === "mark" &&
           "; Malpan Koonammakkal Thoma Kathanar, Beth Aprem Nazrani Dayra, Kuravilangad, 2017"}
         {!old && "; "}Fr. Mathew Uppani CMI, Deepika Book House, Kottayam, 1997.{" "}
-        {rows.some((r) => r.r) &&
+        {english.length > 0 &&
+          `English: ${english.map((c) => ENGLISH_CREDITS[c]).join("; ")}. `}
+        {has("r") &&
           "Malabar reading: the Syriac in Malayalam and Latin letters as it is read in the Malabar tradition, proofread by hand. "}
         {old
           ? "Syriac transcribed by Claude Opus 5.6, Malayalam by Claude Opus 5.5; not yet proofread by hand."

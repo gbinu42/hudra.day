@@ -35,15 +35,22 @@ import {
 } from "@/lib/peshitta";
 import {
   DEFAULT_FONTS,
-  TRANSLATIONS,
+  TOGETHER,
   readerFont,
   readerFonts,
-  type Column,
 } from "@/lib/peshitta-fonts";
+import {
+  COLUMNS,
+  ENGLISH_TEXTS,
+  MALAYALAM_TEXTS,
+  TEXTS,
+  type Column,
+  type Translation,
+} from "@/lib/peshitta-texts";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { cn } from "@/lib/utils";
 import {
-  NameLangSwitch,
+  NameLangSelect,
   SIZES,
   SYRIAC_LINES,
   nameFont,
@@ -51,17 +58,9 @@ import {
   usePeshittaPrefs,
 } from "./PeshittaPrefs";
 import { ReportDialog, ReportSelection, type Mistake } from "./ReportMistake";
+import TextMenu from "./TextMenu";
 import ChapterRecordings from "./ChapterRecordings";
 import type { PeshittaRecording } from "@/lib/peshitta-recordings";
-
-const COLUMNS = {
-  s: { title: "Mosul Peshitta", lang: "syc" },
-  a: { title: "Mani Kathanar (1940)", lang: "ml" },
-  m: { title: "Mani Kathanar, modern", lang: "ml" },
-  k: { title: "Koonammakkal", lang: "ml" },
-  u: { title: "Fr. Uppani (1997)", lang: "ml" },
-  r: { title: "Malabar reading", lang: "ml" },
-} as const;
 
 export default function ChapterReader({
   slug,
@@ -116,21 +115,16 @@ export default function ChapterReader({
   }, []);
 
   const book = getPeshittaBook(slug)!;
-  // Mani Kathanar translated only the New Testament
-  const hasA = rows.some((r) => r.a);
-  const hasM = rows.some((r) => r.m);
-  const hasK = rows.some((r) => r.k);
-  const hasU = rows.some((r) => r.u);
-  const hasR = rows.some((r) => r.r);
-  const columns: Column[] = ["s"];
-  // the Malabar reading first, then the translations
-  if (hasR && prefs.malabar) columns.push("r");
-  if (hasA && prefs.andumalil) columns.push("a");
-  if (hasM && prefs.modern) columns.push("m");
-  if (hasK && prefs.koonammakkal) columns.push("k");
-  if (hasU && prefs.uppani) columns.push("u");
-  // Each Syriac verse with the translations below it, one below the other, each with its name when there are several
-  const chosen = columns.filter((c) => c !== "s");
+  // most of the translations have only some of the books
+  const has = (c: Column) => rows.some((r) => r[c]);
+  const { malabar } = prefs;
+  // Each Syriac verse with the chosen texts below it, one below the other, each with its name when there are several: the Malabar reading, then the translations
+  const chosen = COLUMNS.filter(
+    (c) =>
+      c !== "s" &&
+      has(c) &&
+      (c === "r" ? malabar.ml || malabar.latin : prefs.shown[c]),
+  );
   const stacked = chosen.length > 1;
   // a translation's name above its text
   const label = (c: Column, className?: string) => (
@@ -141,13 +135,13 @@ export default function ChapterReader({
         className,
       )}
     >
-      {COLUMNS[c].title}
+      {TEXTS[c].title}
     </div>
   );
   // In reading mode the Syriac stands one verse to a line, without gaps; tapping a verse opens the translations chosen in the toolbar under it (all there are, if none is chosen)
-  const translations: Column[] = chosen.length
+  const translations = chosen.length
     ? chosen
-    : (["r", "a", "m", "k", "u"] as const).filter((c) => rows.some((r) => r[c]));
+    : COLUMNS.filter((c) => c !== "s" && has(c));
   const [open, setOpen] = useState<number[]>([]);
   useEffect(() => setOpen([]), [slug, chapter]);
   const toggleOpen = (first: number) =>
@@ -155,15 +149,14 @@ export default function ChapterReader({
       o.includes(first) ? o.filter((f) => f !== first) : [...o, first],
     );
   // without a translation beside it, every verse stands for itself
-  const shown: VerseRow[] =
-    columns.length > 1
-      ? rows
-      : rows.flatMap((r) =>
-          (r.s ?? []).map((verse, i) => ({
-            h: i ? undefined : r.h,
-            s: [verse],
-          })),
-        );
+  const shown: VerseRow[] = chosen.length
+    ? rows
+    : rows.flatMap((r) =>
+        (r.s ?? []).map((verse, i) => ({
+          h: i ? undefined : r.h,
+          s: [verse],
+        })),
+      );
 
   const at = peshittaChapters.findIndex(
     (c) => c.book.slug === slug && c.chapter === chapter,
@@ -188,24 +181,25 @@ export default function ChapterReader({
   const nameClass = nameFont[lang];
   const itemClass = cn(nameClass, lang === "syr" && "text-xl");
 
-  const toggle = (
-    label: string,
-    key: "andumalil" | "modern" | "koonammakkal" | "uppani" | "malabar",
-  ) => (
-    <button
-      type="button"
-      aria-pressed={prefs[key]}
-      onClick={() => setPrefs({ [key]: !prefs[key] })}
-      className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary",
-        prefs[key]
-          ? "border-primary/30 bg-primary/10 text-primary"
-          : "border-gray-200 bg-white text-gray-600 hover:text-primary",
-      )}
-    >
-      {prefs[key] && <Check className="h-4 w-4" aria-hidden />}
-      {label}
-    </button>
+  // the texts of this chapter that can be shown or hidden, one menu for each language
+  const translationMenu = (name: string, texts: readonly Translation[]) => (
+    <TextMenu
+      name={name}
+      choices={texts.filter(has).map((c) => ({
+        id: c,
+        title: TEXTS[c].title,
+        detail: TEXTS[c].detail,
+        on: prefs.shown[c],
+      }))}
+      onChange={(ids, on) =>
+        setPrefs((p) => ({
+          shown: {
+            ...p.shown,
+            ...Object.fromEntries(ids.map((c) => [c, on])),
+          },
+        }))
+      }
+    />
   );
 
   const fontSelect = (c: Column) => (
@@ -217,7 +211,7 @@ export default function ChapterReader({
     >
       <SelectTrigger
         size="sm"
-        aria-label={`Font of ${COLUMNS[c].title}`}
+        aria-label={`Font of ${TEXTS[c].title}`}
         title="Font"
         className="bg-white text-gray-600"
       >
@@ -235,21 +229,21 @@ export default function ChapterReader({
     </Select>
   );
 
-  // one font for all the translations; "default" leaves each in its own font
-  const translationFont = TRANSLATIONS.every(
+  // one font for all the Malayalam texts; "default" leaves each in its own font
+  const malayalamFont = TOGETHER.ml.every(
     (c) => prefs.fonts[c] === DEFAULT_FONTS[c],
   )
     ? "default"
     : readerFont("a", prefs.fonts.a).id;
-  const translationFontSelect = (
+  const malayalamFontSelect = (
     <Select
-      value={translationFont}
+      value={malayalamFont}
       onValueChange={(v) =>
         setPrefs((p) => ({
           fonts: {
             ...p.fonts,
             ...Object.fromEntries(
-              TRANSLATIONS.map((c) => [
+              TOGETHER.ml.map((c) => [
                 c,
                 v === "default" ? DEFAULT_FONTS[c] : v,
               ]),
@@ -260,14 +254,14 @@ export default function ChapterReader({
     >
       <SelectTrigger
         size="sm"
-        aria-label="Font of the translations"
+        aria-label="Font of the Malayalam texts"
         title="Font"
         className="bg-white text-gray-600"
       >
         <SelectValue>
-          {translationFont === "default"
+          {malayalamFont === "default"
             ? "Default"
-            : readerFont("a", translationFont).name}
+            : readerFont("a", malayalamFont).name}
         </SelectValue>
       </SelectTrigger>
       <SelectContent>
@@ -283,6 +277,66 @@ export default function ChapterReader({
     </Select>
   );
 
+  // and one for all the English ones
+  const englishFontSelect = (
+    <Select
+      value={readerFont("d", prefs.fonts.d).id}
+      onValueChange={(v) =>
+        setPrefs((p) => ({
+          fonts: {
+            ...p.fonts,
+            ...Object.fromEntries(TOGETHER.en.map((c) => [c, v])),
+          },
+        }))
+      }
+    >
+      <SelectTrigger
+        size="sm"
+        aria-label="Font of the English texts"
+        title="Font"
+        className="bg-white text-gray-600"
+      >
+        <SelectValue>{readerFont("d", prefs.fonts.d).name}</SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        {readerFonts.d.map((f) => (
+          <SelectItem key={f.id} value={f.id}>
+            {f.name}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+
+  // the settings above the text: a row for the Syriac, one for the Malayalam texts, one for the English, where they are shown
+  const settings = (
+    [
+      { id: "s", name: TEXTS.s.title, texts: ["s"], font: fontSelect("s") },
+      {
+        id: "a",
+        name: "Malayalam",
+        texts: TOGETHER.ml,
+        font: malayalamFontSelect,
+      },
+      {
+        id: "d",
+        name: "English",
+        texts: TOGETHER.en,
+        font: englishFontSelect,
+      },
+    ] as const
+  ).flatMap((row) => {
+    const here = COLUMNS.filter(
+      (c) =>
+        (c === "s" || chosen.includes(c)) &&
+        (row.texts as readonly Column[]).includes(c),
+    );
+    // with one text its own name, so that a single text without a name above it is still named
+    return here.length
+      ? [{ ...row, name: here.length === 1 ? TEXTS[here[0]].title : row.name }]
+      : [];
+  });
+
   const lineSelect = (
     <Select
       value={String(prefs.syriacLine)}
@@ -290,7 +344,7 @@ export default function ChapterReader({
     >
       <SelectTrigger
         size="sm"
-        aria-label={`Line spacing of ${COLUMNS.s.title}: ${SYRIAC_LINES[prefs.syriacLine].name}`}
+        aria-label={`Line spacing of ${TEXTS.s.title}: ${SYRIAC_LINES[prefs.syriacLine].name}`}
         title="Line spacing"
         className="gap-1 bg-white px-2 text-gray-600"
       >
@@ -353,10 +407,15 @@ export default function ChapterReader({
     </button>
   );
 
-  // the Syriac alone, or all the translations together
-  const resize = (c: Column, step: 1 | -1) => {
-    const together: readonly Column[] = c === "s" ? ["s"] : TRANSLATIONS;
-    const aria = `${step > 0 ? "Larger" : "Smaller"} text: ${c === "s" ? COLUMNS.s.title : "translations"}`;
+  // the Syriac alone, the Malayalam texts together, the English ones together
+  const resize = (c: "s" | "a" | "d", step: 1 | -1) => {
+    const [together, texts]: [readonly Column[], string] =
+      c === "s"
+        ? [["s"], TEXTS.s.title]
+        : c === "a"
+          ? [TOGETHER.ml, "Malayalam"]
+          : [TOGETHER.en, "English"];
+    const aria = `${step > 0 ? "Larger" : "Smaller"} text: ${texts}`;
     return (
       <button
         type="button"
@@ -387,7 +446,7 @@ export default function ChapterReader({
 
   // a column of text: its language, font, size and line spacing
   const cell = (c: Column) => ({
-    lang: COLUMNS[c].lang,
+    lang: TEXTS[c].lang,
     dir: c === "s" ? "rtl" : "ltr",
     className: cn(
       readerFont(c, prefs.fonts[c]).className,
@@ -410,38 +469,48 @@ export default function ChapterReader({
 
   const verseMistake = (c: Column, from: number, to: number) => ({
     path: `${chapterPath(slug, chapter)}#v${from}`,
-    place: `${book.en} ${chapter}:${from}${to > from ? `-${to}` : ""}, ${COLUMNS[c].title}`,
+    place: `${book.en} ${chapter}:${from}${to > from ? `-${to}` : ""}, ${TEXTS[c].title}`,
     column: c,
     className: readerFont(c, prefs.fonts[c]).className,
   });
 
-  // the Malabar reading: the Malayalam reading (a soft ക, marked U+0331 in the data, underlined), then the Latin reading in small type
+  // the Malabar reading, in the scripts chosen (both, where nothing is chosen and all is shown): the Malayalam reading (a soft ക, marked U+0331 in the data, underlined), then the Latin reading in small type
   const malabarText = (text: string, adapt?: (t: string) => string) => {
     const [ml, latin = ""] = text.split("\n");
     const parts = (adapt ? adapt(ml) : ml).split(
       /(\u0D15[\u0D3E-\u0D4D\u0D57]?\u0331)/,
     );
+    const both = !malabar.ml && !malabar.latin;
+    const alone = !both && !malabar.ml;
     return (
       <>
-        {parts.map((p, i) =>
-          p.endsWith("\u0331") ? (
-            <u
-              key={i}
-              className="decoration-[1.5px] underline-offset-[3px]"
-              title="soft k"
-            >
-              {p.slice(0, -1)}
-            </u>
-          ) : (
-            p
-          ),
+        {!alone &&
+          parts.map((p, i) =>
+            p.endsWith("\u0331") ? (
+              <u
+                key={i}
+                className="decoration-[1.5px] underline-offset-[3px]"
+                title="soft k"
+              >
+                {p.slice(0, -1)}
+              </u>
+            ) : (
+              p
+            ),
+          )}
+        {(both || malabar.latin) && (
+          <span
+            lang="syc-Latn"
+            className={cn(
+              "font-[system-ui]",
+              alone
+                ? "text-[0.9em]"
+                : "mt-0.5 block text-[0.8em] leading-normal text-gray-600",
+            )}
+          >
+            {latin}
+          </span>
         )}
-        <span
-          lang="en"
-          className="mt-0.5 block font-[system-ui] text-[0.8em] leading-normal text-gray-600"
-        >
-          {latin}
-        </span>
       </>
     );
   };
@@ -556,12 +625,43 @@ export default function ChapterReader({
               ))}
             </SelectContent>
           </Select>
-          <NameLangSwitch />
-          {hasR && toggle(COLUMNS.r.title, "malabar")}
-          {hasA && toggle(COLUMNS.a.title, "andumalil")}
-          {hasM && toggle("Mani Kathanar, modern", "modern")}
-          {hasK && toggle("Koonammakkal", "koonammakkal")}
-          {hasU && toggle(COLUMNS.u.title, "uppani")}
+          <NameLangSelect />
+          {/* on phones the texts have a line of their own */}
+          <div
+            role="group"
+            aria-label="Texts below the Syriac"
+            className="flex flex-wrap items-center justify-center gap-2 max-md:-order-1 max-md:w-full md:mx-1 md:border-x md:border-gray-200 md:px-3"
+          >
+            {translationMenu("Malayalam", MALAYALAM_TEXTS)}
+            {translationMenu("English", ENGLISH_TEXTS)}
+            {has("r") && (
+              <TextMenu
+                name="Transliteration"
+                choices={[
+                  {
+                    id: "ml",
+                    title: "Malayalam letters",
+                    detail: TEXTS.r.detail,
+                    on: malabar.ml,
+                  },
+                  {
+                    id: "latin",
+                    title: "Latin letters",
+                    detail: "The same, with ṯ ḵ ḥ ṭ ṣ and ā ē ī ō ū",
+                    on: malabar.latin,
+                  },
+                ]}
+                onChange={(ids, on) =>
+                  setPrefs((p) => ({
+                    malabar: {
+                      ...p.malabar,
+                      ...Object.fromEntries(ids.map((c) => [c, on])),
+                    },
+                  }))
+                }
+              />
+            )}
+          </div>
           <button
             type="button"
             onClick={() => {
@@ -682,36 +782,30 @@ export default function ChapterReader({
             reading ? "py-3" : "py-2",
           )}
         >
-          {/* font and size of the Syriac, and one font and size for all the translations */}
+          {/* font and size of the Syriac, of the Malayalam and of the English texts */}
           <div
             className={cn(
               "-mx-4 space-y-1.5 rounded-t-xl border-b border-gray-200 bg-white px-4 py-3 text-sm text-muted-foreground sm:-mx-8 sm:px-8",
               reading && "hidden",
             )}
           >
-            {(chosen.length ? (["s", "a"] as const) : (["s"] as const)).map(
-              (c) => (
-                <div
-                  key={c}
-                  className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
-                >
-                  {c === "s"
-                    ? COLUMNS.s.title
-                    : chosen.length > 1
-                      ? "Translations"
-                      : COLUMNS[chosen[0]].title}
-                  <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
-                    {c === "s" ? fontSelect("s") : translationFontSelect}
-                    {c === "s" && lineSelect}
-                    {c === "s" && vowelsToggle}
-                    <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
-                      {resize(c, -1)}
-                      {resize(c, 1)}
-                    </div>
+            {settings.map(({ id, name, font }) => (
+              <div
+                key={id}
+                className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
+              >
+                {name}
+                <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+                  {font}
+                  {id === "s" && lineSelect}
+                  {id === "s" && vowelsToggle}
+                  <div className="inline-flex h-8 items-center rounded-md border border-gray-200 bg-white">
+                    {resize(id, -1)}
+                    {resize(id, 1)}
                   </div>
                 </div>
-              ),
-            )}
+              </div>
+            ))}
           </div>
           {reading ? (
             <div {...cell("s")} className={cn(cell("s").className, "py-1")}>
