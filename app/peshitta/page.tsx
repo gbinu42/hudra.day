@@ -164,6 +164,23 @@ export default function PeshittaPage() {
           </li>
         </ul>
         <p>
+          The Syriac text behind them is not the same in all. The eastern and
+          the western Peshitta are nearly alike, but differ in a few places. In
+          Acts 20:28 the Mosul Peshitta has &ldquo;the church of Christ&rdquo;,
+          as in the East, and western copies have &ldquo;the church of
+          God&rdquo;. In Hebrews 2:9 it has &ldquo;apart from God&rdquo;, and
+          western copies have &ldquo;God, by his grace&rdquo;. Lamsa has the
+          eastern reading in both. Younan, whose translation does not reach
+          these two places, leaves out Luke 22:17-18 and John 7:53-8:11, which
+          the old eastern manuscripts do not have. Murdock has the western
+          reading in both. He used the editions of the Bible Society in London
+          (1816 and 1826). Etheridge has the eastern reading in Acts and the
+          western one in Hebrews. Norton compared six editions, one of them the
+          East Syriac edition of Urmia, but has the western reading in Hebrews.
+          Oliver used a London edition of the Psalms close to the western text
+          of Walton, and Charles used old manuscripts, chiefly one in Milan.
+        </p>
+        <p>
           The words in square brackets were supplied by the translators. Their
           footnotes are not included. The verses have the numbers of the Mosul
           print. Norton and Oliver were read from scans by computer and
