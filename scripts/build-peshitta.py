@@ -206,7 +206,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     A, M, K, U, R, size = andumalil(), modern(), koonammakkal(), uppani(), readings(), dict(s=0, a=0, m=0, k=0, u=0, r=0)
     every, packed = "", 0
-    for book, slug in zip(proof.BOOKS, A):
+    new = [b for b in proof.BOOKS if proof.VOL[b] == "3"]        # volumes 1 and 2 are the Old Testament
+    for book, slug in zip(new, A, strict=True):
         S, chapters = syriac(book), []
         for n in sorted({c for c, _ in S}):
             parts = dict(s=[[v, v, t] for (c, v), t in S.items() if c == n], a=A[slug].get(n, []))
