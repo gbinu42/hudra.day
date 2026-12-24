@@ -11,7 +11,7 @@ export interface PeshittaBook {
   /** The Syriac name in Latin letters, for the books that have the name of a person, and Revelation */
   translit?: string;
   en: string;
-  /** Malayalam names as in the edition of Fr. Andumalil, in today's spelling */
+  /** Malayalam names as in the edition of Fr. Andumalil, in today's spelling; in the Old Testament as in that of Fr. Uppani */
   ml: string;
 }
 
@@ -19,14 +19,379 @@ export interface PeshittaBook {
 export const bareSyriac = (text: string) =>
   text.replace(/[\u0300-\u036f\u0730-\u074a]/g, "");
 
-/** Title of the whole: Mosul Peshitta, New Testament */
+/** Title of the whole: Mosul Peshitta, Old and New Testaments */
 export const peshittaTitle: Record<NameLang, string> = {
-  syr: "ܦܫܝܼܛܬܵܐ ܕܡܵܘܨܸܠ - ܕܝܵܬܹܩܹܐ ܚܕܲܬܵܐ",
-  en: "Mosul Peshitta - New Testament",
-  ml: "മൊസൂൾ പ്ശീത്താ - പുതിയനിയമം",
+  syr: "ܦܫܝܼܛܬܵܐ ܕܡܵܘܨܸܠ - ܕܝܵܬܹܩܹܐ ܥܲܬ݁ܝܼܩܬܵܐ ܘܲܚܕܲܬܵܐ",
+  en: "Mosul Peshitta - Old and New Testaments",
+  ml: "മൊസൂൾ പ്ശീത്താ - പഴയനിയമവും പുതിയനിയമവും",
 };
 
-export const peshittaBooks: PeshittaBook[] = [
+/** The books of volumes 1 and 2 of the Mosul edition, in its order */
+const oldTestament: PeshittaBook[] = [
+  {
+    slug: "genesis",
+    chapters: 50,
+    syr: "ܒܪܝܼܬ݂ܵܐ",
+    en: "Genesis",
+    ml: "സൃഷ്ടി",
+  },
+  {
+    slug: "exodus",
+    chapters: 40,
+    syr: "ܡܲܦܩܵܢܵܐ",
+    en: "Exodus",
+    ml: "പുറപ്പാട്",
+  },
+  {
+    slug: "leviticus",
+    chapters: 27,
+    syr: "ܟܵܗܢܹ̈ܐ",
+    en: "Leviticus",
+    ml: "ആചാര്യന്മാർ",
+  },
+  {
+    slug: "numbers",
+    chapters: 36,
+    syr: "ܡܸܢܝܵܢܵܐ",
+    en: "Numbers",
+    ml: "സംഖ്യ",
+  },
+  {
+    slug: "deuteronomy",
+    chapters: 34,
+    syr: "ܬܸܢܝܵܢ ܢܵܡܘܿܣܵܐ",
+    en: "Deuteronomy",
+    ml: "നിയമാവർത്തനം",
+  },
+  {
+    slug: "joshua",
+    chapters: 24,
+    syr: "ܝܼܫܘܿܥ ܒܲܪܢܘܿܢ",
+    translit: "Isho Barnon",
+    en: "Joshua",
+    ml: "ഈശോബർനോൻ",
+  },
+  {
+    slug: "judges",
+    chapters: 21,
+    syr: "ܕܲܝܵܢܹ̈ܐ",
+    en: "Judges",
+    ml: "ന്യായാധിപന്മാർ",
+  },
+  {
+    slug: "ruth",
+    chapters: 4,
+    syr: "ܪܥܘܿܬ݂",
+    translit: "Raoth",
+    en: "Ruth",
+    ml: "റഓസ്",
+  },
+  {
+    slug: "1samuel",
+    chapters: 31,
+    syr: "ܫܡܘܼܐܹܝܠ ܩܲܕ݂ܡܵܝܵܐ",
+    translit: "1 Shmuel",
+    en: "1 Samuel",
+    ml: "1 ശ്മൂയേൽ",
+  },
+  {
+    slug: "2samuel",
+    chapters: 24,
+    syr: "ܫܡܘܼܐܹܝܠ ܕܲܬ݂ܪܹܝܢ",
+    translit: "2 Shmuel",
+    en: "2 Samuel",
+    ml: "2 ശ്മൂയേൽ",
+  },
+  {
+    slug: "1kings",
+    chapters: 22,
+    syr: "ܡܲܠ̈ܟܹ݁ܐ ܩܲܕ݂ܡܵܝܵܐ",
+    en: "1 Kings",
+    ml: "1 രാജാക്കന്മാർ",
+  },
+  {
+    slug: "2kings",
+    chapters: 25,
+    syr: "ܡܲܠ̈ܟܹ݁ܐ ܕܲܬ݂ܪܹܝܢ",
+    en: "2 Kings",
+    ml: "2 രാജാക്കന്മാർ",
+  },
+  {
+    slug: "1chronicles",
+    chapters: 29,
+    syr: "ܒܸܪܝܵܡܹܝܢ ܩܲܕ݂ܡܵܝܵܐ",
+    en: "1 Chronicles",
+    ml: "1 ദിനവൃത്താന്തം",
+  },
+  {
+    slug: "2chronicles",
+    chapters: 36,
+    syr: "ܒܸܪܝܵܡܹܝܢ ܕܲܬ݂ܪܹܝܢ",
+    en: "2 Chronicles",
+    ml: "2 ദിനവൃത്താന്തം",
+  },
+  {
+    slug: "ezra",
+    chapters: 10,
+    syr: "ܥܲܙܪܵܐ",
+    translit: "Azra",
+    en: "Ezra",
+    ml: "അസ്രാ",
+  },
+  {
+    slug: "nehemiah",
+    chapters: 13,
+    syr: "ܢܚܲܡܝܵܐ",
+    translit: "Nhamya",
+    en: "Nehemiah",
+    ml: "നെഹമിയാ",
+  },
+  {
+    slug: "tobit",
+    chapters: 14,
+    syr: "ܛܘܿܒ݁ܝܼܛ",
+    en: "Tobit",
+    ml: "ഥോബീത്ത്",
+  },
+  {
+    slug: "judith",
+    chapters: 16,
+    syr: "ܝܼܗܘܼܕ݂ܝܼܬ݂",
+    translit: "Ihudith",
+    en: "Judith",
+    ml: "ഈഹൂദിസ്",
+  },
+  {
+    slug: "esther",
+    chapters: 16,
+    syr: "ܐܸܣܬܹ݁ܝܪ",
+    translit: "Ester",
+    en: "Esther",
+    ml: "എസ്തേർ",
+  },
+  {
+    slug: "job",
+    chapters: 42,
+    syr: "ܐܝܼܘܿܒ݂",
+    translit: "Iyov",
+    en: "Job",
+    ml: "ഇയോബ്",
+  },
+  {
+    slug: "psalms",
+    chapters: 150,
+    syr: "ܡܲܙܡܘܿܪܹ̈ܐ",
+    en: "Psalms",
+    ml: "സങ്കീർത്തനങ്ങൾ",
+  },
+  {
+    slug: "proverbs",
+    chapters: 31,
+    syr: "ܡܲܬ݂ܠܹ̈ܐ",
+    en: "Proverbs",
+    ml: "സുഭാഷിതങ്ങൾ",
+  },
+  {
+    slug: "ecclesiastes",
+    chapters: 12,
+    syr: "ܩܘܿܗܠܲܬ݂",
+    en: "Ecclesiastes",
+    ml: "ഖോഹലത്",
+  },
+  {
+    slug: "song",
+    chapters: 8,
+    syr: "ܬܸܫܒ݁ܚܲܬ݂ ܬܸܫ̈ܒ݁ܚܵܬ݂ܵܐ",
+    en: "Song of Songs",
+    ml: "ഉത്തമഗീതം",
+  },
+  {
+    slug: "wisdom",
+    chapters: 19,
+    syr: "ܚܸܟ݂ܡ݈ܬ݂ܵܐ ܪܲܒ݁ܬ݂ܵܐ",
+    en: "Wisdom",
+    ml: "സുജ്ഞാനം",
+  },
+  {
+    slug: "sirach",
+    chapters: 51,
+    syr: "ܝܼܫܘܿܥ ܒܲܪ ܣܝܼܪܵܐ",
+    translit: "Isho Bar Sira",
+    en: "Sirach",
+    ml: "ഈശോ ബർസീറാ",
+  },
+  {
+    slug: "isaiah",
+    chapters: 66,
+    syr: "ܐܹܫܲܥܝܵܐ",
+    translit: "Eshaya",
+    en: "Isaiah",
+    ml: "ഏശായാ",
+  },
+  {
+    slug: "jeremiah",
+    chapters: 52,
+    syr: "ܐܹܪܲܡܝܵܐ",
+    translit: "Eramya",
+    en: "Jeremiah",
+    ml: "ഏറമ്യാ",
+  },
+  {
+    slug: "lamentations",
+    chapters: 5,
+    syr: "ܐܘܿܠ̈ܝܵܬ݂ܵܐ ܕܐܹܪܲܡܝܵܐ",
+    en: "Lamentations",
+    ml: "വിലാപങ്ങൾ",
+  },
+  {
+    slug: "letter-of-jeremiah",
+    chapters: 1,
+    syr: "ܐܸܓܲܪܬܵܐ ܕܐܹܪܲܡܝܵܐ",
+    en: "Letter of Jeremiah",
+    ml: "ഏറമ്യായുടെ ലേഖനം",
+  },
+  {
+    slug: "letter-of-baruch",
+    chapters: 1,
+    syr: "ܐܸܓܲܪܬܵܐ ܕܒ݂ܵܪܘܿܟ",
+    en: "Letter of Baruch",
+    ml: "ബാറോക്കിന്റെ ലേഖനം",
+  },
+  {
+    slug: "2letter-of-baruch",
+    chapters: 5,
+    syr: "ܐܸܓܲܪܬܵܐ ܕܬܲܪܬܹ݁ܝܢ ܕܒ݂ܵܪܘܿܟ",
+    en: "Second Letter of Baruch",
+    ml: "ബാറോക്കിന്റെ രണ്ടാം ലേഖനം",
+  },
+  {
+    slug: "ezekiel",
+    chapters: 48,
+    syr: "ܚܲܙܩܝܼܐܹܝܠ",
+    translit: "Hazqiel",
+    en: "Ezekiel",
+    ml: "ഹസ്ഖിയേൽ",
+  },
+  {
+    slug: "daniel",
+    chapters: 14,
+    syr: "ܕܵܢܝܼܐܹܝܠ",
+    en: "Daniel",
+    ml: "ദാനിയേൽ",
+  },
+  {
+    slug: "hosea",
+    chapters: 14,
+    syr: "ܗܘܿܫܵܥ",
+    translit: "Hosha",
+    en: "Hosea",
+    ml: "ഹോശാ",
+  },
+  {
+    slug: "joel",
+    chapters: 3,
+    syr: "ܝܘܼܐܹܝܠ",
+    translit: "Yuel",
+    en: "Joel",
+    ml: "യൂയേൽ",
+  },
+  {
+    slug: "amos",
+    chapters: 9,
+    syr: "ܥܵܡܘܿܣ",
+    en: "Amos",
+    ml: "ആമോസ്",
+  },
+  {
+    slug: "obadiah",
+    chapters: 1,
+    syr: "ܥܘܿܒܲܕ݂ܝܵܐ",
+    translit: "Obadya",
+    en: "Obadiah",
+    ml: "ഒബദിയാ",
+  },
+  {
+    slug: "jonah",
+    chapters: 4,
+    syr: "ܝܵܘܢܵܢ",
+    translit: "Yaunan",
+    en: "Jonah",
+    ml: "യൗനാൻ",
+  },
+  {
+    slug: "micah",
+    chapters: 7,
+    syr: "ܡܝܼܟ݂ܵܐ",
+    translit: "Mikha",
+    en: "Micah",
+    ml: "മീകാ",
+  },
+  {
+    slug: "nahum",
+    chapters: 3,
+    syr: "ܢܵܚܘܿܡ",
+    translit: "Nahom",
+    en: "Nahum",
+    ml: "നാഹോം",
+  },
+  {
+    slug: "habakkuk",
+    chapters: 3,
+    syr: "ܚܲܒ݂ܩܘܿܩ",
+    translit: "Havqoq",
+    en: "Habakkuk",
+    ml: "ഹവ്ഖോക്ക്",
+  },
+  {
+    slug: "zephaniah",
+    chapters: 3,
+    syr: "ܨܦܲܢܝܵܐ",
+    translit: "Spanya",
+    en: "Zephaniah",
+    ml: "സ്പനിയാ",
+  },
+  {
+    slug: "haggai",
+    chapters: 2,
+    syr: "ܚܲܓ݁ܝܼ",
+    translit: "Haggi",
+    en: "Haggai",
+    ml: "ഹഗ്ഗി",
+  },
+  {
+    slug: "zechariah",
+    chapters: 14,
+    syr: "ܙܟܲܪܝܵܐ",
+    translit: "Zkarya",
+    en: "Zechariah",
+    ml: "സ്കറിയാ",
+  },
+  {
+    slug: "malachi",
+    chapters: 4,
+    syr: "ܡܲܠܲܐܟ݂ܝܼ",
+    translit: "Malakhi",
+    en: "Malachi",
+    ml: "മാലാകി",
+  },
+  {
+    slug: "1maccabees",
+    chapters: 16,
+    syr: "ܡܲܩ̈ܒ݂ܵܝܹܐ ܩܲܕ݂ܡܵܝܵܐ",
+    en: "1 Maccabees",
+    ml: "1 മഖ്ബായർ",
+  },
+  {
+    slug: "2maccabees",
+    chapters: 15,
+    syr: "ܡܲܩ̈ܒ݂ܵܝܹܐ ܕܲܬ݂ܪܹܝܢ",
+    en: "2 Maccabees",
+    ml: "2 മഖ്ബായർ",
+  },
+];
+
+/** Volume 3 */
+const newTestament: PeshittaBook[] = [
   {
     slug: "matthew",
     chapters: 28,
@@ -234,6 +599,33 @@ export const peshittaBooks: PeshittaBook[] = [
   },
 ];
 
+/** The two parts of the Bible, with their names */
+export const testaments: {
+  id: string;
+  name: Record<NameLang, string>;
+  books: PeshittaBook[];
+}[] = [
+  {
+    id: "old-testament",
+    name: {
+      syr: "ܕܝܵܬܹܩܹܐ ܥܲܬ݁ܝܼܩܬܵܐ",
+      en: "Old Testament",
+      ml: "പഴയനിയമം",
+    },
+    books: oldTestament,
+  },
+  {
+    id: "new-testament",
+    name: { syr: "ܕܝܵܬܹܩܹܐ ܚܕܲܬܵܐ", en: "New Testament", ml: "പുതിയനിയമം" },
+    books: newTestament,
+  },
+];
+
+export const peshittaBooks = [...oldTestament, ...newTestament];
+
+export const isOldTestament = (slug: string) =>
+  oldTestament.some((b) => b.slug === slug);
+
 /** Name of a book, or of a chapter of it: ܡܪܩܘܣ ܐ, Markos 1 (Mark 1), മർക്കോസ് 1 */
 export function peshittaName(
   book: PeshittaBook,
@@ -265,8 +657,10 @@ export const formatNumber = (n: number, lang: NameLang): string =>
 /** [first verse, last verse, text]; a translation may join several verses in one paragraph */
 export type VerseText = [number, number, string];
 
-/** One row of the page: s Mosul Peshitta, a Mani Kathanar (Andumalil), m the same modernised (Gospels only), k Koonammakkal (Mark only), u Uppani, r the Malabar reading of the Syriac ("Malayalam\nLatin"; Matthew 1-10 so far) */
+/** One row of the page: s Mosul Peshitta, a Mani Kathanar (Andumalil), m the same modernised (Gospels only), k Koonammakkal (Mark only), u Uppani, r the Malabar reading of the Syriac ("Malayalam\nLatin"; Matthew 1-10 so far). The Old Testament has only s and u */
 export interface VerseRow {
+  /** Printed above the verse in the Mosul edition: the title of a psalm, the letter of a stanza; one below the other when there are two */
+  h?: string;
   s?: VerseText[];
   a?: VerseText[];
   m?: VerseText[];
@@ -274,6 +668,14 @@ export interface VerseRow {
   u?: VerseText[];
   r?: VerseText[];
 }
+
+/** Number of the first verse of a row */
+export const firstVerse = (row: VerseRow) =>
+  Math.min(
+    ...(["s", "a", "m", "k", "u", "r"] as const).flatMap(
+      (c) => row[c]?.[0][0] ?? [],
+    ),
+  );
 
 /** Books of the library whose text can be read here: their descriptions are followed by a sentence with a link */
 export const peshittaOfBook: Record<

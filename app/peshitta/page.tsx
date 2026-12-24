@@ -9,7 +9,7 @@ import {
 
 const title = `${peshittaTitle.en} | ${bareSyriac(peshittaTitle.syr)} | ${peshittaTitle.ml}`;
 const description =
-  "Read the whole New Testament of the Mosul Peshitta (1891) online, in East Syriac script with all its vowels, with the Malayalam translation of Mani Kathanar (1940) beside it.";
+  "Read the complete Mosul Peshitta (1887-1891) online, Old and New Testaments, in East Syriac script with all its vowels, with Malayalam translations made from the Peshitta beside it.";
 
 export const metadata = peshittaMetadata({
   title,
@@ -34,11 +34,12 @@ export default function PeshittaPage() {
       <section className="mx-auto mt-14 max-w-3xl space-y-4 border-t border-gray-200 pt-8 leading-relaxed text-gray-700">
         <h2 className="text-xl text-foreground">About</h2>
         <p>
-          This is the New Testament of the Mosul Peshitta, the East Syriac Bible
-          that the Dominican Fathers printed in Mosul in three volumes
-          (1887-1891). The New Testament is the third volume, from 1891. Where
-          the Beirut reprint of 1951 corrected a misprint, the corrected text is
-          given. The Syriac is shown in{" "}
+          This is the complete Mosul Peshitta, the East Syriac Bible that the
+          Dominican Fathers printed in Mosul in three volumes. The first two
+          have the Old Testament (Genesis to Esther, 1887, and Job to Maccabees,
+          1888), the third has the New Testament (1891). The books stand in the
+          order of that edition. Where the Beirut reprint of 1951 corrected a
+          misprint, the corrected text is given. The Syriac is shown in{" "}
           <Link href="/articles/east-syriac-mosul" className={link}>
             East Syriac Mosul
           </Link>
@@ -85,16 +86,20 @@ export default function PeshittaPage() {
               Fr. Uppani (1997).
             </strong>{" "}
             Fr. Mathew Uppani CMI translated the whole Bible from the Peshitta,
-            and Deepika Book House, Kottayam, published it in 1997. Its New
-            Testament is given here, with the book&apos;s own verse numbers. Its
-            footnotes are not included.
+            and Deepika Book House, Kottayam, published it in 1997. It is given
+            here for the Old and the New Testament, without its footnotes. The
+            verse numbers of the New Testament are the book&apos;s own. In the
+            Old Testament, where they differ from the Mosul print, the numbers
+            of the Mosul print are used, so that the two texts stand side by
+            side.
           </li>
         </ul>
         <p>
-          The Syriac text, the translations of Mani Kathanar and Fr. Uppani, and
-          Koonammakkal&apos;s Mark were transcribed from scans of the books by
-          Claude Opus 5.5. The transcription is followed by manual proofreading,
-          which is still going on. If you find a mistake, select the words, or
+          The texts were transcribed from scans of the books with Claude: the
+          Old Testament in Syriac by Opus 5.6, the New Testament and the
+          Malayalam translations by Opus 5.5. The transcription is followed by manual
+          proofreading. It is still going on in the New Testament, and has not
+          begun in the Old Testament. If you find a mistake, select the words, or
           tap the number of the verse, and send us a report. You do not need an
           account. You can read more about{" "}
           <Link

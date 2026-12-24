@@ -15,18 +15,21 @@ import {
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
 import {
   bareSyriac,
   chapterPath,
+  firstVerse,
   formatNumber,
   getPeshittaBook,
-  peshittaBooks,
   peshittaChapters,
   peshittaName,
+  testaments,
   type VerseRow,
   type VerseText,
 } from "@/lib/peshitta";
@@ -113,6 +116,8 @@ export default function ChapterReader({
   }, []);
 
   const book = getPeshittaBook(slug)!;
+  // Mani Kathanar translated only the New Testament
+  const hasA = rows.some((r) => r.a);
   const hasM = rows.some((r) => r.m);
   const hasK = rows.some((r) => r.k);
   const hasU = rows.some((r) => r.u);
@@ -120,7 +125,7 @@ export default function ChapterReader({
   const columns: Column[] = ["s"];
   // the Malabar reading first, then the translations
   if (hasR && prefs.malabar) columns.push("r");
-  if (prefs.andumalil) columns.push("a");
+  if (hasA && prefs.andumalil) columns.push("a");
   if (hasM && prefs.modern) columns.push("m");
   if (hasK && prefs.koonammakkal) columns.push("k");
   if (hasU && prefs.uppani) columns.push("u");
@@ -153,7 +158,12 @@ export default function ChapterReader({
   const shown: VerseRow[] =
     columns.length > 1
       ? rows
-      : rows.flatMap((r) => (r.s ?? []).map((verse) => ({ s: [verse] })));
+      : rows.flatMap((r) =>
+          (r.s ?? []).map((verse, i) => ({
+            h: i ? undefined : r.h,
+            s: [verse],
+          })),
+        );
 
   const at = peshittaChapters.findIndex(
     (c) => c.book.slug === slug && c.chapter === chapter,
@@ -307,6 +317,21 @@ export default function ChapterReader({
           {show(bareSyriac(text))}
         </span>
       </>
+    );
+  };
+
+  // what stands above a verse in the print: the title of a psalm, the letter of a stanza
+  const heading = (row: VerseRow) => {
+    const first = firstVerse(row);
+    return (
+      row.h && (
+        <div
+          data-verse={`s ${first} ${first}`}
+          className="mb-1 whitespace-pre-line text-balance text-center text-[0.85em] leading-[1.6] text-muted-foreground"
+        >
+          {syriacText(row.h)}
+        </div>
+      )
     );
   };
 
@@ -492,10 +517,24 @@ export default function ChapterReader({
               <SelectValue>{peshittaName(book, lang)}</SelectValue>
             </SelectTrigger>
             <SelectContent className="max-h-96">
-              {peshittaBooks.map((b) => (
-                <SelectItem key={b.slug} value={b.slug} className={itemClass}>
-                  {peshittaName(b, lang)}
-                </SelectItem>
+              {testaments.map((t) => (
+                <SelectGroup key={t.id}>
+                  <SelectLabel
+                    lang={nameLangCode[lang]}
+                    className={cn(nameClass, lang === "syr" && "text-base")}
+                  >
+                    {t.name[lang]}
+                  </SelectLabel>
+                  {t.books.map((b) => (
+                    <SelectItem
+                      key={b.slug}
+                      value={b.slug}
+                      className={itemClass}
+                    >
+                      {peshittaName(b, lang)}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
               ))}
             </SelectContent>
           </Select>
@@ -519,7 +558,7 @@ export default function ChapterReader({
           </Select>
           <NameLangSwitch />
           {hasR && toggle(COLUMNS.r.title, "malabar")}
-          {toggle(COLUMNS.a.title, "andumalil")}
+          {hasA && toggle(COLUMNS.a.title, "andumalil")}
           {hasM && toggle("Mani Kathanar, modern", "modern")}
           {hasK && toggle("Koonammakkal", "koonammakkal")}
           {hasU && toggle(COLUMNS.u.title, "uppani")}
@@ -677,9 +716,7 @@ export default function ChapterReader({
           {reading ? (
             <div {...cell("s")} className={cn(cell("s").className, "py-1")}>
               {rows.map((row) => {
-                const first = Math.min(
-                  ...Object.values(row).map((l: VerseText[]) => l[0][0]),
-                );
+                const first = firstVerse(row);
                 const isOpen = open.includes(first);
                 const number = (from: number, to: number) => (
                   <button
@@ -701,6 +738,7 @@ export default function ChapterReader({
                 );
                 return (
                   <Fragment key={first}>
+                    {heading(row)}
                     {row.s ? (
                       row.s.map(([from, to, text]) => (
                         <p
@@ -748,9 +786,7 @@ export default function ChapterReader({
             </div>
           ) : (
             shown.map((row) => {
-              const first = Math.min(
-                ...Object.values(row).map((l: VerseText[]) => l[0][0]),
-              );
+              const first = firstVerse(row);
               return (
                 <div
                   key={first}
@@ -760,7 +796,10 @@ export default function ChapterReader({
                     scrollMargin,
                   )}
                 >
-                  <div {...cell("s")}>{verses(row.s, "s", first)}</div>
+                  <div {...cell("s")}>
+                    {heading(row)}
+                    {verses(row.s, "s", first)}
+                  </div>
                   {chosen
                     // a translation without this verse is left out (James 4:17 is only in Uppani)
                     .filter((c) => row[c])

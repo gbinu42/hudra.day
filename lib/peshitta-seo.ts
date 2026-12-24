@@ -44,9 +44,11 @@ export function peshittaMetadata({
       ...keywords,
       "Peshitta",
       "Mosul Peshitta",
+      "Syriac Old Testament",
       "Syriac New Testament",
       "East Syriac Bible",
       "Syriac Bible",
+      "Aramaic Bible",
       "Aramaic New Testament",
       "Malayalam Peshitta",
       "Mani Kathanar",
@@ -113,16 +115,20 @@ export const bibleJsonLd = (description: string) =>
         name: "Hendo Academy",
         url: "https://www.hendoacademy.org",
       },
-      isBasedOn: {
+      isBasedOn: [
+        ["Peshitta, volume 1: Old Testament, Genesis to Esther", "1887"],
+        ["Peshitta, volume 2: Old Testament, Job to Maccabees", "1888"],
+        ["Peshitta, volume 3: New Testament", "1891"],
+      ].map(([name, datePublished]) => ({
         "@type": "Book",
-        name: "Peshitta, volume 3: New Testament",
+        name,
         inLanguage: "syc",
-        datePublished: "1891",
+        datePublished,
         publisher: {
           "@type": "Organization",
           name: "Press of the Dominican Fathers, Mosul",
         },
-      },
+      })),
     },
     breadcrumbs([
       ["Hudra", "/"],

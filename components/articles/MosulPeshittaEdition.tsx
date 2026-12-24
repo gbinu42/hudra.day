@@ -1,15 +1,19 @@
 /**
- * The transcription and digital edition of the 1891 Mosul Peshitta
- * New Testament on hudra.day/peshitta.
+ * The transcription and digital edition of the Mosul Peshitta on
+ * hudra.day/peshitta: the New Testament of 1891, and since 24 December 2026
+ * the Old Testament of 1887-1888 as well.
  */
 
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-function Heading({ children }: { children: ReactNode }) {
+function Heading({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 className="not-prose text-xl font-semibold font-[family-name:var(--font-lora)] text-slate-800 mt-12 mb-5 pb-2 border-b border-slate-200">
+    <h2
+      id={id}
+      className="scroll-mt-20 not-prose text-xl font-semibold font-[family-name:var(--font-lora)] text-slate-800 mt-12 mb-5 pb-2 border-b border-slate-200"
+    >
       {children}
     </h2>
   );
@@ -72,24 +76,40 @@ export default function MosulPeshittaEdition() {
     <>
       <p>
         Between 1887 and 1891, the Dominican Fathers in Mosul printed the Syriac
-        Bible in three large volumes. The third volume, dated 1891, holds the
-        New Testament. For generations of East Syriac Christians across Iraq,
+        Bible in three large volumes. The first two hold the Old Testament, and
+        the third, dated 1891, holds the New Testament. For generations of East Syriac Christians across Iraq,
         India and the diaspora, this Mosul Peshitta has been the standard
         printed text of Scripture. Until now, anyone looking for it online had
         to turn the pages of scanned PDFs: digital Syriac Bibles on the web
         either strip out the vowels or follow a different edition.
       </p>
       <p>
-        The whole New Testament of that 1891 Mosul print is now online as
-        searchable text at <Link href="/peshitta">hudra.day/peshitta</Link>,
+        The complete text of that Bible, Old and New Testaments, is now online
+        as searchable text at <Link href="/peshitta">hudra.day/peshitta</Link>,
         with all of its East Syriac vowels and dots intact, set in{" "}
         <Link href="/articles/east-syriac-mosul">East Syriac Mosul</Link>, a
-        typeface drawn directly from the book. Alongside the Syriac sit four
-        Malayalam translations made from the Peshitta, and a growing set of
+        typeface drawn directly from the book. Alongside the Syriac sit
+        Malayalam translations made from the Peshitta, four for the New
+        Testament and one for the Old, and a growing set of
         audio recordings read in the East Syriac tradition. What follows is the
         account of how those pages were transcribed and assembled into a working
         online edition.
       </p>
+
+      <div className="not-prose my-8 rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 text-sm leading-relaxed text-slate-700">
+        <p>
+          <strong>Update, 24 December 2026:</strong> the Old Testament has also
+          been added, with Fr. Uppani’s Malayalam translation beside it. The
+          Mosul Peshitta is now complete on this site. This article was written
+          when only the New Testament was online, and most of it describes how
+          that volume was done. The Old Testament was read in the same way, but
+          with Claude Opus 5.6, which can read Syriac well now. There is{" "}
+          <a href="#old-testament" className="text-primary hover:underline">
+            a section on it
+          </a>{" "}
+          below.
+        </p>
+      </div>
 
       <div className="not-prose my-9 rounded-xl border border-slate-200 bg-[#faf7f0] px-6 py-5">
         <p
@@ -297,6 +317,31 @@ export default function MosulPeshittaEdition() {
         through.
       </p>
 
+      <Heading id="old-testament">The Old Testament</Heading>
+      <p>
+        The first two volumes, dated 1887 and 1888, were read on 22 December
+        2026: 48 books on 1,393 pages, about 84,600 lines and 401,000 words. The
+        method was the same as for the New Testament. Two readers worked without
+        seeing each other’s text, one from the Mosul print and one from the
+        Beirut reprint, and a third looked at both prints wherever they
+        disagreed. The reading was done by Claude Opus 5.6. Its two readers
+        differed in less than 1% of the letters and signs, and in about one
+        letter in 750.
+      </p>
+      <p>
+        The 1951 reprint had been retouched by hand here as well, and 454 of its
+        corrections were followed. The books stand in the order of the Mosul
+        edition, which includes Tobit, Judith, Wisdom, Sirach, the letters of
+        Jeremiah and Baruch, and two books of Maccabees. The titles of the
+        psalms, and the letters that mark the stanzas in Psalm 118 and in
+        Lamentations, are shown above the verses as in the print.
+      </p>
+      <p>
+        Fr. Uppani’s translation often numbers the verses of the Old Testament
+        differently. There his text was given the numbers of the Mosul print, so
+        that each verse stands beside its Syriac.
+      </p>
+
       <Heading>Four Malayalam translations</Heading>
       <p>
         In Kerala, the East Syriac Peshitta is inseparable from the Malayalam
@@ -338,9 +383,10 @@ export default function MosulPeshittaEdition() {
           Dayra, Kuravilangad, 2017), transcribed page by page from scans.
         </li>
         <li>
-          <strong>Fr. Uppani (1997).</strong> The New Testament from Fr. Mathew
-          Uppani CMI’s complete Malayalam Bible translated from the Peshitta
-          (Deepika Book House, Kottayam, 1997), transcribed from scans and
+          <strong>Fr. Uppani (1997).</strong> Fr. Mathew Uppani CMI’s complete
+          Malayalam Bible translated from the Peshitta (Deepika Book House,
+          Kottayam, 1997), the only one of the four that has the Old Testament
+          as well. It was transcribed from scans and
           checked across multiple passes for misprints, verse numbering and
           consistent spellings of names.
         </li>
@@ -354,7 +400,7 @@ export default function MosulPeshittaEdition() {
 
       <Heading>Bringing the book to the screen</Heading>
       <p>
-        Each of the 27 books and 260 chapters has its own page at{" "}
+        Each of the 75 books has a page for every chapter, 1,335 in all, at{" "}
         <Link href="/peshitta">hudra.day/peshitta</Link>. The Syriac opens in{" "}
         <Link href="/articles/east-syriac-mosul">East Syriac Mosul</Link>, with
         eight other Syriac typefaces available, including Adiabene, Malankara
@@ -393,14 +439,15 @@ export default function MosulPeshittaEdition() {
       <Heading>An edition still under review</Heading>
       <p>
         Outside Matthew and the flagged lines of Mark, human proofreading of
-        both the Syriac and the Malayalam translations is still in progress, so
-        small errors remain. Anyone reading a chapter can help fix them: select
+        both the Syriac and the Malayalam translations is still in progress, and
+        in the Old Testament it has not begun yet, so small errors remain.
+        Anyone reading a chapter can help fix them: select
         the words in question, or tap a verse number, and send a short report
         with no account required. Corrections go back into the source files and
         flow out to the site.
       </p>
       <p>
-        The New Testament can be read at{" "}
+        The whole Bible can be read at{" "}
         <Link href="/peshitta">hudra.day/peshitta</Link>. The companion piece on
         the typeface is at{" "}
         <Link href="/articles/east-syriac-mosul">
@@ -410,10 +457,11 @@ export default function MosulPeshittaEdition() {
       </p>
 
       <p className="not-prose mt-10 rounded-lg border border-slate-200 bg-slate-50 px-5 py-4 text-sm leading-relaxed text-slate-700">
-        <strong>NB:</strong> for anyone looking to repeat this workflow on
-        another printed book, Claude Opus 5.5 is no longer able to replicate
-        this process now, probably because the model has been nerfed since these
-        books were transcribed.
+        <strong>NB:</strong> an earlier version of this note said that Claude
+        Opus 5.5 was no longer able to repeat this process. Opus 5.6 can read
+        Syriac well now, and the whole Old Testament was read with it. Anyone
+        who wants to try this workflow on another printed book should use that
+        model.
       </p>
     </>
   );

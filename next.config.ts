@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
     : ["tsx", "ts", "jsx", "js"],
   // Enable service worker for production builds
   trailingSlash: false,
+  // The pages that read Firestore wait among the 1,335 chapters of the Peshitta, longer than the usual 60 seconds.
+  staticPageGenerationTimeout: 300,
   assetPrefix: process.env.NODE_ENV === "production" ? "" : "",
 };
 

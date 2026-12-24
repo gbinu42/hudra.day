@@ -12,9 +12,23 @@ import {
 import { readerFont } from "@/lib/peshitta-fonts";
 import { cn } from "@/lib/utils";
 
-const gospels = ["matthew", "mark", "luke", "john"].map((slug) =>
-  getPeshittaBook(slug)!,
-);
+const books = [
+  "genesis",
+  "psalms",
+  "isaiah",
+  "matthew",
+  "mark",
+  "luke",
+  "john",
+].map((slug) => getPeshittaBook(slug)!);
+
+/** A title with its second part, after the dash, on a line of its own */
+const lines = (title: string) =>
+  title.split(" - ").map((part) => (
+    <span key={part} className="block">
+      {part}
+    </span>
+  ));
 
 /** The Peshitta on the home page, with the beginning of the Gospel of John */
 export default function HomeFeature() {
@@ -30,10 +44,10 @@ export default function HomeFeature() {
               dir="rtl"
               className="block font-east-syriac-mosul text-[1.6rem] leading-relaxed text-primary sm:text-[2.6rem] sm:leading-relaxed"
             >
-              {peshittaTitle.syr}
+              {lines(peshittaTitle.syr)}
             </span>
             <span className="block text-2xl font-semibold sm:text-3xl">
-              {peshittaTitle.en}
+              {lines(peshittaTitle.en)}
             </span>
             <span lang="ml" className="block text-xl text-muted-foreground">
               {peshittaTitle.ml}
@@ -41,14 +55,15 @@ export default function HomeFeature() {
           </h2>
           <p className="text-lg leading-relaxed text-muted-foreground">
             This is the first digitized version of the Mosul Peshitta to be
-            published: the whole New Testament of the East Syriac Bible printed
-            in Mosul in 1891, with all its vowels, in a font made after the type
-            of the book. The Malayalam translation of Mani Kathanar, made from
-            the Peshitta and printed at Mannanam between 1935 and 1940, stands
-            beside it verse by verse.
+            published: the complete East Syriac Bible, Old and New Testaments,
+            printed in Mosul between 1887 and 1891, with all its vowels, in a
+            font made after the type of the book. Malayalam translations made
+            from the Peshitta stand beside it verse by verse: that of Fr. Uppani
+            (1997) for the whole Bible, and that of Mani Kathanar, printed at
+            Mannanam between 1935 and 1940, for the New Testament.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-primary">
-            {gospels.map((book) => (
+            {books.map((book) => (
               <Link
                 key={book.slug}
                 href={chapterPath(book.slug, 1)}
@@ -61,7 +76,7 @@ export default function HomeFeature() {
           <Button size="lg" className="px-6 text-base" asChild>
             <Link href="/peshitta">
               <BookOpen aria-hidden />
-              Read the New Testament
+              Read the Peshitta
             </Link>
           </Button>
         </div>
