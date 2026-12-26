@@ -51,6 +51,14 @@ export const syroMalabarPresses: Press[] = [
         source: [sources.kanichikattil, sources.pallath],
       },
       {
+        year: "1844",
+        title: "Ordo Chaldaicus Rituum et Lectionum, second edition",
+        syriac: "ܟܬܒ ܛܘܟܣ̈ܐ ܘܩܪ̈ܝܢܐ ܕܚܕܬܐ ܘܕܥܬܝܩܬܐ",
+        reading: "Kṯāḇ ṭūkkāsē w-qeryānē da-ḥdattā waḏ-ʿattīqtā",
+        info: "The rites and the readings from the New and the Old Testament for the feasts, Sundays, fasts and commemorations of the whole year, “according to the order of the Chaldeans of Malabar”. The scan has 528 pages, and Google Books calls the book Missale Chaldaico Malabaricum.",
+        scans: [google("RdlLAAAAYAAJ")],
+      },
+      {
         year: "1845",
         title:
           "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum, second edition",
@@ -59,6 +67,7 @@ export const syroMalabarPresses: Press[] = [
           google("LOOT6YF7xAIC"),
           google("dQpeAAAAcAAJ", "second copy"),
           google("CjfAHQ0QsVEC", "third copy"),
+          google("hHuaYWNVnKMC", "fourth copy"),
         ],
       },
       {

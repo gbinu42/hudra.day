@@ -38,6 +38,7 @@ export const chaldeanPresses: Press[] = [
           google("CbT6SWOE0XsC"),
           archive("bub_gb_PSttGL9Rf08C"),
           google("yoZVAAAAcAAJ", "Google Books, second copy"),
+          google("FZglSNXu26UC", "third copy"),
         ],
       },
       {
@@ -55,8 +56,18 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1857",
         title: "Imitation of Christ",
-        info: "The book of Thomas à Kempis in Syriac, 575 pages.",
-        source: [sources.chicago],
+        syriac: "ܬܐܘܡܐ ܡܢ ܟܡܦܝܣ ܥܠ ܕܘܡܝܐ ܕܡܪܢ ܝܫܘܥ ܡܫܝܚܐ",
+        reading: "Tōmā men Kempīs ʿal dūmyā d-Māran Īshōʿ Mshīḥā",
+        info: "The book of Thomas à Kempis, translated into Syriac by Joseph Guriel. 575 pages.",
+        scans: [google("VaH88jye25UC")],
+      },
+      {
+        year: "1858",
+        title: "Lectiones dogmaticae de Divini Verbi Incarnatione",
+        syriac: "ܩܪ̈ܝܢܐ ܬܐܘܠܘܓܝܐ ܥܠ ܡܬܒܪܢܫܢܘܬܐ ܕܡܠܬ ܐܠܗܐ",
+        reading: "Qeryānē tēōlōḡāyē ʿal meṯbarnāshānūṯā d-mellaṯ Alāhā",
+        info: "Joseph Guriel’s lectures on the Incarnation, mostly in Syriac. 232 pages.",
+        scans: [google("lRDttTQ-zDcC")],
       },
       {
         year: "1860",
@@ -68,6 +79,17 @@ export const chaldeanPresses: Press[] = [
           google("cEIYAAAAYAAJ"),
         ],
         other: [bnf("305629771")],
+      },
+      {
+        year: "1861",
+        title: "Doctrinae Christianae rudimenta, in the dialect of Urmia",
+        syriac: "ܝܘܠܦܢܐ ܡܫܝܚܝܐ ܒܟܪܝܘܬܐ ܒܠܫܢܐ ܕܗܡܙܘܡܐ ܕܟܠܕܝ̈ܐ",
+        reading: "Yūlpānā mshīḥāyā b-ḵaryūṯā b-leshānā d-hamzūmā d-ḵalḏāyē",
+        info: "Bellarmine’s catechism, translated into the spoken language of the Chaldeans of the Urmia province. About 260 pages.",
+        scans: [
+          google("-L5o6ax9xXcC"),
+          google("Rqo-AAAAcAAJ", "Google Books, second copy"),
+        ],
       },
       {
         year: "1865",
@@ -97,6 +119,16 @@ export const chaldeanPresses: Press[] = [
         reading: "Hūgāyā kalḏāyā",
         info: "A reading book in the vernacular, by Joseph Guriel. 122 pages.",
         scans: [hathi("009017295")],
+      },
+      {
+        year: "1870",
+        title:
+          "Syri orientales, seu Chaldaei, Nestoriani, et Romanorum Pontificum primatus",
+        info: "By George Abdisho Khayyath, then archbishop of Amadiya and later patriarch, on the primacy of the Pope. It is in Latin, with the passages that he cites in Syriac letters.",
+        scans: [
+          google("AZeocUOwA3UC"),
+          google("x6hdAAAAcAAJ", "Google Books, second copy"),
+        ],
       },
       {
         year: "1938",
@@ -278,6 +310,7 @@ export const chaldeanPresses: Press[] = [
         scans: [
           archive("kalilaetdimnafab0000thom"),
           archive("unset0000tran_p6t1", "archive.org, second copy"),
+          google("9R3_sehZiIMC"),
         ],
       },
       {
@@ -719,7 +752,7 @@ export const chaldeanPresses: Press[] = [
         title: "Ṭaḵsā of the Qurbānā and of baptism",
         syriac: "ܛܟܣܐ ܕܩܘܕܫܐ ܕܩܘܪܒܢܐ ܘܕܥܡܕܐ",
         reading: "Ṭaḵsā d-qūdāshā d-qurbānā w-da-ʿmāḏā",
-        info: "With a preface in Latin. 75 pages. Coakley knew it only from another list. The Ṭaḵsā that the Archbishop of Canterbury’s Mission printed at Urmia in the same year has this title too, and its first part has 76 pages, so it may be the same book. (17)",
+        info: "With a preface in Latin. 75 pages. Coakley knew it only from another list. The Ṭaḵsā that the Archbishop of Canterbury’s Mission printed at Urmia in the same year has this title too, and its first part also has 75 pages, so it is probably the same book. (17)",
         source: [sources.coakleyLazarist],
       },
       {

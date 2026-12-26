@@ -34,6 +34,30 @@ export const assyrianPresses: Press[] = [
         ],
       },
       {
+        year: "1864",
+        title: "New Testament in modern Syriac",
+        syriac: "ܟܬܒܐ ܕܕܝܬܩܐ ܚܕܬܐ",
+        reading: "Kṯāḇā da-ḏyāṯēqē ḥdattā",
+        info: "New York, 621 pages. Printed again in 1868. The library catalogues give Urmia as the place of the 1868 printing, but its title page has New York.",
+        scans: [
+          google("1NxKL35fy-UC", "Google Books, 1864"),
+          google("QFdPAQAAMAAJ", "1868"),
+          hathi("100906057", "HathiTrust, 1868"),
+        ],
+      },
+      {
+        year: "1874",
+        title: "The Psalms of David, in modern Syriac",
+        syriac: "ܟܬܒܐ ܕܡܙܡܘܪ̈ܐ ܕܕܘܝܕ",
+        reading: "Kṯāḇā d-mazmōrē d-Ḏāwīḏ",
+        info: "New York, 151 pages. Printed again in 1886.",
+        scans: [
+          google("yJY4UOSoeiYC", "Google Books, 1874"),
+          google("JosqvJ2HQIUC", "1886"),
+          google("uP7doF6ONIAC", "1886, second copy"),
+        ],
+      },
+      {
         year: "1874",
         title: "New Testament with the Psalms, in modern Syriac",
         syriac: "ܟܬܒܐ ܕܕܝܬܩܐ ܚܕܬܐ",
@@ -73,9 +97,18 @@ export const assyrianPresses: Press[] = [
         ],
       },
       {
+        year: "1909",
+        title: "New Testament",
+        syriac: "ܟܬܒܐ ܕܕܝܬܩܐ ܚܕܬܐ",
+        reading: "Kṯāḇā da-ḏyāṯēqē ḥdattā",
+        info: "In modern Syriac, New York. 652 pages.",
+        scans: [google("mMJUAAAAYAAJ")],
+      },
+      {
         year: "1911",
         title: "New Testament",
-        info: "789 pages. HathiTrust has a New Testament with the Psalms of 1912, which may be the same edition.",
+        info: "789 pages. The scan is of a New Testament with the Psalms, New York 1912, which may be the same edition.",
+        scans: [google("XbN4hDEt9XsC", "Google Books, 1912")],
         other: [
           google("k98OoAEACAAJ"),
           hathi(
@@ -152,15 +185,33 @@ export const assyrianPresses: Press[] = [
     id: "american-mission",
     name: "American mission press",
     place: "Urmia",
-    years: "1841–1918",
+    years: "1840–1918",
     about: [
       "The mission of the American Board in Urmia, in north-western Iran, had the first Syriac press among the Assyrians. Its later type was the work of the printer Edward Breath. It was a Protestant mission, and most of what it printed is in modern Syriac, often translated from English by Justin Perkins. It also had a monthly paper, Zahrīrē d-Bahrā (Rays of Light), from 1849 to 1918.",
       "Many of these books can be read at HathiTrust, mostly from the copies of the New York Public Library. They are listed there under an English title or a transliteration. Many of them have no title page, so the year is often from a note that someone wrote in the book, and the catalogues do not always agree. The page numbers are from the catalogues.",
     ],
     books: [
       {
+        year: "c. 1840",
+        title: "Spelling book",
+        syriac: "ܟܬܒܐ ܕܗܘܓܝܐ",
+        reading: "Kṯāḇā d-hūgāyā",
+        info: "54 pages. It has no title page. The year is from Google Books, and the place is not certain.",
+        scans: [google("m6xFAAAAcAAJ")],
+      },
+      {
+        year: "1841",
+        title: "The Acts of the Apostles, Peshitta",
+        syriac: "ܟܬܒܐ ܕܦܪܟܣܝܣ ܫܠܝ̈ܚܐ",
+        reading: "Kṯāḇā da-praksīs shlīḥē",
+        info: "With the Epistle to the Romans after it. 229 pages.",
+        scans: [google("KRAd1AivWGMC")],
+      },
+      {
         year: "1841",
         title: "The Epistle to the Romans, Peshitta",
+        info: "The scan is of the volume with the Acts of the Apostles, where Romans is the second part.",
+        scans: [google("KRAd1AivWGMC", "Google Books, with Acts")],
         other: [harvard("990075762160203941")],
       },
       {
@@ -232,7 +283,10 @@ export const assyrianPresses: Press[] = [
       {
         year: "1846",
         title: "New Testament in ancient and modern Syriac",
-        info: "The Peshitta with a modern Syriac translation beside it, the work of Justin Perkins and his helpers.",
+        syriac: "ܟܬܒܐ ܕܕܝܬܩܐ ܚܕܬܐ",
+        reading: "Kṯāḇā da-ḏyāṯēqē ḥdattā",
+        info: "The Peshitta with a modern Syriac translation beside it, the work of Justin Perkins and his helpers. 829 pages.",
+        scans: [google("XwheAAAAcAAJ")],
         other: [harvard("990022675390203941")],
       },
       {
@@ -292,8 +346,12 @@ export const assyrianPresses: Press[] = [
         year: "1849–1918",
         title: "Zahrīrē d-Bahrā",
         syriac: "ܙܗܪܝܪ̈ܐ ܕܒܗܪܐ",
-        info: "“Rays of Light”, the monthly paper of the mission, in modern Syriac. The scan has the year 1892, from the reprint by Atour Publications.",
-        scans: [hathi("102742237", "HathiTrust, 1892")],
+        info: "“Rays of Light”, the monthly paper of the mission, in modern Syriac. The scans have the first year, 1849–50, and the year 1892, which is from the reprint by Atour Publications.",
+        scans: [
+          google("5gZfAAAAcAAJ", "Google Books, 1849–50"),
+          google("TfR4Gox_hUsC", "1892"),
+          hathi("102742237", "HathiTrust, 1892"),
+        ],
       },
       {
         year: "1850",
@@ -351,7 +409,11 @@ export const assyrianPresses: Press[] = [
         syriac: "ܟܬܒܐ ܕܕܝܬܩܐ ܚܕܬܐ",
         reading: "Kṯāḇā da-ḏyāṯēqē ḥdattā",
         info: "Translated from the Peshitta. 726 pages.",
-        scans: [hathi("103044288")],
+        scans: [
+          hathi("103044288"),
+          google("oe3e3qVIQ-UC"),
+          google("DpheAAAAcAAJ", "Google Books, second copy"),
+        ],
       },
       {
         year: "1855",
@@ -424,7 +486,7 @@ export const assyrianPresses: Press[] = [
         year: "1860",
         title: "New Testament",
         info: "With notes on the text. 393 pages.",
-        scans: [hathi("011983523")],
+        scans: [hathi("011983523"), google("Rv01AQAAMAAJ")],
         other: [openLibrary(42852768)],
       },
       {
@@ -552,14 +614,6 @@ export const assyrianPresses: Press[] = [
         other: [openLibrary(22935714)],
       },
       {
-        year: "1868",
-        title: "New Testament",
-        syriac: "ܕܝܬܩܐ ܚܕܬܐ",
-        reading: "Dyāṯēqē ḥdattā",
-        info: "621 pages.",
-        scans: [hathi("100906057")],
-      },
-      {
         year: "1869",
         title: "Short commentary on Exodus",
         scans: [archive("bs1245.n841869")],
@@ -674,8 +728,11 @@ export const assyrianPresses: Press[] = [
       },
       {
         year: "1901",
-        title: "History of the sects of the Christian Church",
-        info: "In modern Syriac, 14 pages.",
+        title: "Discourses on the history of the Church",
+        syriac: "ܡܡܠܠ̈ܐ ܥܠ ܬܫܥܝܬܐ ܕܥܕܬܐ ܕܡܫܝܚܐ",
+        reading: "Mamlālē ʿal tashʿīṯā d-ʿēttā da-Mshīḥā",
+        info: "In modern Syriac, in two parts: the divisions of the Church (41 pages) and the order of the Church (14 pages). In the scan some pages come more than once.",
+        scans: [google("JUAYAAAAYAAJ")],
         other: [
           hathi("008693605", "HathiTrust, opens in the United States only"),
         ],
@@ -759,7 +816,7 @@ export const assyrianPresses: Press[] = [
         title: "Ṭaḵsā: Liturgia Sanctorum Apostolorum Adaei et Maris",
         syriac: "ܛܟܣܐ ܕܩܘܕܫ̈ܐ ܕܩܘܪܒܢܐ ܘܕܥܡܕܐ",
         reading: "Ṭaḵsā d-qūdāshē d-qurbānā w-da-ʿmāḏā",
-        info: "The Qurbānā with its three anaphoras (pages 1–54) and baptism (55–76). The second part has the prayers of the priests (77–104), the preparation of the bread and the chalice (105–110), absolution (111–113), the renewal of the holy leaven (114–118), the consecration of the altar without oil (119–133) and with oil (134–150), the blessings at the door of the sanctuary (151–164) and the canons of the altar (165–170). The text is from a manuscript of Alqosh of about 1500. The words of institution were put in, and the second and third anaphoras were printed without the names of Mar Theodore and Mar Nestorius. 2,000 copies. (12)",
+        info: "The Qurbānā with its three anaphoras (pages 1–54) and baptism (55–75). The second part has the prayers of the priests (77–104), the preparation of the bread and the chalice (105–110), absolution (111–113), the renewal of the holy leaven (114–118), the consecration of the altar without oil (119–133) and with oil (134–150), the blessings at the door of the sanctuary (151–164) and the canons of the altar (165–170). The text is from a manuscript of Alqosh of about 1500. The words of institution were put in, and the second and third anaphoras were printed without the names of Mar Theodore and Mar Nestorius. 2,000 copies. (12)",
         scans: [
           bonn(189937),
           archive(
@@ -809,7 +866,7 @@ export const assyrianPresses: Press[] = [
         syriac: "ܕܘܝܕܐ",
         reading: "Dāwīḏā",
         info: "188 pages. (11)",
-        scans: [hathi("103405551")],
+        scans: [hathi("103405551"), google("gnaM8o7Rzf4C")],
       },
       {
         year: "1892",
@@ -912,6 +969,10 @@ export const assyrianPresses: Press[] = [
         syriac: "ܒܥܘܬܐ ܕܢܝܢܘܝ̈ܐ",
         reading: "Bāʿūṯā d-Ninwāyē",
         info: "448 pages. The Monday was printed in 1896 and the other days in 1901. (40)",
+        scans: [
+          google("rOFuPqT1QgYC", "Google Books, Monday"),
+          google("EB-EfO2rpsIC", "the other days"),
+        ],
         other: [
           hathi("103394752", "HathiTrust, opens in the United States only"),
         ],
@@ -1222,9 +1283,10 @@ export const assyrianPresses: Press[] = [
       {
         year: "1916",
         title: "Margānīṯā",
-        syriac: "ܡܪܓܢܝܬܐ",
-        info: "The Pearl of Mar Abdisho, printed by Samuel A. Jacobs in New York. 93 pages.",
-        source: [sources.chicago],
+        syriac: "ܟܬܒܐ ܕܡܪܓܢܝܬܐ",
+        reading: "Kṯāḇā d-margānīṯā",
+        info: "The Pearl of Mar Abdisho, edited by Abraham Yohannan of Columbia University and printed by Samuel A. Jacobs in New York. 93 pages. A note in the scanned copy calls it “the first Syriac book ever published in America”.",
+        scans: [google("LdREAAAAYAAJ")],
       },
       {
         year: "1916",
