@@ -7,6 +7,7 @@ import {
   harvard,
   hathi,
   malankara,
+  munich,
   openLibrary,
   princeton,
   sources,
@@ -346,6 +347,7 @@ export const chaldeanPresses: Press[] = [
           google("byIYAAAAYAAJ"),
           google("W7LC3efod8AC", "second copy"),
           hathi("008693573"),
+          munich("bsb11798932"),
         ],
       },
       {
@@ -1802,6 +1804,14 @@ export const chaldeanPresses: Press[] = [
         reading: "Tūrāṣ mamllā d-leshshānā ārāmāyā",
         info: "By Fr. Albert Abouna, in Arabic. 306 pages. I do not know the place.",
         scans: [archive("unset0000unse_w7b5")],
+      },
+      {
+        year: "2003",
+        title: "Consecration of the church of Mar Jacob of Nisibis, Qamishli",
+        syriac: "ܛܟܣܐ ܕܩܘܕܫ ܥܕܬܐ",
+        reading: "Ṭaḵsā d-quddāsh ʿēttā",
+        info: "The rite of the consecration of the Chaldean church at Qamishli, in Syriac and Arabic. 56 pages.",
+        scans: [archive("unset0000anon_x7y4")],
       },
       {
         year: "2007",

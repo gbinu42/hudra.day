@@ -604,9 +604,9 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1881",
         title: "Enchiridion d-Kāhnē, a handbook for priests",
-        info: "In Syriac, for the clergy of Malabar, edited by G. Valiavittil. The library at Vadavathoor has a book without a year, which it calls “Enkridion d’kahmae”, and it is probably this one.",
+        info: "In Syriac, for the clergy of Malabar, edited by G. Valiavittil. The library at Vadavathoor has a book without a year, which it calls “Enkridion d’kahmae”, and it is probably this one. The copy at Trichur has 840 pages.",
         other: [vadavathoor("492.3 ANO-E")],
-        source: [sources.oussani, sources.moolan],
+        source: [sources.oussani, sources.moolan, sources.marApremTrichur],
       },
       {
         year: "1886",
@@ -695,15 +695,16 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1912",
         title: "Qūdāshā da-Shlīḥē Ṭūḇānē",
-        info: "The first Qūdāshā, in Syriac only. The list of Fr. Kalappura’s books has it apart from the Syriac and Latin book of the same year.",
-        source: [sources.kalappuraList],
+        info: "The first Qūdāshā, in Syriac only. The list of Fr. Kalappura’s books has it apart from the Syriac and Latin book of the same year. A copy at Trichur, of one or the other, has 128 pages.",
+        source: [sources.kalappuraList, sources.marApremTrichur],
       },
       {
         year: "1913",
         title: "Little Office of the Blessed Virgin Mary",
         reading: "Teshmeshtā zʿōrtā d-Mārt Maryam",
-        info: "Translated from Latin into Syriac. Mar Thoma Sleeha Press, Puthenpally.",
+        info: "Translated from Latin into Syriac. Mar Thoma Sleeha Press, Puthenpally. 112 pages.",
         other: [dharmaram(40768)],
+        source: [sources.marApremTrichur],
       },
       {
         year: "1913",
@@ -721,8 +722,12 @@ export const syroMalabarPresses: Press[] = [
         year: "1917",
         title: "Breviary for Sundays and ordinary days",
         reading: "Kṯāḇā d-ṯeshmeshtā d-ḥadbshambā wad-yawmāṯā shḥīmē",
-        info: "By Fr. Kalappura.",
-        source: [sources.kalappuraList, sources.moolan],
+        info: "By Fr. Kalappura. 480, 114 and 84 pages.",
+        source: [
+          sources.kalappuraList,
+          sources.moolan,
+          sources.marApremTrichur,
+        ],
       },
       {
         year: "1917",
@@ -745,8 +750,8 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1918",
         title: "Kṯāḇōnā da-Ḥlāp Krīhē",
-        info: "A booklet for the sick, by Fr. Kalappura. In 1919 it was printed again together with the Ṭumsōn Burkāṯā.",
-        source: [sources.kalappuraList],
+        info: "A booklet for the sick, by Fr. Kalappura. In 1919 it was printed again together with the Ṭumsōn Burkāṯā, 229 pages.",
+        source: [sources.kalappuraList, sources.marApremTrichur],
       },
       {
         year: "1919",
@@ -1079,8 +1084,9 @@ export const syroMalabarPresses: Press[] = [
         year: "1910",
         title: "Book of the Magnet",
         reading: "Kṯāḇā d-magnāṭīs rūḥānāyā",
-        info: "A spiritual book by Patriarch Joseph II of the Chaldeans, printed at Ernakulam. It is also in the list of Fr. Kalappura’s books, so he may have prepared it. The library at Vadavathoor has a second part.",
+        info: "A spiritual book by Patriarch Joseph II of the Chaldeans, printed at Ernakulam. It is also in the list of Fr. Kalappura’s books, so he may have prepared it. 378 pages. The library at Vadavathoor has a second part.",
         other: [dharmaram(40845), vadavathoor("248.27 JOS-K")],
+        source: [sources.marApremTrichur],
       },
       {
         year: "1929",

@@ -53,6 +53,12 @@ export const archive = (id: string, label = "archive.org"): BookLink => ({
   href: `https://archive.org/details/${id}`,
 });
 
+/** Munich, Bavarian State Library, digital collections */
+export const munich = (id: string, label = "Munich"): BookLink => ({
+  label,
+  href: `https://www.digitale-sammlungen.de/en/view/${id}`,
+});
+
 /** Christian Musicological Society of India: the page of the book, usually with sample pages */
 export const cmsi = (path: string, label = "CMSI"): BookLink => ({
   label,
@@ -180,6 +186,11 @@ export const sources = {
   marApremPress: {
     label: "Mar Aprem, Mar Narsai Press (1996)",
     href: "https://www.manchesterhive.com/view/journals/bjrl/78/3/article-p171.xml",
+  },
+  /** Mar Aprem's list of the books in the metropolitan's palace, Trichur: titles, years and pages only */
+  marApremTrichur: {
+    label: "Mar Aprem, Syriac books at Trichur (2008)",
+    href: "https://www.degruyterbrill.com/document/doi/10.31826/9781463233129-015/html",
   },
   marApremThesis: {
     label: "Mar Aprem, The History of the Assyrian Church of the East (2000)",

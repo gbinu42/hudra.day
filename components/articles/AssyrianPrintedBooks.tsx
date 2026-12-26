@@ -90,7 +90,11 @@ export default function AssyrianPrintedBooks() {
         <Ext href="https://www.manchesterhive.com/view/journals/bjrl/78/3/article-p171.xml">
           article on the Mar Narsai Press
         </Ext>{" "}
-        (1996). English titles are mine where the book has only a Syriac one.
+        (1996). The last section is from his{" "}
+        <Ext href="https://www.degruyterbrill.com/document/doi/10.31826/9781463233129-015/html">
+          list of the printed Syriac books at Trichur
+        </Ext>{" "}
+        (2008). English titles are mine where the book has only a Syriac one.
         The Syriac names are also given in English letters, as they are
         pronounced. A line with a consonant means that it is soft: ḇ is said as
         w, ṯ as the th of “thin”, ḏ as the th of “this”, ḵ as the ch of “loch”,
