@@ -50,13 +50,18 @@ export default function SyroMalabarPrintedBooks() {
         is the page of the book on the site of the Christian Musicological
         Society of India, usually with a few sample pages. Where a book has
         neither a scan nor a catalogue record online, the small line gives the
-        source of the details. Many of the scans on archive.org have only a
-        Syriac title and do not mention Kerala, so they are hard to find by
-        searching. The Syriac names are also given in English letters, as they
-        are pronounced in Malabar. A line under a letter means that it is soft:
-        ḇ is said as v, ṯ as the th of “thin”, and ḵ is close to an h. A line
-        over a vowel makes it long, and a dot is for Ḥēṯ, Ṭēṯ and Ṣāḏē. The
-        names of people and places have their usual spelling.
+        source of the details. “Dharmaram”, “DVK” and “Vadavathoor” are records
+        in the catalogues of three seminary libraries. I have not seen the books
+        that have only such a record, so their Syriac names are not given in
+        Syriac letters, and I read them from the spelling of the catalogue. At
+        Vadavathoor the number is the shelf mark. Many of the scans on
+        archive.org have only a Syriac title and do not mention Kerala, so they
+        are hard to find by searching. The Syriac names are also given in
+        English letters, as they are pronounced in Malabar. A line under a
+        letter means that it is soft: ḇ is said as v, ṯ as the th of “thin”, and
+        ḵ is close to an h. A line over a vowel makes it long, and a dot is for
+        Ḥēṯ, Ṭēṯ and Ṣāḏē. The names of people and places have their usual
+        spelling.
       </p>
 
       <PressList presses={syroMalabarPresses} />
@@ -74,8 +79,13 @@ export default function SyroMalabarPrintedBooks() {
         </Ext>
         , <Ext href="https://gpura.org">Granthappura</Ext>, the{" "}
         <Ext href="https://www.malankaralibrary.com/">Malankara Library</Ext>{" "}
-        and <Ext href="https://www.knanayology.org/">Knanayology</Ext>. For the
-        early books I used Fr. Paul Pallath’s{" "}
+        and <Ext href="https://www.knanayology.org/">Knanayology</Ext>. Many of
+        the Kerala books are in the catalogues of{" "}
+        <Ext href="https://dharmaramlibrary.in/">Dharmaram College</Ext> and the{" "}
+        <Ext href="http://195.201.234.174:8001/">Dharmaram Vidya Kshetram</Ext>{" "}
+        in Bangalore, and of the{" "}
+        <Ext href="https://lib.pvpkottayam.in/book.php">Santhom Library</Ext> at
+        Vadavathoor, Kottayam. For the early books I used Fr. Paul Pallath’s{" "}
         <Ext href="https://archive.org/details/TheLiturgicalHeritage">
           book on the liturgical heritage of the Syro-Malabar Church
         </Ext>{" "}
@@ -83,7 +93,14 @@ export default function SyroMalabarPrintedBooks() {
         <Ext href="https://chavaralibrary.in/UploadedFiles/Books/Book_PDF_KURIAKOSE%20ELIAS%20CHAVARA%20-%20The%20Wise%20Liturgical%20Reformer12_25_2019_10_54_14_PM.pdf">
           book on St. Chavara as a liturgical reformer
         </Ext>
-        . The editions of the burial service are from Fr. Pauly Maniyattu’s{" "}
+        . Many books of Mannanam and Puthenpally that are not in the catalogues
+        are from the lists of Fr. Jacob Moolan, Gabriel Oussani and the
+        Carmelite fathers, and from a{" "}
+        <Ext href="https://en.everybodywiki.com/Malpan_Andrew_Kapalura">
+          list of Fr. Kalappura’s books
+        </Ext>
+        . I have not seen these books. The editions of the burial service are
+        from Fr. Pauly Maniyattu’s{" "}
         <Ext href="https://zenodo.org/records/4284898">
           study of the funeral rites
         </Ext>

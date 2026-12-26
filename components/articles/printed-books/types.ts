@@ -107,6 +107,24 @@ export const libris = (id: number): BookLink => ({
   href: `http://libris.kb.se/bib/${id}`,
 });
 
+/** Cardinal Tisserant Library, Dharmaram College, Bangalore */
+export const dharmaram = (id: number, label = "Dharmaram"): BookLink => ({
+  label,
+  href: `https://dharmaramlibrary.in/cgi-bin/koha/opac-detail.pl?biblionumber=${id}`,
+});
+
+/** Central Library, Dharmaram Vidya Kshetram, Bangalore */
+export const dvk = (id: number, label = "DVK"): BookLink => ({
+  label,
+  href: `http://195.201.234.174:8001/cgi-bin/koha/opac-detail.pl?biblionumber=${id}`,
+});
+
+/** Santhom Library, Vadavathoor. The catalogue has no address for each book, only shelf marks */
+export const vadavathoor = (shelfMark: string): BookLink => ({
+  label: `Vadavathoor, ${shelfMark}`,
+  href: "https://lib.pvpkottayam.in/book.php",
+});
+
 /** Books, lists and catalogues that are the only source for some of the entries */
 export const sources = {
   coakley: {
@@ -165,6 +183,42 @@ export const sources = {
   },
   marApremThesis: {
     label: "Mar Aprem, The History of the Assyrian Church of the East (2000)",
+  },
+  kalappuraList: {
+    label: "List of Fr. Kalappura’s books",
+    href: "https://en.everybodywiki.com/Malpan_Andrew_Kapalura",
+  },
+  moolan: {
+    label: "Fr. Jacob Moolan, The Period of Annunciation-Nativity (1985)",
+    href: "https://archive.org/details/periodofannuncia0000paur",
+  },
+  oussani: {
+    label: "Gabriel Oussani (1901)",
+    href: "https://archive.org/details/journalamerican10socigoog",
+  },
+  tisserant: {
+    label: "Cardinal Tisserant (1957)",
+    href: "https://archive.org/details/in.ernet.dli.2015.35456",
+  },
+  carmelite: {
+    label: "Carmelite bibliography (1957)",
+    href: "https://archive.org/details/abct_1957_2_supplement",
+  },
+  mangalapuzha: {
+    label: "Mangalapuzha seminary, Alwaye",
+    href: "https://www.mangalapuzha.org/library.php",
+  },
+  jammo: {
+    label: "Sarhad Jammo, La structure de la messe chaldéenne",
+    href: "https://archive.org/details/lastructuredelam0000unse",
+  },
+  worterbuch: {
+    label: "Kleines Wörterbuch des Christlichen Orients (1975)",
+    href: "https://archive.org/details/kleinesworterbuc0000unse",
+  },
+  gazette: {
+    label: "Kerala Gazette (1956)",
+    href: "https://archive.org/details/gazette.kerala.archive.1956.1956JUN19EO",
   },
   printedCopy: { label: "a printed copy" },
 } satisfies Record<string, BookSource>;
