@@ -993,6 +993,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1886",
         title: "Doctrina Christiana",
+        syriac: "ܝܘܠܦܢܐ ܡܫܝܚܝܐ",
+        reading: "Yūlpānā mshīḥāyā",
         info: "A catechism in the dialect of Urmia.",
         scans: [archive("bx1966.s97d531886")],
       },
@@ -1037,6 +1039,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1888",
         title: "Sacred history",
+        syriac: "ܬܫܥܝܬܐ ܩܕܝܫܬܐ ܒܟܪܝܘܬܐ",
+        reading: "Tashʿīṯā qaddīshtā b-ḵaryūṯā",
         scans: [archive("bs635.b4351888")],
       },
       {
@@ -1159,6 +1163,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1912",
         title: "Lives of the saints",
+        syriac: "ܚܝ̈ܐ ܕܩܕܝ̈ܫܐ",
+        reading: "Ḥayyē d-qaddīshē",
         scans: [archive("vies-des-saints-1912-paul-bedjan-pt.-1")],
       },
     ],
@@ -1244,6 +1250,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1957",
         title: "Towards the way of perfection",
+        syriac: "ܠܐܦ̈ܝ ܐܘܪܚܐ ܕܓܡܝܪ̈ܐ",
+        reading: "L-appay ūrḥā da-ḡmīrē",
         info: "By Abba Stephen Balo.",
         scans: [
           archive("unset0000unse_y6y0"),
@@ -1281,6 +1289,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1925",
         title: "The Complete History of Joseph",
+        syriac: "ܬܪܥܣܪ ܡܐܡܪ̈ܐ ܕܡܪܝ ܐܦܪܝܡ ܡܠܦܢܐ ܥܠ ܝܘܣܦ ܒܪ ܐܒܐ ܝܥܩܘܒ",
+        reading: "Treʿsar mēmrē d-Mār Aprēm mallpānā ʿal Yawsep bar aḇā Yaʿqōḇ",
         info: "The poem of St. Ephrem, 184 pages.",
         scans: [
           archive(
@@ -1291,18 +1301,24 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1926",
         title: "The Faith of Our Fathers",
+        syriac: "ܟܬܒܐ ܥܠ ܗܝܡܢܘܬܐ ܕܐܒ̈ܗܬܢ",
+        reading: "Kṯāḇā ʿal haymānūṯā d-aḇāhāṯan",
         info: "216 pages.",
         scans: [archive("bx1751.g5531926")],
       },
       {
         year: "1928",
         title: "Church hymns",
+        syriac: "ܙܡܝܪ̈ܬܐ ܕܥܕܬܐ",
+        reading: "Zmīrāṯā d-ʿēttā",
         info: "Translated from the old language into the modern one. 116 pages.",
         scans: [archive("bv510.s9d381928")],
       },
       {
         year: "1930",
         title: "Good works of the soul and the body",
+        syriac: "ܟܬܒܐ ܕܕܘܒܪ̈ܐ ܫܦܝܪ̈ܐ ܕܓܢܐ ܘܕܦܓܪܐ",
+        reading: "Kṯāḇā d-dūbbārē shappīrē d-gānā waḏ-paḡrā",
         info: "198 pages.",
         scans: [
           archive(
@@ -1346,6 +1362,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1974",
         title: "Hymns of the Hosannas",
+        syriac: "ܣܘܓܝ̈ܬܐ ܕܐܘܫܥܢ̈ܐ",
+        reading: "Sōḡyāṯā d-ōshaʿnē",
         info: "By Joseph Miri. Printed at the Syriac Press.",
         scans: [archive("bx157.a20841974")],
       },
@@ -1442,6 +1460,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1958",
         title: "Prayers before confession and Holy Communion",
+        syriac: "ܨܠܘ̈ܬܐ ܕܡܩܡ ܡܘܕܘܝܐ",
+        reading: "Ṣlawāṯā d-m-qam mawdōyē",
         info: "Second printing, at the Coronation Press.",
         scans: [archive("bx157.a2s531958")],
       },

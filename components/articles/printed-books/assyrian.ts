@@ -91,6 +91,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1907",
         title: "The Psalms of David",
+        syriac: "ܟܬܒܐ ܕܡܙܡܘܪ̈ܐ ܕܕܘܝܕ",
+        reading: "Kṯāḇā d-mazmōrē d-Ḏāwīḏ",
         info: "Translated from the Hebrew into modern Syriac.",
         scans: [
           archive("ktawa-de-mazmureh-de-dawid-the-book-of-the-psalms-of-david"),
@@ -131,6 +133,18 @@ export const assyrianPresses: Press[] = [
         ],
       },
       {
+        year: "1916",
+        title: "New Testament with the Psalms",
+        syriac: "ܟܬܒܐ ܕܕܝܬܩܐ ܚܕܬܐ",
+        reading: "Kṯāḇā da-ḏyāṯēqē ḥdattā",
+        info: "In modern Syriac, New York. 621 pages, and 143 for the Psalms. The title page of the New Testament is missing in the scanned copy, and the year is from that of the Psalms.",
+        scans: [
+          archive(
+            "ktawa-de-dyateqeh-khadta-de-maran-isho-mshikha-the-book-of-the-new-testament-of-",
+          ),
+        ],
+      },
+      {
         year: "1927",
         title: "The Psalms of David",
         info: "American Bible Society, New York. 151 pages.",
@@ -139,6 +153,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1965",
         title: "The Acts of the Apostles",
+        syriac: "ܟܬܒܐ ܕܦܪܟܣܝܣ ܕܫܠܝ̈ܚܐ",
+        reading: "Kṯāḇā da-praksīs da-shlīḥē",
         info: "Beirut, in modern Syriac.",
         scans: [
           archive(
@@ -437,6 +453,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1856",
         title: "A brief history of the Church",
+        syriac: "ܬܫܥܝܬܐ ܟܪܝܬܐ ܕܥܕܬܐ ܕܡܪܢ ܝܫܘܥ ܡܫܝܚܐ",
+        reading: "Tashʿīṯā krīṯā d-ʿēttā d-Māran Īshōʿ Mshīḥā",
         info: "C. G. Barth’s book. 278 pages.",
         scans: [archive("br146.b281781856_20220613"), hathi("100868037")],
       },
@@ -492,7 +510,12 @@ export const assyrianPresses: Press[] = [
       {
         year: "1860",
         title: "Sacred hymns",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         info: "317 pages.",
+        scans: [
+          archive("ktawa-de-zmaryateh-qaddisheh-a-book-of-holy-hymns-edited"),
+        ],
         other: [harvard("990073767070203941"), openLibrary(42726255)],
       },
       {
@@ -593,6 +616,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1867",
         title: "Short commentary on Genesis",
+        syriac: "ܢܘܗܪ̈ܐ ܟܪ̈ܝܐ ܥܠ ܣܦܪܐ ܕܒܪܝܬܐ",
+        reading: "Nūhārē karyē ʿal seprā da-ḇrīṯā",
         info: "By Perkins. 683 pages.",
         scans: [
           archive(
@@ -605,6 +630,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1867",
         title: "Elements of Ethics",
+        syriac: "ܟܬܒܐ ܕܐܣܛܘܟܣ̈ܐ ܕܐܬܝܩܘܢ",
+        reading: "Kṯāḇā d-esṭūksē d-ēṯīqōn",
         info: "Francis Wayland’s book, translated by Perkins. 685 pages.",
         scans: [
           archive(
@@ -616,6 +643,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1869",
         title: "Short commentary on Exodus",
+        syriac: "ܢܘܗܪ̈ܐ ܥܠ ܟܬܒܐ ܕܡܦܩܢܐ",
+        reading: "Nūhārē ʿal kṯāḇā d-mappqānā",
         scans: [archive("bs1245.n841869")],
       },
       {
@@ -661,6 +690,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1884",
         title: "Sacred hymns",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         scans: [archive("bv510.s9k7381884")],
       },
       {
@@ -672,6 +703,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1889",
         title: "Morning by Morning",
+        syriac: "ܡܘܪܫܐ ܒܡܘܪܫܐ",
+        reading: "Mōrēshā b-mōrēshā",
         info: "Daily readings from Charles Spurgeon. There is also a scan of an edition of 1930.",
         scans: [
           archive("bv4811.s667181889"),
@@ -717,6 +750,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1898",
         title: "Sacred hymns",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         info: "566 pages.",
         scans: [archive("bv510.s9k741898"), hathi("008693577")],
       },
@@ -746,6 +781,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1908",
         title: "In memory of Dr. Cochran",
+        syriac: "ܟܬܒܐ ܕܥܘܗܕܢܐ ܕܕܟܬܘܪ ܟܟܪܢ",
+        reading: "Kṯāḇā d-ʿūhdānā d-doktōr Kokrān",
         info: "By William A. Shedd. 76 pages.",
         scans: [archive("bv2628.n5c61908")],
       },
@@ -765,6 +802,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1912",
         title: "Sacred hymns",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         scans: [archive("bv510.s9k71912")],
       },
     ],
@@ -1018,6 +1057,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1898",
         title: "Grammar of the Persian language",
+        syriac: "ܓܪܡܡܛܝܩܝ ܕܠܫܢܐ ܦܪܣܝܐ",
+        reading: "Grammaṭīqī d-leshānā pārsāyā",
         info: "Persian grammar explained in modern Syriac, 240 pages. (33)",
         scans: [archive("pk6239.5.s9g731898"), hathi("103404525")],
       },
@@ -1068,6 +1109,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1904",
         title: "Herodotus: Annals of the Persians and the Greeks",
+        syriac: "ܟܬܒܐ ܕܡܟܬܒܢܘܬ ܙܒܢ̈ܐ ܕܦܪ̈ܣܝܐ ܘܝܘܢܝ̈ܐ",
+        reading: "Kṯāḇā da-maḵtḇānūṯ zaḇnē d-pārsāyē w-yawnāyē",
         info: "Translated by F. R. Earp, 460 pages. (42)",
         scans: [archive("d58.h4761904")],
       },
@@ -1105,6 +1148,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1907",
         title: "Short chronicle of the Eastern Church of the Syrians",
+        syriac: "ܟܬܒܐ ܕܡܟܬܒܢܘܬ ܙܒܢ̈ܐ ܕܥܕܬܐ ܡܕܢܚܝܬܐ ܕܣܘܪ̈ܝܝܐ",
+        reading: "Kṯāḇā da-maḵtḇānūṯ zaḇnē d-ʿēttā maḏnḥāytā d-sūryāyē",
         info: "By O. H. Parry, on the history of the church to 630. 439 pages. Coakley knew no copy of this one either. (48)",
         scans: [
           archive(
@@ -1210,6 +1255,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1927",
         title: "Holy hymns",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         info: "Pharos press, Tabriz. There was an edition of 1926 as well.",
         scans: [archive("bv510.s9z531927")],
       },
@@ -1222,6 +1269,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1929",
         title: "Lessons from the life of Christ",
+        syriac: "ܕܪ̈ܣܐ ܥܠ ܦܣܝܩ̈ܬܐ ܕܚܝ̈ܐ ܕܡܫܝܚܐ",
+        reading: "Darsē ʿal pāsīqāṯā d-ḥayyē da-Mshīḥā",
         info: "By Aprim Urshan. 304 pages.",
         scans: [
           archive(
@@ -1232,24 +1281,32 @@ export const assyrianPresses: Press[] = [
       {
         year: "1929",
         title: "Book of my duties",
+        syriac: "ܟܬܒܐ ܕܘܓ̰ܒܘܝ̈ܬܝ",
+        reading: "Kṯāḇā d-wājbūyāṯī",
         info: "171 pages.",
         scans: [archive("ktawa-de-wajibuyat-1929-book-of-my-duties")],
       },
       {
         year: "1931",
         title: "The threefold mystery of the Holy Spirit",
+        syriac: "ܣܪ ܬܠܬܐ ܬܩ̈ܐ ܕܪܘܚܐ ܕܩܘܕܫܐ",
+        reading: "Ser tlāṯā tāqē d-rūḥā d-quḏshā",
         info: "By Stephan O. Khoubiar. 155 pages.",
         scans: [archive("bt121.s571931")],
       },
       {
         year: "1933",
         title: "Quatrains of Omar Khayyam",
+        syriac: "ܟܬܒܐ ܕܪܒܐܥܝܬ ܕܥܘܡܪ ܚܝܐܡ",
+        reading: "Kṯāḇā d-rubāʿiyāt d-ʿOmar Khayyām",
         info: "With those of Baba Tahir. 168 pages.",
         scans: [archive("pk6518.s9k371933")],
       },
       {
         year: "1955",
         title: "First Rays",
+        syriac: "ܙܗܪܝܪ̈ܐ ܩܕܡܝ̈ܐ",
+        reading: "Zahrīrē qaḏmāyē",
         info: "By Eramya Yuhannan Sliba. Gilgamesh press, Urmia. 106 pages.",
         scans: [archive("pj5671.s553z341955")],
       },
@@ -1267,6 +1324,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1914",
         title: "The aim of the association",
+        syriac: "ܟ̰ܠܝܫ ܘܐܡܓ̰ ܕܫܘܬܦܘܬܐ",
+        reading: "Chālīsh w-āmāj d-shawtāpūṯā",
         info: "A pamphlet of 7 pages, New Britain, Connecticut.",
         scans: [archive("f105.a8c431914")],
       },
@@ -1291,6 +1350,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1916",
         title: "War poems",
+        syriac: "ܟܬܒܐ ܕܫܥܪ̈ܐ ܥܠ ܦܠܫܐ ܘܫܥܪ̈ܐ ܐܚܪ̈ܢܐ",
+        reading: "Kṯāḇā d-sheʿrē ʿal plāshā w-sheʿrē ḥrēnē",
         info: "By Yonatan Benyamin, Chicago. 80 pages.",
         scans: [archive("pj5671.b46k741916")],
       },
@@ -1324,9 +1385,19 @@ export const assyrianPresses: Press[] = [
         scans: [archive("bv510.s9w471918")],
       },
       {
+        year: "1921",
+        title: "Divine Doctrine on Christology",
+        syriac: "ܝܘܠܦܢܐ ܐܠܗܝܐ",
+        reading: "Yūlpānā alāhāyā",
+        info: "By Andrew D. Urshan. The Witness of God, Cochrane, Wisconsin.",
+        scans: [archive("bt215.u71921")],
+      },
+      {
         year: "1923",
-        title: "A tract by Paul S. Newey",
-        info: "14 pages.",
+        title: "He has raised up for us a horn of salvation",
+        syriac: "ܡܘܩܡܠܐ ܩܬܢ ܩܪܢܐ ܕܦܘܪܩܢܐ",
+        reading: "Mūqīmlē qāṯan qarnā d-pūrqānā",
+        info: "A tract by Paul S. Newey. 14 pages.",
         scans: [archive("bt753.n491923")],
       },
       {
@@ -1342,6 +1413,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1927",
         title: "A Syriac Hymnal",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         info: "By Paul S. Newey.",
         scans: [
           archive("syriachymnal0000newe"),
@@ -1351,6 +1424,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1929",
         title: "History of the Nestorian Church",
+        syriac: "ܬܫܥܝܬܐ ܕܢܣܛܘܪܢܝܘܬܐ ܒܟܪܝܘܬܐ",
+        reading: "Tashʿīṯā d-nesṭōrnāyūṯā b-ḵaryūṯā",
         info: "Gary, Indiana. 51 pages.",
         scans: [archive("bx153.h571929")],
       },
@@ -1374,18 +1449,24 @@ export const assyrianPresses: Press[] = [
       {
         year: "1931",
         title: "The Pilgrim’s Progress",
+        syriac: "ܚܝ̈ܐ ܕܚܕ ܡܘܩܕܘܣܝ ܡܢ ܕܐܗܐ ܥܠܡܐ ܠܥܠܡܐ ܕܐܬܐ",
+        reading: "Ḥayyē d-ḥaḏ mūqdūsī men d-āhā ʿālmā l-ʿālmā d-āṯē",
         info: "A new translation by the Rev. M. Z. Bacchus. Assyrian Press.",
         scans: [archive("pr3330.a882b331931")],
       },
       {
         year: "1931",
         title: "Notes on the history of Assyria",
+        syriac: "ܦܣܝܩ̈ܬܐ ܥܠ ܬܫܥܝܬܐ ܕܐܬܘܪ",
+        reading: "Pāsīqāṯā ʿal tashʿīṯā d-Āṯōr",
         info: "By Mirza David Malik. 92 pages.",
         scans: [archive("ds59.a75m35551931")],
       },
       {
         year: "1931",
-        title: "On the divinity",
+        title: "To the Godhead through our Lord Jesus Christ",
+        syriac: "ܠܐܠܗܘܬܐ ܒܝܕ ܡܪܢ ܝܫܘܥ ܡܫܝܚܐ",
+        reading: "L-alāhūṯā b-yaḏ Māran Īshōʿ Mshīḥā",
         info: "By Andrew D. Urshan. 23 pages.",
         scans: [archive("bt215.u771931")],
       },
@@ -1398,6 +1479,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1932",
         title: "Luther’s Small Catechism",
+        syriac: "ܟܬܒܐ ܕܩܬܝܩܣܡܘܣ ܙܥܘܪܐ ܕܕܟܬܘܪ ܡܪܬܢ ܠܘܬܪ",
+        reading: "Kṯāḇā d-qāṯīqīsmōs zʿōrā d-doktōr Martin Luther",
         info: "Translated by Ephraim Abraham. Assyrian National Press.",
         scans: [
           archive("ktawa-de-qatiqismos-zura-de-doctor-martin-luther-1932"),
@@ -1414,6 +1497,7 @@ export const assyrianPresses: Press[] = [
       {
         year: "1933",
         title: "Nāqōshā (The Bell)",
+        syriac: "ܢܩܘܫܐ",
         info: "By Biyu’aqil. Assyrian Press, Chicago. 70 pages.",
         scans: [archive("naqusha-1933")],
       },
@@ -1428,24 +1512,32 @@ export const assyrianPresses: Press[] = [
       {
         year: "1935",
         title: "The suffering of a distressed nation",
+        syriac: "ܫܩܝܘܝ̈ܬܐ ܕܚܕܐ ܐܘܡܬܐ ܡܘܠܝܨܬܐ",
+        reading: "Shaqyūyāṯā d-ḥḏā ūmtā mūlīṣtā",
         info: "By F. N. Hazel. 37 pages.",
         scans: [archive("ds59.a75h3941935")],
       },
       {
         year: "1936",
         title: "A Syriac Hymnal",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         info: "By Ephraim Abraham.",
         scans: [archive("bv510.s9a271936")],
       },
       {
         year: "1936",
         title: "Spelling book",
+        syriac: "ܟܬܒܐ ܕܗܘܓܝܐ",
+        reading: "Kṯāḇā d-hūgāyā",
         info: "By Sargis Benyamin. 28 pages.",
         scans: [archive("pj5425.b461936")],
       },
       {
         year: "1936",
         title: "Three great facts",
+        syriac: "ܬܠܬ ܣܪ̈ܣܬܘܝܬܐ ܓܘܪ̈ܐ",
+        reading: "Tlāṯ sarastūyāṯā gūrē",
         info: "By Polus David. 15 pages.",
         scans: [archive("bt753.d381936")],
       },
@@ -1456,8 +1548,26 @@ export const assyrianPresses: Press[] = [
         scans: [archive("pj5617.m841936")],
       },
       {
+        year: "1936",
+        title: "Holy hymns",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
+        info: "With translations from English and other languages. National Printing Press of Ephraim Abraham, Chicago. 112 pages. The year is from the Chicago catalogue.",
+        scans: [archive("bv510.s9k7391936")],
+      },
+      {
+        year: "1936",
+        title: "The future of the world",
+        syriac: "ܕܥܬܝܕ ܕܕܘܢܝܐ",
+        reading: "Da-ʿṯīḏ d-dūnyē",
+        info: "Poems by Eliya Sargis. 64 pages. The book does not name the place.",
+        scans: [archive("pj5671.s274d381936")],
+      },
+      {
         year: "1937",
         title: "The circle of Assyria",
+        syriac: "ܓܓܠܐ ܕܐܬܘܪ",
+        reading: "Gīḡlā d-Āṯōr",
         info: "By Mooshie B. Joseph. 128 pages.",
         scans: [archive("pj5671.j67g541937")],
       },
@@ -1561,6 +1671,7 @@ export const assyrianPresses: Press[] = [
       {
         year: "1925",
         title: "Malpānā Āṯōrāyā (The Assyrian Teacher)",
+        syriac: "ܡܠܦܢܐ ܐܬܘܪܝܐ",
         info: "By Benyamin Arsanis. 96 pages.",
         scans: [archive("pj5425.a771925")],
       },
@@ -1631,8 +1742,22 @@ export const assyrianPresses: Press[] = [
         scans: [archive("unset0000anon_a1a1")],
       },
       {
+        year: "1933",
+        title: "What a Young Man Should Know",
+        syriac: "ܚܕ ܓܘܢܩܐ ܡܘܕܝ ܓܪܓ ܝܕܥ",
+        reading: "Ḥaḏ jwanqā mūdī gāraḡ yāḏaʿ",
+        info: "The first part, translated from English by Andrews Alexandros d-Beth Qelaita. Assyrian press of Qasha Yosip d-Beth Qelaita, Mosul. 82 pages.",
+        scans: [
+          archive(
+            "kha-jwanqa-mudi-garig-yadeh-what-a-young-man-should-know_202205",
+          ),
+        ],
+      },
+      {
         year: "1935–36",
         title: "Kalila and Dimna",
+        syriac: "ܟܬܒܐ ܕܩܠܝܠܓ ܘܕܡܢܓ",
+        reading: "Kṯāḇā da-Qlīlaḡ w-Ḏamnaḡ",
         info: "Diqlath press, Mosul. The introduction of 175 pages came out in 1935 and the book, 312 pages, in 1936.",
         scans: [
           archive("pn989.i5b61935", "archive.org, introduction"),
@@ -1650,6 +1775,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1947",
         title: "Second reader",
+        syriac: "ܩܪܝܢܐ ܬܪܝܢܐ",
+        reading: "Qeryānā trayānā",
         info: "For church schools. 156 pages.",
         scans: [archive("pj5425.d45")],
       },
@@ -1705,7 +1832,7 @@ export const assyrianPresses: Press[] = [
         year: "1941",
         title: "History and proverbs of Ahiqar",
         info: "By Roubil Mukhtas. 241 pages.",
-        scans: [archive("pj3081.m851941")],
+        source: [sources.chicago],
       },
       {
         year: "1953",
@@ -1745,6 +1872,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1956",
         title: "Disputation on the Christian Faith",
+        syriac: "ܟܬܒܐ ܕܕܪܫܐ ܕܒܘܬ ܗܝܡܢܘܬܐ ܕܟܪ̈ܣܛܝܢܐ",
+        reading: "Kṯāḇā da-ḏrāshā d-ḇūṯ haymānūṯā da-ḵresṭyānē",
         info: "The debate of the Patriarch Timothy I with the Caliph, translated by Mar Thoma Darmo. One thousand copies.",
         scans: [archive("bx-156.2.t-4663-1956")],
         other: [
@@ -1780,6 +1909,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1957",
         title: "The Meadow of Jacinths and Pearls",
+        syriac: "ܟܬܒܐ ܕܡܪܓܐ ܕܝܩܘܢܕ̈ܐ ܘܡܪ̈ܓܢܝܬܐ",
+        reading: "Kṯāḇā d-margā d-yaqūndē w-margānyāṯā",
         info: "By Thomas Yoab Zaya, from the village of Mar Zaya in Jilu, who was then living at Basra. 1,000 copies.",
         scans: [
           archive(
@@ -1796,6 +1927,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1958",
         title: "History of the Apostle Thomas and of Yohannan bar Malke",
+        syriac: "ܬܫܥܝܬܐ ܕܡܪܝ ܬܐܘܡܐ ܫܠܝܚܐ ܘܕܝܘܚܢܢ ܒܪ ܡܠܟ̈ܐ",
+        reading: "Tashʿīṯā d-Mār Tāʾōmā shlīḥā waḏ-Yōḥannān bar malkē",
         info: "Edited by Mar Thoma Darmo. 500 copies.",
         scans: [
           archive(
@@ -1867,6 +2000,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1961",
         title: "On the Truth of the Faith",
+        syriac: "ܟܬܒܐ ܕܥܠ ܫܪܪܐ ܕܗܝܡܢܘܬܐ",
+        reading: "Kṯāḇā d-ʿal shrārā d-haymānūṯā",
         info: "With a preface by Mar Thoma Darmo dated 19 May 1961.",
         scans: [archive("bx-156.2.t-467-1961")],
       },
@@ -1892,6 +2027,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1962",
         title: "Stories and Sayings of the Monks and the Holy Fathers",
+        syriac: "ܟܬܒܐ ܕܬܘܢܝ̈ܐ ܘܡܡܠܠ̈ܐ ܕܝܚܝܕܝ̈ܐ ܘܕܐܒ̈ܗܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā d-ṯūnāyē w-mamllē d-īḥīḏāyē waḏ-aḇāhāṯā qaddīshē",
         info: "Edited by Mar Thoma Darmo. 1,000 copies.",
         scans: [
           archive("unset0000unse_y4y0"),
@@ -1940,6 +2077,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1975",
         title: "The truth of the history of the Assyrians",
+        syriac: "ܡܚܙܝܬܐ ܕܣܪܣܬܘܬܐ ܒܬܫܥܝܬܐ ܕܐܬܘܪ̈ܝܐ",
+        reading: "Maḥzīṯā d-sarastūṯā b-ṯashʿīṯā d-āṯōrāyē",
         info: "By Khizaqya Babana. 154 pages.",
         scans: [archive("ds59.a75.b3331975")],
       },
@@ -1988,6 +2127,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1940",
         title: "Aesop’s fables",
+        syriac: "ܟܬܒܐ ܕܡܬܠ̈ܐ ܕܐܝܣܘܦ",
+        reading: "Kṯāḇā d-maṯlē d-Īsōp",
         info: "By Qasha Yohannan Daniel d-Baz. 100 pages.",
         scans: [
           archive(
@@ -1998,30 +2139,40 @@ export const assyrianPresses: Press[] = [
       {
         year: "1946",
         title: "Book of duties",
+        syriac: "ܟܬܒܐ ܕܘܓ̰ܝܒܘܝ̈ܬܐ",
+        reading: "Kṯāḇā d-wājībūyāṯā",
         info: "175 pages.",
         scans: [archive("bj1588.s97k831946_20220613")],
       },
       {
         year: "1949",
         title: "Poems",
+        syriac: "ܟܬܒܐ ܕܡܘܫܚܝ̈ܬܐ",
+        reading: "Kṯāḇā d-mūshḥāṯā",
         info: "By Shimon Dawid d-Ada. 68 pages.",
         scans: [archive("ktawa-de-mushkhateh-1949")],
       },
       {
         year: "1950",
         title: "The pearl before swine",
+        syriac: "ܡܪܓܢܝܬܐ ܕܩܕܡ ܚܙܘܪ̈ܐ",
+        reading: "Margānīṯā d-qḏām ḥzūrē",
         info: "By Mishael Lazar Isa. 66 pages.",
         scans: [archive("pj5671.i83m371950")],
       },
       {
         year: "1952",
         title: "Second reader",
+        syriac: "ܩܪܝܢܐ ܬܪܝܢܐ",
+        reading: "Qeryānā trayānā",
         info: "By Qasha Yohannan Daniel d-Baz. 56 pages.",
         scans: [archive("pj5425b37v.21952")],
       },
       {
         year: "1953",
         title: "History of the calendar",
+        syriac: "ܬܫܥܝܬܐ ܕܣܘܪܓܕܐ",
+        reading: "Tashʿīṯā d-sūrgāḏā",
         info: "By Andrews de Kelaita. 32 pages.",
         scans: [archive("ce6.d451953")],
       },
@@ -2030,7 +2181,10 @@ export const assyrianPresses: Press[] = [
         title: "Kṯāḇā d-Hūgāyā",
         syriac: "ܟܬܒܐ ܕܗܘܓܝܐ",
         info: "A spelling book for beginners, by Giwargis d-Beth Benyamin. The place is not certain. There is also an edition printed in Stockholm.",
-        scans: [archive("pj5425.b4834v.11965")],
+        scans: [
+          archive("pj5425.b4834v.11965"),
+          archive("pj5425b4834v.11965", "second scan"),
+        ],
         other: [
           google("Sz3ezwEACAAJ", "Google Books record"),
           cmsi("no-450-to-401/kthawa-khugaya"),
@@ -2083,6 +2237,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "Undated",
         title: "Syriac hymnal",
+        syriac: "ܟܬܒܐ ܕܙܡܝܪ̈ܬܐ ܩܕܝܫ̈ܐ",
+        reading: "Kṯāḇā da-zmīrāṯā qaddīshē",
         info: "By Baba Jacob. 122 pages.",
         scans: [archive("bv510.s9j331900z")],
       },
@@ -2097,12 +2253,16 @@ export const assyrianPresses: Press[] = [
       {
         year: "1940",
         title: "Tiglath-Pileser III",
+        syriac: "ܬܓܠܬܦܠܝܨܪ ܬܠܝܬܝܐ ܡܠܟܐ ܕܐܬܘܪ̈ܝܐ",
+        reading: "Tiḡlaṯ-Pilēsar tlīṯāyā malkā d-āṯōrāyē",
         info: "By Youaw K. Zodo. 12 pages.",
         scans: [archive("ds73.76.z631940")],
       },
       {
         year: "1954",
         title: "The work of the Assyrians in Asia",
+        syriac: "ܣܘܥܪܢܐ ܕܐܬܘܪ̈ܝܐ ܒܐܣܝܐ",
+        reading: "Sūʿrānā d-āṯōrāyē b-Āsyā",
         info: "The place is not certain.",
         scans: [archive("bx153.2.a7731954_20220608")],
       },
@@ -2117,6 +2277,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "Undated",
         title: "God and Assyria",
+        syriac: "ܐܠܗܐ ܘܐܬܘܪ",
+        reading: "Alāhā w-Āṯōr",
         info: "By Isho Malik Khalil Jawaro. 98 pages.",
         scans: [archive("bx153.2.j391900z_202206")],
       },
@@ -2156,16 +2318,22 @@ export const assyrianPresses: Press[] = [
       {
         year: "1947",
         title: "Mulla Nasreddin",
+        syriac: "ܟܬܒܐ ܕܫܪ̈ܒܐ ܕܡܘܠܐ ܢܨܪܕܝܢ",
+        reading: "Kṯāḇā d-sharbē d-Mūlā Naṣradīn",
         scans: [archive("pn6231.n27k351947")],
       },
       {
         year: "1950",
         title: "Children’s stories",
+        syriac: "ܟܬܒܐ ܕܗܩܝ̈ܬܐ ܩܐ ܝܠ̈ܐ ܙܥܘܪ̈ܐ",
+        reading: "Kṯāḇā d-haqyāṯē qā yālē zʿōrē",
         scans: [archive("pz90.s97m351950")],
       },
       {
         year: "1950",
         title: "The covenant of Muhammad, the prophet of Islam",
+        syriac: "ܟܬܒ ܩܘܠܐ ܕܡܥܠܝܘܬܗ ܡܗܡܕ ܢܒܝܐ ܕܐܣܠܡ",
+        reading: "Kṯāḇ qawlā d-maʿalyūṯēh Muhammad nḇīyā d-Islām",
         scans: [
           archive("ktawa-qola-de-mi-alyuteh-muhammad-nweya-de-islam-1950"),
         ],
@@ -2173,6 +2341,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1955",
         title: "First book of the Assyrian language",
+        syriac: "ܟܬܒܐ ܩܕܡܝܐ ܕܠܫܢܐ ܐܬܘܪܝܐ",
+        reading: "Kṯāḇā qaḏmāyā d-leshānā āṯōrāyā",
         info: "By Polous Sahda. 62 pages.",
         scans: [archive("pj5425.s2431955")],
       },
@@ -2187,6 +2357,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1960",
         title: "Second reader",
+        syriac: "ܩܪܝܢܐ ܬܪܝܢܐ ܒܠܫܢܐ ܐܬܘܪܝܐ",
+        reading: "Qeryānā trayānā b-leshānā āṯōrāyā",
         info: "68 pages.",
         scans: [archive("pj5425.g551960")],
       },
@@ -2212,6 +2384,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1962",
         title: "History of Assyria",
+        syriac: "ܬܫܥܝܬܐ ܕܐܬܘܪ",
+        reading: "Tashʿīṯā d-Āṯōr",
         info: "By Mnashe S. Amira. 362 pages.",
         scans: [archive("ds59.a75a45731962")],
       },
@@ -2230,12 +2404,16 @@ export const assyrianPresses: Press[] = [
       {
         year: "1963",
         title: "First reader for the Sunday school",
+        syriac: "ܩܪܝܢܐ ܩܕܡܝܐ ܡܕܪܣܐ ܕܚܕܒܫܒܐ",
+        reading: "Qeryānā qaḏmāyā, madrasā d-ḥaḏḇshabbā",
         info: "By Yutam Tuma Nasri. 68 pages.",
         scans: [archive("pj5425.n3771963")],
       },
       {
         year: "1963",
         title: "History of Mesopotamia",
+        syriac: "ܬܫܥܝܬܐ ܕܒܝܬܢܗܪ̈ܝܢ ܥܬܝܩܬܐ",
+        reading: "Tashʿīṯā d-Ḇēṯ-Nahrēn ʿattīqtā",
         info: "By Ishaya Shamasha Bet-Zaia. 906 pages.",
         scans: [archive("ds59.a75b5891963")],
       },
@@ -2248,6 +2426,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1964",
         title: "Selections from the Laughable Stories of Bar Hebraeus",
+        syriac: "ܠܘܩܛ̈ܐ ܕܬܘܢܝ̈ܐ ܡܓܚܟܢ̈ܐ ܕܒܪ ܥܒܪܝܐ",
+        reading: "Luqāṭē d-ṯūnāyē mḡaḥḵānē d-Bar ʿEḇrāyā",
         info: "Translated into modern Syriac by Pera Sarmas.",
         scans: [archive("pj5671.b35t8631964")],
       },
@@ -2260,12 +2440,16 @@ export const assyrianPresses: Press[] = [
       {
         year: "1964",
         title: "Daily prayers and prayers for the family",
+        syriac: "ܟܬܒܐ ܕܬܫܡܫܬܐ ܕܨܠܘ̈ܬܐ ܕܨܦܪܐ ܘܕܪܡܫܐ",
+        reading: "Kṯāḇā d-ṯeshmeshtā da-ṣlawāṯā d-ṣaprā waḏ-ramshā",
         info: "Printed by order of Mar Eshai Shimun, 99 pages. The book does not name the printer, and the Chicago catalogue gives the cultural society of the Assyrian youth in Tehran.",
         scans: [archive("bx157.a2s561964")],
       },
       {
         year: "1965",
         title: "Who are we?",
+        syriac: "ܐܚܢܢ ܡܢܝ ܝܘܚ",
+        reading: "Aḥnan mānī ywaḥ",
         info: "By Pera Sarmas, on the history of the Assyrians. 152 pages.",
         scans: [archive("ds59.a75s2761965")],
       },
@@ -2278,12 +2462,16 @@ export const assyrianPresses: Press[] = [
       {
         year: "1965",
         title: "An unexpected meeting with Nano Shirin",
+        syriac: "ܬܦܩܬܐ ܕܠܐ ܣܦܪܐ ܒܢܢܘ ܫܪܝܢ",
+        reading: "Tpaqtā d-lā spārā b-Nāno Shīrīn",
         info: "By Eramya Yuhannan Sliba. 99 pages.",
         scans: [archive("pj5671.s553t631965")],
       },
       {
         year: "1966",
         title: "Nights of Babylon",
+        syriac: "ܠܝܠܘ̈ܬܐ ܕܒܒܠ",
+        reading: "Laylawāṯā d-Ḇāḇel",
         info: "By Pransa Babila. 120 pages.",
         scans: [archive("ds71.b3351966")],
       },
@@ -2299,18 +2487,24 @@ export const assyrianPresses: Press[] = [
       {
         year: "1967",
         title: "Poems",
+        syriac: "ܦܢܩܝܬܐ ܕܡܘܫܚܝ̈ܬܐ",
+        reading: "Penqīṯā d-mūshḥāṯā",
         info: "By Regina Iskhaq. 115 pages.",
         scans: [archive("pj5671.i855p561967")],
       },
       {
         year: "1967",
         title: "Our Smallest Ally",
+        syriac: "ܒܪ ܩܝܡܢ ܡܢ ܟܠܝܗ̈ܝ ܒܘܫ ܙܥܘܪ̈ܐ",
+        reading: "Bar qyāman men kullayhī būsh zʿōrē",
         info: "W. A. Wigram’s book on the Assyrians in the First World War. 132 pages.",
         scans: [archive("d568.5.w54731967")],
       },
       {
         year: "1968",
         title: "The Assyrians of Van",
+        syriac: "ܐܬܘܪ̈ܝܐ ܕܡܗܠ ܕܘܢ",
+        reading: "Āṯōrāyē d-maḥal d-Wān",
         scans: [archive("atourayeh-de-mahal-de-van")],
       },
       {
@@ -2330,8 +2524,13 @@ export const assyrianPresses: Press[] = [
       {
         year: "1969",
         title: "The Twelve Months",
+        syriac: "ܬܪܥܣܪ ܝܪ̈ܚܐ",
+        reading: "Treʿsar yarḥē",
         info: "The play of Samuil Marshak. 105 pages.",
-        scans: [archive("pg3476.m3725d8461969")],
+        scans: [
+          archive("pg3476.m3725d8461969"),
+          archive("pj3081.m851941", "second copy, under another name"),
+        ],
       },
       {
         year: "1970",
@@ -2350,6 +2549,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1981–82",
         title: "Assyrian calendars",
+        syriac: "ܣܘܪܓܕܐ ܕܫܢܬܐ",
+        reading: "Sūrgāḏā d-shattā",
         scans: [
           archive("ds269.a88s8741981", "archive.org, 1981"),
           archive("ds269.a88s87431982", "1982"),
@@ -2366,30 +2567,40 @@ export const assyrianPresses: Press[] = [
       {
         year: "1958",
         title: "The seven girls",
+        syriac: "ܫܒܥܐ ܢܩܒ̈ܐ",
+        reading: "Shaḇʿā neqḇē",
         info: "By Daniel Thoma. 67 pages.",
         scans: [archive("pj5671.t66s531958")],
       },
       {
         year: "1958",
         title: "The Beehive",
+        syriac: "ܫܢܐ",
+        reading: "Shānā",
         info: "By Giwargis d-Beth Benyamin. Printed again in 1980.",
         scans: [archive("pj5611.s531958")],
       },
       {
         year: "1960",
         title: "A look at life",
+        syriac: "ܚܕܐ ܓܫܩܬܐ ܠܚܝ̈ܐ",
+        reading: "Ḥḏā gāshaqtā l-ḥayyē",
         info: "By Emmanuel Rohan. 91 pages.",
         scans: [archive("khda-gashaqta-li-khayeh-1960")],
       },
       {
         year: "1961",
         title: "History of Mar Yahballaha and Rabban Sauma",
+        syriac: "ܬܫܥܝܬܐ ܕܡܪܝ ܝܗܒܐܠܗܐ ܦܛܪܝܪܟܐ ܘܕܪܒܢ ܨܘܡܐ",
+        reading: "Tashʿīṯā d-Mār Yahbalāhā paṭrīyarkā waḏ-Rabban Ṣawmā",
         info: "The two monks from China, one of whom became patriarch in 1281. Printed at Kirkuk.",
         scans: [archive("bx159.a1t371961")],
       },
       {
         year: "1961",
         title: "Our locked door",
+        syriac: "ܗܘ ܬܪܥܢ ܚܠܝܩܐ",
+        reading: "Haw tarʿan ḥlīqā",
         info: "By Mishael Lazar Isa. 108 pages.",
         scans: [archive("pj5671.i83h391961")],
       },
