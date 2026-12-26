@@ -15,6 +15,86 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "syro-malabar-syriac-printed-books",
+    title: "Syro-Malabar Syriac Printed Books",
+    subtitle: "A list by press and year, with links to scans",
+    date: "2026-12-25",
+    author: "Binu George",
+    description:
+      "A list of the Syriac books printed for the Syro-Malabar Church in Rome, Mannanam, Koonammavu, Verapoly, Puthenpally and Alwaye from 1774 onwards, with links to free scans.",
+    keywords: [
+      "Syro-Malabar",
+      "Syriac books",
+      "East Syriac",
+      "Mannanam",
+      "St. Joseph's Press",
+      "Puthenpally",
+      "Mangalapuzha",
+      "Alwaye",
+      "Koonammavu",
+      "Verapoly",
+      "Mutholy",
+      "Kalappura",
+      "St. Kuriakose Elias Chavara",
+      "Taksa",
+      "Kerala",
+    ],
+    image: "/images/printed-books/syro-malabar.jpg",
+    imageAlt:
+      "Title pages of three Syro-Malabar books: Mannanam 1882, Puthenpally 1906 and Mannanam 1961",
+  },
+  {
+    slug: "assyrian-syriac-printed-books",
+    title: "Assyrian Syriac Printed Books",
+    subtitle: "A list by press and year, with links to scans",
+    date: "2026-12-25",
+    author: "Binu George",
+    description:
+      "A list of the Syriac books printed by and for the Assyrian Church of the East in Urmia, Mosul, Trichur, Baghdad, Tehran, Duhok and the United States from 1829 onwards, with links to free scans.",
+    keywords: [
+      "Assyrian Church of the East",
+      "Syriac books",
+      "East Syriac",
+      "Urmia",
+      "Mar Narsai Press",
+      "Trichur",
+      "Joseph de Kelaita",
+      "Mar Thoma Darmo",
+      "Turgame",
+      "Hudra",
+      "Taksa",
+    ],
+    image: "/images/printed-books/assyrian.jpg",
+    imageAlt:
+      "Title pages of three Assyrian books: Urmia 1890, Mosul 1926 and Baghdad 1968",
+  },
+  {
+    slug: "chaldean-syriac-printed-books",
+    title: "Chaldean Syriac Printed Books",
+    subtitle: "A list by press and year, with links to scans",
+    date: "2026-12-25",
+    author: "Binu George",
+    description:
+      "A list of the Syriac books printed for the Chaldean Church in Rome, Mosul, Urmia, Paris, Leipzig, Chicago, Baghdad and Tbilisi from 1767 onwards, with links to free scans.",
+    keywords: [
+      "Chaldean Church",
+      "Chaldean books",
+      "Syriac books",
+      "East Syriac",
+      "Dominican Press Mosul",
+      "Urmia",
+      "Paul Bedjan",
+      "Thomas Audo",
+      "Breviarium Chaldaicum",
+      "Chaldean missal",
+      "Mosul",
+      "Samuel David",
+    ],
+    image: "/images/printed-books/chaldean.jpg",
+    imageAlt:
+      "Title pages of three Chaldean books: Rome 1865, Mosul 1866 and Mosul 1907",
+  },
+  {
     slug: "mosul-peshitta-digital-edition",
     title: "The Mosul Peshitta: How the Digital Edition Was Made",
     subtitle:

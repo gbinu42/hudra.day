@@ -1,0 +1,99 @@
+/** List of printed Syriac books of the Syro-Malabar Church, by press and year. */
+
+import Link from "next/link";
+import { syroMalabarPresses } from "./printed-books/syroMalabar";
+import {
+  Ext,
+  Heading,
+  PressIndex,
+  PressList,
+  TitlePages,
+} from "./printed-books/PressList";
+
+export default function SyroMalabarPrintedBooks() {
+  return (
+    <>
+      <p>
+        This is a list of the Syriac books printed for the Syro-Malabar Church,
+        from the Ṭaḵsā of 1774 up to our own time. The first were printed in
+        Rome, and most of the others at Mannanam, Puthenpally and Alwaye.
+        Wherever I found a free scan, there is a link to it.
+      </p>
+      <p>
+        The books are arranged by press. The presses are in the order of their
+        first book in this list, and the books of each press go from the oldest
+        to the newest. Books of the{" "}
+        <Link href="/articles/chaldean-syriac-printed-books">
+          Chaldean Church
+        </Link>{" "}
+        are in another list. Those of the Mar Narsai Press in Trichur, which is
+        also in Kerala, are with the{" "}
+        <Link href="/articles/assyrian-syriac-printed-books#mar-narsai">
+          books of the Assyrian Church of the East
+        </Link>
+        .
+      </p>
+
+      <TitlePages
+        src="/images/printed-books/syro-malabar.jpg"
+        alt="Title pages of three Syro-Malabar books: Mannanam 1882, Puthenpally 1906 and Mannanam 1961"
+      >
+        From the left: the Office of the Dead, Mannanam 1882; Fr. Kalappura’s
+        lectionary, Puthenpally 1906; and the Ṭaḵsā of the Rāzā, Mannanam 1961.
+        Scans: Bonn University Library and Beth Mardutho.
+      </TitlePages>
+
+      <PressIndex presses={syroMalabarPresses} />
+
+      <p>
+        A green “Scan” mark means that the whole book can be read online. “CMSI”
+        is the page of the book on the site of the Christian Musicological
+        Society of India, usually with a few sample pages. Where a book has
+        neither a scan nor a catalogue record online, the small line gives the
+        source of the details. Many of the scans on archive.org have only a
+        Syriac title and do not mention Kerala, so they are hard to find by
+        searching. The Syriac names are also given in English letters, as they
+        are pronounced in Malabar. A line under a letter means that it is soft:
+        ḇ is said as v, ṯ as the th of “thin”, and ḵ is close to an h. A line
+        over a vowel makes it long, and a dot is for Ḥēṯ, Ṭēṯ and Ṣāḏē. The
+        names of people and places have their usual spelling.
+      </p>
+
+      <PressList presses={syroMalabarPresses} />
+
+      <Heading id="sources">Sources</Heading>
+      <p>
+        Many of the details are from the title pages of the scans, and from the
+        catalogues of{" "}
+        <Ext href="https://digitale-sammlungen.ulb.uni-bonn.de/">Bonn</Ext>,{" "}
+        <Ext href="https://archive.org/details/bethmardutho">Beth Mardutho</Ext>
+        , Harvard, Princeton, HathiTrust and the French National Library, and
+        from the{" "}
+        <Ext href="https://www.thecmsindia.org/resources/resources-for-researchers">
+          catalogue of the Christian Musicological Society of India
+        </Ext>
+        , <Ext href="https://gpura.org">Granthappura</Ext>, the{" "}
+        <Ext href="https://www.malankaralibrary.com/">Malankara Library</Ext>{" "}
+        and <Ext href="https://www.knanayology.org/">Knanayology</Ext>. For the
+        early books I used Fr. Paul Pallath’s{" "}
+        <Ext href="https://archive.org/details/TheLiturgicalHeritage">
+          book on the liturgical heritage of the Syro-Malabar Church
+        </Ext>{" "}
+        and Fr. Francis Kanichikattil’s{" "}
+        <Ext href="https://chavaralibrary.in/UploadedFiles/Books/Book_PDF_KURIAKOSE%20ELIAS%20CHAVARA%20-%20The%20Wise%20Liturgical%20Reformer12_25_2019_10_54_14_PM.pdf">
+          book on St. Chavara as a liturgical reformer
+        </Ext>
+        . The editions of the burial service are from Fr. Pauly Maniyattu’s{" "}
+        <Ext href="https://zenodo.org/records/4284898">
+          study of the funeral rites
+        </Ext>
+        , and a few books are known to me only from printed copies.
+      </p>
+      <p>
+        There must be many more, in seminary and monastery libraries and in old
+        churches. If you have one that is not in this list, please leave a
+        comment below.
+      </p>
+    </>
+  );
+}

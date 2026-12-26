@@ -16,6 +16,9 @@ import ReshQale from "@/components/articles/ReshQale";
 import EphremBedeRecordings from "@/components/articles/EphremBedeRecordings";
 import EastSyriacMosul from "@/components/articles/EastSyriacMosul";
 import MosulPeshittaEdition from "@/components/articles/MosulPeshittaEdition";
+import ChaldeanPrintedBooks from "@/components/articles/ChaldeanPrintedBooks";
+import AssyrianPrintedBooks from "@/components/articles/AssyrianPrintedBooks";
+import SyroMalabarPrintedBooks from "@/components/articles/SyroMalabarPrintedBooks";
 import { ComponentType } from "react";
 import {
   Breadcrumb,
@@ -33,6 +36,9 @@ const articleContent: Record<string, ComponentType> = {
   "ephrem-bede-recordings": EphremBedeRecordings,
   "east-syriac-mosul": EastSyriacMosul,
   "mosul-peshitta-digital-edition": MosulPeshittaEdition,
+  "chaldean-syriac-printed-books": ChaldeanPrintedBooks,
+  "assyrian-syriac-printed-books": AssyrianPrintedBooks,
+  "syro-malabar-syriac-printed-books": SyroMalabarPrintedBooks,
 };
 
 export const dynamic = "force-static";
