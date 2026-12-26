@@ -17,7 +17,9 @@ export default function ChaldeanPrintedBooks() {
         This is a list of the Syriac books printed for the Chaldean Church, or
         by Chaldean authors and editors, from the Roman missal of 1767 up to our
         own time. It has service books, Bibles, grammars, dictionaries and
-        catechisms. Wherever I found a free scan, there is a link to it.
+        catechisms. One older book is here too, the Codex liturgicus of Assemani
+        (Rome, 1749–50), because it has the first printed text of the baptism
+        service. Wherever I found a free scan, there is a link to it.
       </p>
       <p>
         The books are arranged by press. The presses are in the order of their

@@ -18,8 +18,18 @@ export const chaldeanPresses: Press[] = [
     id: "rome",
     name: "Propaganda Fide and other presses",
     place: "Rome",
-    years: "1767–2002",
+    years: "1749–2002",
     books: [
+      {
+        year: "1749–50",
+        title: "Codex liturgicus ecclesiae universae, volumes I–III",
+        info: "From Joseph Aloysius Assemani’s collection of the services of all the Churches, in Syriac and Latin. It has the first printed text of the baptism service of “the Chaldeans, the Nestorians and the Malabarians”, from Vatican manuscripts: the making of catechumens (volume I, pages 174–201), baptism (II, 211–213) and confirmation (III, 136–145). The Syriac is in West Syriac letters.",
+        scans: [
+          archive("Codexliturgicus1", "archive.org, volume I"),
+          archive("Codexliturgicus2", "II"),
+          archive("Codexliturgicus3", "III"),
+        ],
+      },
       {
         year: "1767",
         title: "Missale Chaldaicum",
@@ -469,9 +479,9 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1907",
         title: "Order of Baptism",
-        syriac: "ܛܟܣܐ ܕܥܡܕܐ",
-        reading: "Ṭaḵsā da-ʿmāḏā",
-        info: "62 pages. (67)",
+        syriac: "ܛܟܣܐ ܕܐܪܙܐ ܕܡܥܡܘܕܝܬܐ ܩܕܝܫܬܐ",
+        reading: "Ṭaḵsā d-rāzā d-maʿmōḏīṯā qaddīshtā",
+        info: "The baptism service, with the anointing after it, in red and black. The two readings are also given in Arabic with Syriac letters, on the last two pages. According to Fr. Paul Pallath, the Chaldean Church still uses this text. 62 pages. (67)",
         scans: [bonn(3058780)],
       },
       {
@@ -494,7 +504,9 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1907",
         title: "Priest’s manual",
-        info: "Mostly blessings and anointings, 93 pages. (70)",
+        syriac: "ܟܬܒܐ ܕܐܝܕ̈ܝܐ ܕܟܗ̈ܢܐ",
+        reading: "Kṯāḇā d-īḏayyā d-ḵāhnē",
+        info: "Absolution in confession, the giving of communion and the anointing of the sick (from page 3), prayers for the dying (20), the coming of women to church forty days after a birth (43), the blessing of water (53), and blessings of sacred vessels, images and a new house (from 59). 93 pages. (70)",
         scans: [bonn(3724159), archive("unset0000anon_g4g0")],
       },
       {
@@ -610,7 +622,8 @@ export const chaldeanPresses: Press[] = [
         title: "Manual of prayers",
         syriac: "ܟܬܒܐ ܕܨܠܘ̈ܬܐ",
         reading: "Kṯāḇā da-ṣlāwāṯā",
-        info: "By Fr. Salomon, in the classical and the modern language. 276 pages. In the papers of the mission it is also called Manuel de piété. The only copy that Coakley found is at Harvard. (5)",
+        info: "By Fr. Salomon, in the classical and the modern language. 276 pages. The French title page has Manuel de prières; in the papers of the mission it is also called Manuel de piété. Coakley found only one copy, at Harvard; the scan is of the copy in the Royal Library of Belgium. (5)",
+        scans: [google("RuhdZ9cIn7kC")],
         other: [
           harvard("990022673330203941"),
           openLibrary(42726201),
@@ -622,7 +635,7 @@ export const chaldeanPresses: Press[] = [
         title: "Ṭaḵsā of the Mysteries and the services of the Church",
         syriac: "ܟܬܒܐ ܕܛܟܣܐ ܕܪ̈ܐܙܐ ܘܬܫܡ̈ܫܬܐ ܕܥܕܬܐ",
         reading: "Kṯāḇā d-ṭaḵsā d-rāzē w-ṯeshmshāṯā d-ʿēttā",
-        info: "The Qurbānā, with baptism, marriage, the anointing of the sick and other services, and the readings. 127 pages. (6)",
+        info: "Baptism (pages 1–21), the readings for the week and the feasts (22–46), the Qurbānā of the Apostles (47–67), penance, the anointing of the sick and marriage (67–93), other services (94–118), prayers for the dying (118–123) and the burial service (124–126). Coakley notes that some of the services are of western origin. 127 pages. (6)",
         scans: [bonn(310760)],
         other: [bnf("36826460d")],
       },
@@ -706,7 +719,7 @@ export const chaldeanPresses: Press[] = [
         title: "Ṭaḵsā of the Qurbānā and of baptism",
         syriac: "ܛܟܣܐ ܕܩܘܕܫܐ ܕܩܘܪܒܢܐ ܘܕܥܡܕܐ",
         reading: "Ṭaḵsā d-qūdāshā d-qurbānā w-da-ʿmāḏā",
-        info: "With a preface in Latin. 75 pages. (17)",
+        info: "With a preface in Latin. 75 pages. Coakley knew it only from another list. The Ṭaḵsā that the Archbishop of Canterbury’s Mission printed at Urmia in the same year has this title too, and its first part has 76 pages, so it may be the same book. (17)",
         source: [sources.coakleyLazarist],
       },
       {
@@ -1483,6 +1496,18 @@ export const chaldeanPresses: Press[] = [
           ),
         ],
         source: [sources.chicago],
+      },
+      {
+        year: "2012",
+        title: "Kahnayta, the rites of the sacraments",
+        info: "Baptism and confirmation, penance, marriage, the anointing of the sick and burial, for trial use in the diocese of San Diego. 176 pages. It is also the second half of Emmanuel (2013), the prayer book edited by Mar Sarhad Jammo and translated with Fr. Andrew Younan, which is in modern Chaldean and English, with Arabic in some parts.",
+        other: [
+          {
+            label: "Scribd",
+            href: "https://www.scribd.com/document/934891099/kahnayta-sacraments",
+          },
+          google("L2pIngEACAAJ", "Google Books record, Emmanuel"),
+        ],
       },
       {
         year: "2014",

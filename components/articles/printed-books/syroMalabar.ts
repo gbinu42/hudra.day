@@ -54,7 +54,7 @@ export const syroMalabarPresses: Press[] = [
         year: "1845",
         title:
           "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum, second edition",
-        info: "The ritual of 1775, enlarged “according to the custom of the Church of Malabar”. It was printed again at Puthenpally in 1914 and at Alwaye in 1946, 1956 and 1965, and it was in use until the Malayalam texts of 1968. About 210 pages.",
+        info: "The ritual of 1775, enlarged “according to the custom of the Church of Malabar”. It was printed again at Puthenpally in 1914 and at Alwaye in 1946, 1956 and 1965, and it was in use until the Malayalam texts of 1968. There is no confirmation in it, because only the bishops gave it, and they used the Latin Pontifical, according to Fr. Pallath. About 210 pages.",
         scans: [
           google("LOOT6YF7xAIC"),
           google("dQpeAAAAcAAJ", "second copy"),
@@ -667,7 +667,7 @@ export const syroMalabarPresses: Press[] = [
         title: "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum",
         syriac: "ܛܟܣܐ ܟܠܕܝܐ ܕܬܫܡܫܬܐ ܕܐܪ̈ܙܐ",
         reading: "Ṭaḵsā kaldāyā d-ṯeshmeshtā d-rāzē",
-        info: "Printed again by Fr. George Puthenpura, 160 pages. The Malayalam texts replaced it three years later.",
+        info: "Printed again by Fr. George Puthenpura. Baptism of a boy, of a girl and of several children (pages 9–57), marriage (58), penance (66), the anointing of the sick (72), the penitential psalms and the litany of the saints (81), prayers for the dying (104) and blessings (from 146). The communion of the sick is added at the end. 160 pages. The Malayalam texts replaced it three years later.",
         scans: [archive("ordochaldaicusmi0000anon")],
       },
       {

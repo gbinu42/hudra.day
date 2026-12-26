@@ -757,17 +757,21 @@ export const assyrianPresses: Press[] = [
       {
         year: "1890–92",
         title: "Ṭaḵsā: Liturgia Sanctorum Apostolorum Adaei et Maris",
-        syriac: "ܛܟܣܐ ܕܩܘܕܫ̈ܐ",
-        reading: "Ṭaḵsā d-qūdāshē",
-        info: "The Qurbānā with its three anaphoras, and the order of baptism. 170 pages, in two parts, from a manuscript of Alqosh of about 1500. The words of institution were put in, and the second and third anaphoras were printed without the names of Mar Theodore and Mar Nestorius. 2,000 copies. (12)",
+        syriac: "ܛܟܣܐ ܕܩܘܕܫ̈ܐ ܕܩܘܪܒܢܐ ܘܕܥܡܕܐ",
+        reading: "Ṭaḵsā d-qūdāshē d-qurbānā w-da-ʿmāḏā",
+        info: "The Qurbānā with its three anaphoras (pages 1–54) and baptism (55–76). The second part has the prayers of the priests (77–104), the preparation of the bread and the chalice (105–110), absolution (111–113), the renewal of the holy leaven (114–118), the consecration of the altar without oil (119–133) and with oil (134–150), the blessings at the door of the sanctuary (151–164) and the canons of the altar (165–170). The text is from a manuscript of Alqosh of about 1500. The words of institution were put in, and the second and third anaphoras were printed without the names of Mar Theodore and Mar Nestorius. 2,000 copies. (12)",
         scans: [
           bonn(189937),
-          archive("liturgiasanctoru0000anon"),
+          archive(
+            "liturgiasanctoru0000anon",
+            "archive.org, with the English translation",
+          ),
           archive(
             "takhsa-de-qudasha-de-qurbana-o-de-emada-li-mar-adai-o-mar-mari-shlikha-tuwana",
             "archive.org, second copy",
           ),
         ],
+        other: [archive("LiturgyAdai", "English translation, 1893")],
       },
       {
         year: "1891",
@@ -1542,7 +1546,7 @@ export const assyrianPresses: Press[] = [
         year: "1928",
         title: "Ṭaḵsā d-Ḵāhnē",
         syriac: "ܛܟܣܐ ܕܟܗ̈ܢܐ",
-        info: "The priest’s book of services, 485 pages. The scan is of the reprint of 2002. The diocese of Australia also has it on its library page.",
+        info: "The priest’s book of services: the Qurbānā with its three anaphoras (from page 1), baptism (107–160), absolution (172), the renewal of the holy leaven (180), various prayers (192), the diptychs (235), the blessings at the door of the sanctuary (250), the prayers of the priests (from 293) and the consecration of the altar with oil (362), without oil (416) and of a new altar (427). 485 pages. The scan is of the reprint of 2002. The diocese of Australia also has it on its library page.",
         scans: [
           archive("20230927_20230927_0322", "archive.org, 2002"),
           {
@@ -1597,13 +1601,13 @@ export const assyrianPresses: Press[] = [
   },
   {
     id: "mar-narsai",
-    name: "Mar Narsai Press",
+    name: "Mar Narsai Press and others",
     place: "Trichur",
     years: "1926–2003",
     about: [
       "This is the press of the Church of the East in Kerala. The metropolitan Mar Abimalek Timotheus brought the deacon Joseph de Kelaita to Trichur in 1919, and for two years Kelaita prepared types there, which he then took to Mosul for a press of his own. Mar Timotheus had another set made, and the Mar Narsai Press was opened in 1926 beside the church of Marth Mariyam. The deacon Benjamin Geevarghese of Ashitha, who had been a student of Kelaita, helped with the printing from 1929 to 1933, and Isaac Simon of Mosul also worked for the metropolitan. These details are from the thesis of Mar Aprem on the history of the Assyrian Church of the East (Mahatma Gandhi University, Kottayam, 2000).",
       "Mar Thoma Darmo came to Trichur as metropolitan in 1952, and in his years there the press printed many Syriac texts, including the Ḥuḏrā in three volumes. His biography by Mar Aprem (Trichur, 1974) has a list of them. Mar Aprem has also written on the history of the press in the Bulletin of the John Rylands Library, volume 78 (1996).",
-      "After 1964 the community in Trichur was divided, and the press remained with the part that was under Mar Aprem from 1968. The two parts came together again in 1995.",
+      "After 1964 the community in Trichur was divided, and the press remained with the part that was under Mar Aprem from 1968. The two parts came together again in 1995. The book of 1984 in this list is from the other part and from another press.",
     ],
     books: [
       {
@@ -1861,6 +1865,17 @@ export const assyrianPresses: Press[] = [
         scans: [archive("20230927_20230927_0310")],
       },
       {
+        year: "1967",
+        title: "The Liturgy of the Holy Apostles Adai and Mari, in English",
+        info: "With the liturgies of Mar Theodore and Mar Nestorius and the order of baptism (pages 117–173), translated by K. A. Paul and George Mooken, who later became Mar Aprem. 217 pages.",
+        other: [
+          {
+            label: "syri.ac",
+            href: "https://syri.ac/bibliography/1503816437",
+          },
+        ],
+      },
+      {
         year: "1975",
         title: "The truth of the history of the Assyrians",
         info: "By Khizaqya Babana. 154 pages.",
@@ -1879,6 +1894,12 @@ export const assyrianPresses: Press[] = [
         reading: "Egrāṯā d-Mār Ṭīmāṯēʾōs",
         info: "The printing was begun under Mar Thoma Darmo in 1968.",
         scans: [archive("lettersofpatriar0000mart")],
+      },
+      {
+        year: "1984",
+        title: "Thaksa Prarthanakal, part IV",
+        info: "Translated into Malayalam by Corepiscopa Raphael Vattakuzhi, with a foreword by Mar Timotheus. It has services for the feasts (pages 1–62), the consecration of the altar (101–163), prayers and blessings (173–188) and the ordinations (191–256). Printed at the Mar Oudheesho Press, Trichur, 400 copies.",
+        source: [sources.printedCopy],
       },
       {
         year: "1993",
@@ -2789,11 +2810,11 @@ export const assyrianPresses: Press[] = [
   },
   {
     id: "ancient-church",
-    name: "Press of the Ancient Church of the East",
-    place: "Hassake, Syria",
-    years: "2003",
+    name: "Ancient Church of the East",
+    place: "Hassake and Sydney",
+    years: "2003–2009",
     about: [
-      "The Ancient Church of the East has been separate from the Assyrian Church of the East since the 1960s. This is the only book from a press of its own that I have found.",
+      "The Ancient Church of the East has been separate from the Assyrian Church of the East since the 1960s. I have found only these two books of its own.",
     ],
     books: [
       {
@@ -2802,6 +2823,18 @@ export const assyrianPresses: Press[] = [
         syriac: "ܛܟܣܐ ܕܐܪ̈ܙܐ",
         info: "Edited by Yaqub Daniel, metropolitan of Syria, in the time of the patriarch Mar Addai II. Printed at Tel Hormizd.",
         scans: [archive("unset0000unse_z0j0")],
+      },
+      {
+        year: "2009",
+        title: "Order of Holy Baptism",
+        syriac: "ܛܟܣܐ ܕܥܡܕܐ ܩܕܝܫܐ",
+        reading: "Ṭaḵsā da-ʿmāḏā qaddīshā",
+        info: "“According to the order of the Ancient Church of the East”, as the title page says. Sydney, newly set in type, 51 pages or more.",
+        other: [
+          cmsi(
+            "no-300-to-251/paurasthya-sahbayude-mammodisa-kramam-puthiya-suriyaniyil",
+          ),
+        ],
       },
     ],
   },
