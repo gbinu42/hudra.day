@@ -231,5 +231,33 @@ export const sources = {
     label: "Kerala Gazette (1956)",
     href: "https://archive.org/details/gazette.kerala.archive.1956.1956JUN19EO",
   },
+  podipara: {
+    label: "Fr. Placid Podipara, Nammude Reeth (1943)",
+    href: "https://gpura.org/items/1997-nammude-reeth-placid-podipara/",
+  },
+  korolevskij: {
+    label: "Cyril Korolevskij, report of about 1933, in Fr. Pallath (2012)",
+    href: "https://archive.org/details/RomanPontificalIntoSyriac",
+  },
+  vellian: {
+    label: "Fr. Jacob Vellian (1967)",
+    href: "https://gpura.org/items/1967-syro-malabar-aradhanakramam-dr-velliyan/",
+  },
+  carmelite1956: {
+    label: "Carmelite bibliography (1956)",
+    href: "https://archive.org/details/abct_1956_1",
+  },
+  nuc: {
+    label: "National Union Catalog",
+    href: "https://archive.org/details/nationalunioncat0012unse_i6h6",
+  },
+  madras: {
+    label: "University of Madras, calendar for 1937–38",
+    href: "https://archive.org/details/in.ernet.dli.2015.97496",
+  },
+  travancore: {
+    label: "University of Travancore, calendar for 1942–43",
+    href: "https://archive.org/details/in.ernet.dli.2015.97825",
+  },
   printedCopy: { label: "a printed copy" },
 } satisfies Record<string, BookSource>;

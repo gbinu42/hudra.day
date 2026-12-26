@@ -99,6 +99,14 @@ export default function SyroMalabarPrintedBooks() {
         <Ext href="https://en.everybodywiki.com/Malpan_Andrew_Kapalura">
           list of Fr. Kalappura’s books
         </Ext>
+        . Others are named by Fr. Placid Podipara in{" "}
+        <Ext href="https://gpura.org/items/1997-nammude-reeth-placid-podipara/">
+          Nammude Reeth
+        </Ext>{" "}
+        and by Cyril Korolevskij in a{" "}
+        <Ext href="https://archive.org/details/RomanPontificalIntoSyriac">
+          report to Rome of about 1933
+        </Ext>
         . I have not seen these books. The editions of the burial service are
         from Fr. Pauly Maniyattu’s{" "}
         <Ext href="https://zenodo.org/records/4284898">
