@@ -113,6 +113,10 @@ export const sources = {
     label: "J. F. Coakley",
     href: "https://www.academia.edu/26284620",
   },
+  malick: {
+    label: "David G. Malick",
+    href: "https://www.academia.edu/1575824/The_American_Mission_Press_A_Preliminary_Bibliography",
+  },
   coakleyTaylor: { label: "J. F. Coakley and D. G. K. Taylor" },
   chicago: {
     label: "Ashurbanipal Library, Chicago",
@@ -154,6 +158,10 @@ export const sources = {
   coakleyLazarist: {
     label: "J. F. Coakley",
     href: "https://archive.org/details/ocp-62-1996-fasc.-i/OCP-79.1%20%282013%29/",
+  },
+  marApremPress: {
+    label: "Mar Aprem, Mar Narsai Press (1996)",
+    href: "https://www.manchesterhive.com/view/journals/bjrl/78/3/article-p171.xml",
   },
   marApremThesis: {
     label: "Mar Aprem, The History of the Assyrian Church of the East (2000)",

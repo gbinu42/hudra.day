@@ -73,22 +73,30 @@ export default function AssyrianPrintedBooks() {
         catalogues of{" "}
         <Ext href="https://digitale-sammlungen.ulb.uni-bonn.de/">Bonn</Ext>,{" "}
         <Ext href="https://archive.org/details/bethmardutho">Beth Mardutho</Ext>
-        , Harvard and Princeton. For the American press at Urmia I used mostly
-        the records of <Ext href="https://openlibrary.org/">Open Library</Ext>,
-        which come from Harvard and the Library of Congress, and those of{" "}
+        , Harvard and Princeton. The section on the American press at Urmia
+        follows David G. Malick’s{" "}
+        <Ext href="https://www.academia.edu/1575824/The_American_Mission_Press_A_Preliminary_Bibliography">
+          The American Mission Press: A Preliminary Bibliography
+        </Ext>{" "}
+        (2008), with the records of Harvard,{" "}
+        <Ext href="https://openlibrary.org/">Open Library</Ext> and{" "}
         <Ext href="https://www.hathitrust.org/">HathiTrust</Ext>. The Canterbury
         section follows J. F. Coakley’s{" "}
         <Ext href="https://www.academia.edu/26284620">
           bibliography of the Archbishop of Canterbury’s Mission Press
         </Ext>
-        , and for Trichur I used the list in Mar Aprem’s{" "}
-        <em>Mar Thoma Darmo: A Biography</em> (Trichur, 1974). English titles
-        are mine where the book has only a Syriac one. The Syriac names are also
-        given in English letters, as they are pronounced. A line with a
-        consonant means that it is soft: ḇ is said as w, ṯ as the th of “thin”,
-        ḏ as the th of “this”, ḵ as the ch of “loch”, and ḡ is a soft g. A line
-        over a vowel makes it long, and a dot is for Ḥēṯ, Ṭēṯ and Ṣāḏē. The
-        names of people and places have their usual spelling.
+        , and for Trichur I used the lists in Mar Aprem’s{" "}
+        <em>Mar Thoma Darmo: A Biography</em> (Trichur, 1974) and in his{" "}
+        <Ext href="https://www.manchesterhive.com/view/journals/bjrl/78/3/article-p171.xml">
+          article on the Mar Narsai Press
+        </Ext>{" "}
+        (1996). English titles are mine where the book has only a Syriac one.
+        The Syriac names are also given in English letters, as they are
+        pronounced. A line with a consonant means that it is soft: ḇ is said as
+        w, ṯ as the th of “thin”, ḏ as the th of “this”, ḵ as the ch of “loch”,
+        and ḡ is a soft g. A line over a vowel makes it long, and a dot is for
+        Ḥēṯ, Ṭēṯ and Ṣāḏē. The names of people and places have their usual
+        spelling.
       </p>
       <p>
         Many of the later books are known to me from the catalogue of the{" "}

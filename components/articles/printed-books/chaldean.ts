@@ -334,6 +334,7 @@ export const chaldeanPresses: Press[] = [
         info: "Vernacular, 390 pages. The book names David the Blind of Nuhadra and David Barezanaya as the poets, but Coakley and Taylor think that many of the songs are by the Dominican Jacques Rhétoré. There is also a reprint of 1954. (44)",
         scans: [
           google("1-JEfyH0I9gC"),
+          hathi("100383844"),
           archive("recueildechantsr0000chez", "archive.org, 1954"),
         ],
       },
@@ -341,7 +342,11 @@ export const chaldeanPresses: Press[] = [
         year: "1896",
         title: "Fables",
         info: "Vernacular, under the name of David the Blind, but probably also by Rhétoré. 143 pages. (45)",
-        scans: [google("byIYAAAAYAAJ"), google("W7LC3efod8AC", "second copy")],
+        scans: [
+          google("byIYAAAAYAAJ"),
+          google("W7LC3efod8AC", "second copy"),
+          hathi("008693573"),
+        ],
       },
       {
         year: "1896–98",
@@ -988,7 +993,11 @@ export const chaldeanPresses: Press[] = [
         year: "1885",
         title: "Imitatio Christi",
         info: "Translated from Latin into the dialect of Urmia. 254 pages.",
-        scans: [google("fN9LAAAAYAAJ"), google("p68pAAAAYAAJ", "second copy")],
+        scans: [
+          google("fN9LAAAAYAAJ"),
+          google("p68pAAAAYAAJ", "second copy"),
+          hathi("100520554"),
+        ],
       },
       {
         year: "1886",
@@ -1309,8 +1318,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1928",
         title: "Church hymns",
-        syriac: "ܙܡܝܪ̈ܬܐ ܕܥܕܬܐ",
-        reading: "Zmīrāṯā d-ʿēttā",
+        syriac: "ܙܡܪ̈ܝܬܐ ܕܥܕܬܐ",
+        reading: "Zmāryāṯē d-ʿēttā",
         info: "Translated from the old language into the modern one. 116 pages.",
         scans: [archive("bv510.s9d381928")],
       },
@@ -1553,7 +1562,7 @@ export const chaldeanPresses: Press[] = [
       {
         year: "2012",
         title: "Kahnayta, the rites of the sacraments",
-        info: "Baptism and confirmation, penance, marriage, the anointing of the sick and burial, for trial use in the diocese of San Diego. 176 pages. It is also the second half of Emmanuel (2013), the prayer book edited by Mar Sarhad Jammo and translated with Fr. Andrew Younan, which is in modern Chaldean and English, with Arabic in some parts.",
+        info: "“Chaldean Rite Sacramental”, in classical Syriac with English and Arabic translations, for trial use in the diocese of St. Peter the Apostle, San Diego. It has baptism with confirmation (from page 1), absolution (39, and for one person 57), betrothal (59), marriage (63), the anointing of the sick (105) and burial (109). 176 pages. It is also the second half of Emmanuel (2013), the prayer book edited by Mar Sarhad Jammo and translated with Fr. Andrew Younan.",
         other: [
           {
             label: "Scribd",
