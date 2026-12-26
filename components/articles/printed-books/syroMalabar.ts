@@ -831,6 +831,12 @@ export const syroMalabarPresses: Press[] = [
         info: "The evening prayer in Syriac.",
         scans: [malankara("ramsha-shushroosha-ramsa-prayers-in-syriac")],
       },
+      {
+        year: "Undated",
+        title: "Ṭaḵsā d-Mawmyānūṯā",
+        syriac: "ܛܟܣܐ ܕܡܘܡܝܢܘܬܐ",
+        info: "The order of exorcism, in Syriac. Boys Town Press, Palai.",
+      },
     ],
   },
 ];
