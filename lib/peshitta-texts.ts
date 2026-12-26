@@ -21,6 +21,21 @@ export const TEXTS = {
     detail: "Gospel of Mark",
     lang: "ml",
   },
+  f: {
+    title: "Fr. Charles (1940)",
+    detail: "Psalms, as printed at Mannanam",
+    lang: "ml",
+  },
+  t: {
+    title: "Mannanam translators (1942-1950)",
+    detail: "Joshua, Obadiah, Jonah, Nahum, Habakkuk, Malachi",
+    lang: "ml",
+  },
+  v: {
+    title: "Mani Kathanar, in verse (1921)",
+    detail: "About 200 proverbs, each as a short poem",
+    lang: "ml",
+  },
   u: { title: "Fr. Uppani (1997)", detail: "The whole Bible", lang: "ml" },
   l: {
     title: "Lamsa (1957)",
@@ -58,7 +73,7 @@ export const TEXTS = {
 export type Column = keyof typeof TEXTS;
 
 /** In the order in which they stand below a verse */
-export const MALAYALAM_TEXTS = ["a", "m", "k", "u"] as const;
+export const MALAYALAM_TEXTS = ["a", "m", "k", "f", "t", "v", "u"] as const;
 export const ENGLISH_TEXTS = ["l", "d", "e", "n", "o", "c", "y"] as const;
 
 /** A translation the reader can show or hide */

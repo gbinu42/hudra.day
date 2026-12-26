@@ -30,6 +30,13 @@ const ENGLISH_CREDITS: Record<(typeof ENGLISH_TEXTS)[number], string> = {
   y: "Paul D. Younan, Peshitta Aramaic/English Interlinear New Testament, 2000",
 };
 
+/** The Malayalam translations of single books of the Old Testament, printed at Mannanam */
+const MANNANAM_CREDITS = {
+  f: "Fr. Charles T.O.C.D., 3rd edition, Mannanam, 1940",
+  t: "the translators of the T.O.C.D., Mannanam",
+  v: "Mani Kathanar (Fr. Emmanuel Andumalil T.O.C.D.), poems on selected proverbs, 1921",
+} as const;
+
 type Props = { params: Promise<{ book: string; chapter: string }> };
 
 export const dynamic = "force-static";
@@ -76,6 +83,7 @@ export default async function PeshittaChapterPage({ params }: Props) {
   const old = isOldTestament(slug);
   const has = (c: Column) => rows.some((r) => r[c]);
   const english = ENGLISH_TEXTS.filter(has);
+  const mannanam = (["f", "t", "v"] as const).filter(has);
   // volume 1 of the Mosul edition ends with Esther, volume 2 begins with Job
   const books = peshittaBooks.map((b) => b.slug);
   const year = !old
@@ -110,13 +118,17 @@ export default async function PeshittaChapterPage({ params }: Props) {
           ", and the same in modern Malayalam"}
         {slug === "mark" &&
           "; Malpan Koonammakkal Thoma Kathanar, Beth Aprem Nazrani Dayra, Kuravilangad, 2017"}
+        {mannanam.map(
+          (c) =>
+            `${MANNANAM_CREDITS[c]}${c === "t" ? `, ${slug === "joshua" ? 1942 : 1950}` : ""}; `,
+        )}
         {!old && "; "}Fr. Mathew Uppani CMI, Deepika Book House, Kottayam, 1997.{" "}
         {english.length > 0 &&
           `English: ${english.map((c) => ENGLISH_CREDITS[c]).join("; ")}. `}
         {has("r") &&
           "Malabar reading: the Syriac in Malayalam and Latin letters as it is read in the Malabar tradition, proofread by hand. "}
         {old
-          ? "Syriac transcribed by Claude Opus 5.6, Malayalam by Claude Opus 5.5; not yet proofread by hand."
+          ? `Syriac transcribed by Claude Opus 5.6, Malayalam by Claude Opus ${mannanam.length > 0 ? "5.6 (Mannanam) and 5.5 (Uppani)" : "5.5"}; not yet proofread by hand.`
           : "Transcribed by Claude Opus 5.5; manual proofreading is still going on."}
       </p>
     </main>

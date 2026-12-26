@@ -83,6 +83,72 @@ export default function PeshittaPage() {
           </li>
           <li>
             <strong className="font-medium text-foreground">
+              Fr. Charles (1940).
+            </strong>{" "}
+            The Psalms, <span lang="ml">ദാവീദിൻറെ സങ്കീൎത്തനങ്ങൾ</span>, translated
+            from the Peshitta by Fr. Charles T.O.C.D. and printed at Mannanam.
+            This is the third edition, from the{" "}
+            <a
+              href="https://gpura.org/items/1940-davidinte-samgeerthanangal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={link}
+            >
+              scan at Granthappura
+            </a>
+            . The words in round brackets are the translator&apos;s own. In
+            Psalm 14:3 he added some lines from the Latin Bible, and these are
+            left out here. A few leaves are torn, and the words lost there are
+            marked with […].
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Mannanam translators (1942-1950).
+            </strong>{" "}
+            A group of Syriac Carmelites (T.O.C.D.) began to publish the Old
+            Testament from the Peshitta with a commentary. Given here are{" "}
+            <a
+              href="https://gpura.org/items/1942-visudha-grandham-pazhaya-niyamam-eshobarnon"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={link}
+            >
+              Joshua
+            </a>{" "}
+            (1942) and, from the volume of{" "}
+            <a
+              href="https://gpura.org/items/1950-vishudhagrandham-pazhaya-niyamam-pravachakanmar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={link}
+            >
+              Prophets
+            </a>{" "}
+            (1950), Obadiah, Jonah, Nahum, Habakkuk and Malachi. In Joshua, the
+            words between the marks « » are not in the Syriac; the translators
+            added them and marked them so. The commentary is not included.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Mani Kathanar, in verse (1921).
+            </strong>{" "}
+            Mani Kathanar put about 300{" "}
+            <a
+              href="https://gpura.org/items/1921-proverbs-of-solomon-mani-kathanar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={link}
+            >
+              proverbs of Solomon
+            </a>{" "}
+            into short Malayalam poems. Where the Peshitta and the Latin Vulgate
+            differ, he followed sometimes the one and sometimes the other, and
+            often marked which. Only the poems that agree with the Peshitta are
+            given here, about 200 of them. They are free poems and not a
+            translation word for word.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
               Fr. Uppani (1997).
             </strong>{" "}
             Fr. Mathew Uppani CMI translated the whole Bible from the Peshitta,
@@ -191,8 +257,9 @@ export default function PeshittaPage() {
         <h3 className="pt-2 text-lg text-foreground">The transcription</h3>
         <p>
           The Syriac and the Malayalam were transcribed from scans of the books
-          with Claude: the Old Testament in Syriac by Opus 5.6, the New
-          Testament and the Malayalam translations by Opus 5.5. The
+          with Claude: the Old Testament in Syriac, and the Malayalam Psalms,
+          Proverbs, Joshua and Prophets printed at Mannanam, by Opus 5.6, the
+          New Testament and the other Malayalam translations by Opus 5.5. The
           transcription is followed by manual proofreading. It is still going on
           in the New Testament, and has not begun in the Old Testament. If you
           find a mistake, select the words, or tap the number of the verse, and

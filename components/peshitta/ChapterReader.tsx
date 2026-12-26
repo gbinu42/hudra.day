@@ -578,13 +578,20 @@ export default function ChapterReader({
           {to > from && `-${formatNumber(to, column === "s" ? "syr" : "en")}`}
           {column === "s" ? ":" : "."}
         </button>
-        {column === "s"
-          ? syriacText(text)
-          : column === "r"
-            ? malabarText(text, adapt)
-            : adapt
-              ? adapt(text)
-              : text}
+        {column === "s" ? (
+          syriacText(text)
+        ) : column === "r" ? (
+          malabarText(text, adapt)
+        ) : column === "v" ? (
+          // a poem keeps its lines, all beginning at the same place beside the number
+          <span className="inline-block whitespace-pre-line align-top">
+            {adapt ? adapt(text) : text}
+          </span>
+        ) : adapt ? (
+          adapt(text)
+        ) : (
+          text
+        )}
       </p>
     ));
   };

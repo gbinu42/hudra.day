@@ -132,7 +132,7 @@ const NOTO_SERIF: ReaderFont = {
 
 /**
  * One list for all the Malayalam translations, chosen once for all of them.
- * Mani Kathanar (1940) has the dot reph: each font with it, as printed, and dotless, named with ർ.
+ * Mani Kathanar (1940) and the other old prints of Mannanam have the dot reph: each font with it, as printed, and dotless, named with ർ.
  * Short names, so that the menu stays narrow
  */
 const TRANSLATION: ReaderFont[] = [...MALAYALAM, NOTO_SERIF].flatMap((f) => {
@@ -171,6 +171,9 @@ export const readerFonts: Record<Column, ReaderFont[]> = {
   a: TRANSLATION,
   m: TRANSLATION,
   k: TRANSLATION,
+  f: TRANSLATION,
+  t: TRANSLATION,
+  v: TRANSLATION,
   u: TRANSLATION,
   r: TRANSLATION,
   l: ENGLISH,
@@ -188,6 +191,9 @@ export const DEFAULT_FONTS: Record<Column, string> = {
   a: "rachana",
   m: "noto",
   k: "noto",
+  f: "rachana",
+  t: "rachana",
+  v: "rachana",
   u: "noto-serif",
   r: "noto",
   l: "serif",

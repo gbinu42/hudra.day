@@ -9,6 +9,9 @@ Sources (next to this repository, not part of it):
   claude/mani-kathanar-modern The same in modern Malayalam, the four Gospels only
   claude/nasrani-mark         Fr. Thomas Koonammakkal, Gospel of Mark, Kuravilangad 2017
   claude/uppani-peshitta      Fr. Mathew Uppani CMI, the whole Bible from the Syriac, Deepika Book House, Kottayam
+  claude/mannanam-old-testament  books of the Old Testament from the Peshitta, printed at Mannanam (OLD_MALAYALAM): Fr. Charles T.O.C.D., Psalms, 1940; the translators
+                              of the T.O.C.D., Joshua, 1942, and Obadiah, Jonah, Nahum, Habakkuk and Malachi, 1950; Mani Kathanar, proverbs in verse, 1921
+                              (only those that follow the Peshitta and not the Vulgate)
   claude/learn-east-syriac    the Malabar reading of the Syriac (Malayalam and Latin letters), for the chapters in READINGS, proofread
   claude/english-peshitta     English translations of the Peshitta (ENGLISH), with the verse numbers of the Mosul print: Lamsa, the whole Bible (used by permission);
                               Murdock and Etheridge, New Testament; Norton, letters of Paul, James, 1 Peter, 1 John; Oliver, Psalms; Charles, Letter of Baruch
@@ -17,7 +20,8 @@ Sources (next to this repository, not part of it):
 One line of a file is one row of the page: {"s": [...], "a": [...], ...}, the letters as in lib/peshitta-texts.ts, each a list of [first verse, last verse, text].
 In "r" (the Malabar reading) the text is the Malayalam reading, a line break, and the Latin reading.
 Verses stand in one row when a translation joins them in one paragraph.
-In the Old Testament there are only "s", "u" and "l", with "o" in the Psalms and "c" in the Letter of Baruch. A verse that the Mosul print lacks is a row without "s". A row may have "h", what the Mosul print has above the verse: the title of a psalm, a stanza letter.
+In the Old Testament there are only "s", "u" and "l", with "f" and "o" in the Psalms, "v" in the Proverbs, "t" in Joshua and five of the prophets, and "c" in the Letter of Baruch.
+In "v" the text is one poem of four lines or more, with an empty line between them. A verse that the Mosul print lacks is a row without "s". A row may have "h", what the Mosul print has above the verse: the title of a psalm, a stanza letter.
 Uppani's verses carry the numbers of the Mosul print there, also where his own differ (RENUMBER).
 """
 
@@ -46,6 +50,7 @@ MISPRINTS = {("matthew", 1, 1): ("പുത്രാനയ", "പുത്രന
 TORN = {("john", 20): [11, 11, "[…]"]}      # lost with the foot of the leaf
 ONE = {"Philemon", "2 John", "3 John", "Jude"}
 ENGLISH = dict(l="lamsa", d="murdock", e="etheridge", n="norton", o="oliver", c="charles", y="younan")
+OLD_MALAYALAM = dict(f=["psalms"], t=["joshua", "obadiah", "jonah", "nahum", "habakkuk", "malachi"], v=["proverbs"])
 READINGS = {"matthew": range(1, 11)}       # chapters of the Malabar reading that the user has proofread
 
 
@@ -343,6 +348,16 @@ json.dump({k: build(range(a, b + 1), len(LAST.get(k, [0, 0])) == 1) for k, (_, a
     return out
 
 
+def mannanam():
+    """{(slug, chapter): {letter: [[verse, verse, text]]}} of the books printed at Mannanam, with the verse numbers of the Mosul print"""
+    code = "import json, sys; from mannanam.book import verses; json.dump({b: verses(b) for b in sys.argv[1:]}, sys.stdout)"
+    d = WORK / "mannanam-old-testament"
+    books = [b for L in OLD_MALAYALAM.values() for b in L]
+    raw = json.loads(subprocess.run([d / ".venv/bin/python", "-c", code, *books], cwd=d, capture_output=True, text=True, check=True).stdout)
+    digits = str.maketrans("൦൧൨൩൪൫൬൭൮൯", "0123456789")
+    return {(b, int(n)): {k: [[a, z, t.translate(digits)] for a, z, t in L]} for k, B in OLD_MALAYALAM.items() for b in B for n, L in raw[b].items()}
+
+
 def modern():
     """{(book, chapter): [[verse, verse, text]]} of the modernised Mani Kathanar"""
     out = {}
@@ -397,7 +412,7 @@ def write(slug, chapters):
     return len(body.encode()), sum(len(gzip.compress(json.dumps(c, ensure_ascii=False).encode())) for c in chapters)
 
 
-def old_testament(U, E):
+def old_testament(U, E, N):
     total = Counter()
     for book, L in leaves().items():
         slug, (S, H) = OLD[book], old(book, L)
@@ -410,7 +425,14 @@ def old_testament(U, E):
                 print(f"{slug} {n}, u: out of order", have)
             if lack := sorted({v for v, *_ in s} - set(have)):
                 print(f"{slug} {n}: not in u {lack}")
-            chapters.append(rows(dict(s=s, u=u) | E.get((slug, n), {}), {v: h.strip() for (c, v), h in H.items() if c == n}))
+            mannanam_books = N.get((slug, n), {})
+            for k, verses in mannanam_books.items():
+                have = [v for a, b, _ in verses for v in range(a, b + 1)]
+                if have != sorted(set(have)):
+                    print(f"{slug} {n}, {k}: out of order", have)
+                if k != "v" and (lack := sorted({v for v, *_ in s} ^ set(have))):
+                    print(f"{slug} {n}: only in the Syriac or only in {k} {lack}")
+            chapters.append(rows(dict(s=s, u=u) | mannanam_books | E.get((slug, n), {}), {v: h.strip() for (c, v), h in H.items() if c == n}))
             total.update(verses=len(s), s=sum(len(t.encode()) for *_, t in s), u=sum(len(t.encode()) for *_, t in u))
         size, packed = write(slug, chapters)
         total.update(chapters=len(chapters), files=size, gzip=packed)
@@ -419,9 +441,9 @@ def old_testament(U, E):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    A, M, K, U, R, E, size = andumalil(), modern(), koonammakkal(), uppani(), readings(), english(), Counter()
+    A, M, K, U, N, R, E, size = andumalil(), modern(), koonammakkal(), uppani(), mannanam(), readings(), english(), Counter()
     every, packed = 0, 0
-    old_testament(U, E)
+    old_testament(U, E, N)
     new = [b for b in proof.BOOKS if proof.VOL[b] == "3"]        # volumes 1 and 2 are the Old Testament
     for book, slug in zip(new, A, strict=True):
         S, chapters = syriac(book), []

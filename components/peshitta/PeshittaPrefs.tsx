@@ -58,6 +58,9 @@ const DEFAULT_SHOWN: Record<Translation, boolean> = {
   a: true,
   m: true,
   k: true,
+  f: true,
+  t: true,
+  v: true,
   u: true,
   // one English translation at a time, until more are chosen
   l: true,
@@ -123,6 +126,14 @@ export function PeshittaPrefsProvider({
         sizes: { ...DEFAULT_SIZES, ...saved.sizes },
         fonts: { ...DEFAULT_FONTS, ...saved.fonts },
       };
+      // the old prints of the Old Testament came later: they take the font and the size chosen for the other Malayalam texts
+      const chosenFont = (["a", "m", "k", "u"] as const).some(
+        (c) => next.fonts[c] !== DEFAULT_FONTS[c],
+      );
+      for (const c of ["f", "t", "v"] as const) {
+        if (chosenFont && !saved.fonts?.[c]) next.fonts[c] = next.fonts.a;
+        if (saved.sizes?.[c] === undefined) next.sizes[c] = next.sizes.a;
+      }
       // every change stored all the fonts, so the dotless Rachana of version 2 was stored where nobody chose it
       if (saved.version === 2 && next.fonts.a === "rachana-dotless")
         next.fonts.a = DEFAULT_FONTS.a;
