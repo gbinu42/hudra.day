@@ -38,7 +38,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <NavigationMenu className="hidden md:flex">
+        <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuLink
@@ -116,7 +116,7 @@ export default function Navbar() {
         </NavigationMenu>
 
         {/* Desktop Auth Section */}
-        <div className="hidden md:flex items-center space-x-3">
+        <div className="hidden lg:flex items-center space-x-3">
           {!loading && user ? (
             // Show user info and sign out when authenticated
             <div className="flex items-center space-x-3">
@@ -124,8 +124,8 @@ export default function Navbar() {
                 href="/profile"
                 className="flex items-center space-x-2 text-sm hover:text-primary/80 transition-colors"
               >
-                <User className="h-4 w-4 text-primary" />
-                <span className="text-muted-foreground hover:text-primary">
+                <User className="h-4 w-4 shrink-0 text-primary" />
+                <span className="max-w-36 truncate text-muted-foreground hover:text-primary xl:max-w-56">
                   {user.displayName || user.email}
                 </span>
               </Link>
@@ -149,7 +149,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         <Sheet>
-          <SheetTrigger asChild className="md:hidden">
+          <SheetTrigger asChild className="lg:hidden">
             <Button variant="outline" size="icon">
               <Menu className="h-4 w-4" />
             </Button>
