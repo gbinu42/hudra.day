@@ -51,17 +51,18 @@ export default function SyroMalabarPrintedBooks() {
         Society of India, usually with a few sample pages. Where a book has
         neither a scan nor a catalogue record online, the small line gives the
         source of the details. “Dharmaram”, “DVK” and “Vadavathoor” are records
-        in the catalogues of three seminary libraries. I have not seen the books
-        that have only such a record, so their Syriac names are not given in
-        Syriac letters, and I read them from the spelling of the catalogue. At
-        Vadavathoor the number is the shelf mark. Many of the scans on
-        archive.org have only a Syriac title and do not mention Kerala, so they
-        are hard to find by searching. The Syriac names are also given in
-        English letters, as they are pronounced in Malabar. A line under a
-        letter means that it is soft: ḇ is said as v, ṯ as the th of “thin”, and
-        ḵ is close to an h. A line over a vowel makes it long, and a dot is for
-        Ḥēṯ, Ṭēṯ and Ṣāḏē. The names of people and places have their usual
-        spelling.
+        in the catalogues of three seminary libraries, and “Oriental Institute”,
+        “Biblical Institute”, “Urbaniana” and “Teresianum” are records of
+        libraries in Rome. I have not seen the books that have only such a
+        record, so their Syriac names are not given in Syriac letters, and I
+        read them from the spelling of the catalogue. At Vadavathoor the number
+        is the shelf mark. Many of the scans on archive.org have only a Syriac
+        title and do not mention Kerala, so they are hard to find by searching.
+        The Syriac names are also given in English letters, as they are
+        pronounced in Malabar. A line under a letter means that it is soft: ḇ is
+        said as v, ṯ as the th of “thin”, and ḵ is close to an h. A line over a
+        vowel makes it long, and a dot is for Ḥēṯ, Ṭēṯ and Ṣāḏē. The names of
+        people and places have their usual spelling.
       </p>
 
       <PressList presses={syroMalabarPresses} />
@@ -85,7 +86,17 @@ export default function SyroMalabarPrintedBooks() {
         <Ext href="http://195.201.234.174:8001/">Dharmaram Vidya Kshetram</Ext>{" "}
         in Bangalore, and of the{" "}
         <Ext href="https://lib.pvpkottayam.in/book.php">Santhom Library</Ext> at
-        Vadavathoor, Kottayam. For the early books I used Fr. Paul Pallath’s{" "}
+        Vadavathoor, Kottayam, and the{" "}
+        <Ext href="https://www.mangalapuzha.org/library.php">
+          Mangalapuzha seminary
+        </Ext>{" "}
+        at Alwaye. The libraries of the pontifical universities in Rome have
+        many of them too, and{" "}
+        <Ext href="https://parsifal.urbe.it/parsifal/">Parsifal</Ext> searches
+        these libraries together.
+      </p>
+      <p>
+        For the early books I used Fr. Paul Pallath’s{" "}
         <Ext href="https://archive.org/details/TheLiturgicalHeritage">
           book on the liturgical heritage of the Syro-Malabar Church
         </Ext>{" "}
@@ -95,9 +106,18 @@ export default function SyroMalabarPrintedBooks() {
         </Ext>
         . Many books of Mannanam and Puthenpally that are not in the catalogues
         are from the lists of Fr. Jacob Moolan, Gabriel Oussani and the
-        Carmelite fathers, and from a{" "}
+        Carmelite fathers, from a{" "}
         <Ext href="https://en.everybodywiki.com/Malpan_Andrew_Kapalura">
           list of Fr. Kalappura’s books
+        </Ext>{" "}
+        and from Fr. Zacharias Thekkekandom’s{" "}
+        <Ext href="https://www.degruyterbrill.com/document/doi/10.31826/9781463233020-004/html">
+          article in The Harp
+        </Ext>{" "}
+        on the Syriac writers of Kerala. The printings of the Rāzā are from Fr.
+        George Appassery’s{" "}
+        <Ext href="http://suriyanisabha.blogspot.com/2010/07/holy-raza-study.html">
+          study
         </Ext>
         . Others are named by Fr. Placid Podipara in{" "}
         <Ext href="https://gpura.org/items/1997-nammude-reeth-placid-podipara/">
@@ -113,6 +133,15 @@ export default function SyroMalabarPrintedBooks() {
           study of the funeral rites
         </Ext>
         , and a few books are known to me only from printed copies.
+      </p>
+      <p>
+        The government of Travancore printed lists of new books in its gazette.
+        From these are the dates on which many books of Puthenpally came out,
+        with the pages and the number of copies. Some prices and dates are from{" "}
+        <Ext href="https://gpura.org/items/1906-03-karmalakusumam-book-004-issue-01/">
+          Karmela Kusumam
+        </Ext>
+        , the magazine of the press at Mannanam.
       </p>
       <p>
         There must be many more, in seminary and monastery libraries and in old

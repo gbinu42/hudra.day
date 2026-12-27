@@ -131,6 +131,41 @@ export const vadavathoor = (shelfMark: string): BookLink => ({
   href: "https://lib.pvpkottayam.in/book.php",
 });
 
+/**
+ * Libraries of the pontifical universities in Rome. Their catalogues can be
+ * searched together at parsifal.urbe.it
+ */
+export const pio = (id: string, label = "Oriental Institute"): BookLink => ({
+  label,
+  href: `https://pontifical.primo.exlibrisgroup.com/permalink/39PIB_INST/1vo33m2/alma${id}`,
+});
+
+export const urbaniana = (id: number, label = "Urbaniana"): BookLink => ({
+  label,
+  href: `https://opac.urbaniana.va/cgi-bin/koha/opac-detail.pl?biblionumber=${id}`,
+});
+
+export const teresianum = (id: number, label = "Teresianum"): BookLink => ({
+  label,
+  href: `https://biblioteca.teresianum.net/cgi-bin/koha/opac-detail.pl?biblionumber=${id}`,
+});
+
+/** The gazette printed lists of the books that came out. The day is written as in "1906JAN16" */
+export const travancoreGazette = (
+  day: string,
+  page: number,
+  date: string,
+): BookSource => ({
+  label: `Travancore Gazette, ${date}`,
+  href: `https://archive.org/details/gazette.kerala.archive.${day.slice(0, 4)}.${day}/page/n${page}`,
+});
+
+/** The monthly magazine of the press at Mannanam, with notices of its new books */
+export const karmelaKusumam = (item: string, date: string): BookSource => ({
+  label: `Karmela Kusumam, ${date}`,
+  href: `https://gpura.org/items/${item}/`,
+});
+
 /** Books, lists and catalogues that are the only source for some of the entries */
 export const sources = {
   coakley: {
@@ -258,6 +293,35 @@ export const sources = {
   travancore: {
     label: "University of Travancore, calendar for 1942–43",
     href: "https://archive.org/details/in.ernet.dli.2015.97825",
+  },
+  harp13: {
+    label: "Fr. Zacharias Thekkekandom, The Harp 13 (2000)",
+    href: "https://www.degruyterbrill.com/document/doi/10.31826/9781463233013-003/html",
+  },
+  /** Has a list of 37 books of Fr. Kalappura, most of them in the provincial archives at Mannanam */
+  harp14: {
+    label: "Fr. Zacharias Thekkekandom, The Harp 14 (2001)",
+    href: "https://www.degruyterbrill.com/document/doi/10.31826/9781463233020-004/html",
+  },
+  appassery: {
+    label: "Fr. George Appassery, study of the Rāzā",
+    href: "http://suriyanisabha.blogspot.com/2010/07/holy-raza-study.html",
+  },
+  jubilee1920: {
+    label: "Jubilee book of Fr. Kalappura (1920)",
+    href: "https://gpura.org/items/1920-kalappurakkal-anthrayos-malpan-silver-jubilee/",
+  },
+  outline1922: {
+    label: "A Short Outline (1922)",
+    href: "https://gpura.org/items/1922-a-short-outline/",
+  },
+  carmelite1932: {
+    label: "The Carmelite Congregation of Malabar (1932)",
+    href: "https://gpura.org/items/1932-the-carmelite-congregation-of-malabar/",
+  },
+  ernakulam1936: {
+    label: "Book on the diocese of Ernakulam (1936)",
+    href: "https://gpura.org/items/1936-ekm-methrapoleethaayum-athiroopathayum/",
   },
   printedCopy: { label: "a printed copy" },
 } satisfies Record<string, BookSource>;

@@ -9,10 +9,15 @@ import {
   gpura,
   harvard,
   hathi,
+  karmelaKusumam,
   malankara,
   openLibrary,
+  pio,
   princeton,
   sources,
+  teresianum,
+  travancoreGazette,
+  urbaniana,
   vadavathoor,
   type Press,
 } from "./types";
@@ -24,7 +29,7 @@ export const syroMalabarPresses: Press[] = [
     place: "Rome",
     years: "1774–2003",
     about: [
-      "The first printed Syriac books of the Syro-Malabar Church came from Rome, from the press of the Congregation for the Propagation of the Faith. The details of the early ones are from the studies of Fr. Francis Kanichikattil and Fr. Paul Pallath, and from the catalogue of the French National Library, which has the books of 1774 and 1775. The books from 1957 onwards were printed in Rome for the Congregation for the Eastern Churches.",
+      "The first printed Syriac books of the Syro-Malabar Church came from Rome, from the press of the Congregation for the Propagation of the Faith. The details of the early ones are from the studies of Fr. Francis Kanichikattil and Fr. Paul Pallath, and from the catalogues of the French National Library and the Urbaniana university in Rome, which have the books of 1774 and 1775. The books from 1957 onwards were printed in Rome for the Congregation for the Eastern Churches.",
     ],
     books: [
       {
@@ -32,25 +37,34 @@ export const syroMalabarPresses: Press[] = [
         title: "Ordo Chaldaicus Missae Beatorum Apostolorum",
         syriac: "ܛܟܣܐ ܕܩܘܪܒܢܐ",
         reading: "Ṭaḵsā d-qurbānā",
-        info: "The Ṭaḵsā “according to the rite of the Malabar Church”, the first printed missal for Malabar.",
-        other: [bnf("36826463f")],
+        info: "The Ṭaḵsā “according to the rite of the Malabar Church”, the first printed missal for Malabar. 64 pages, printed in red and black.",
+        other: [bnf("36826463f"), urbaniana(24885)],
       },
       {
         year: "1775",
         title: "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum",
-        info: "Baptism, penance, extreme unction and marriage, translated into Syriac from the Roman Ritual.",
-        other: [bnf("368264654")],
+        info: "Baptism, penance, extreme unction and marriage, translated into Syriac from the Roman Ritual. 96 pages.",
+        other: [bnf("368264654"), urbaniana(25578)],
       },
       {
         year: "1775",
         title: "Ordo Chaldaicus Rituum et Lectionum",
-        info: "Rites and readings “according to the custom of the Malabar Church”.",
-        other: [bnf("36826464s")],
+        info: "Rites and readings “according to the custom of the Malabar Church”. 433 pages.",
+        other: [bnf("36826464s"), pio("991000303039807616"), urbaniana(24886)],
       },
       {
         year: "1844",
         title: "Ordo Chaldaicus Missae Beatorum Apostolorum, second edition",
-        info: "The missal of 1774, printed again.",
+        syriac: "ܩܘܕܫܐ ܕܫܠܝ̈ܚܐ ܛܘ̈ܒܢܐ ܕܗܘܝܘ ܩܘܕܫܐ ܩܕܡܝܐ",
+        reading: "Qūdāshā da-shlīḥē ṭūḇānē d-hūyū qūdāshā qaḏmāyā",
+        info: "The missal of 1774, printed again in red and black, 60 pages. It was bound inside the book of readings that follows here. In the scan it comes after page 440 of the readings and has its own page numbers, with the order of the Rāzā on page 45. The Urbaniana library has a Missale Chaldaicum of 1845 with 462 pages, which must be the two together.",
+        scans: [
+          google("RdlLAAAAYAAJ&pg=PP86", "Google Books, with the readings"),
+        ],
+        other: [
+          pio("991001380459707616", "Biblical Institute"),
+          urbaniana(24709, "Urbaniana, 1845"),
+        ],
         source: [sources.kanichikattil, sources.pallath],
       },
       {
@@ -58,26 +72,33 @@ export const syroMalabarPresses: Press[] = [
         title: "Ordo Chaldaicus Rituum et Lectionum, second edition",
         syriac: "ܟܬܒ ܛܘܟܣ̈ܐ ܘܩܪ̈ܝܢܐ ܕܚܕܬܐ ܘܕܥܬܝܩܬܐ",
         reading: "Kṯāḇ ṭūkkāsē w-qeryānē da-ḥdattā waḏ-ʿattīqtā",
-        info: "The rites and the readings from the New and the Old Testament for the feasts, Sundays, fasts and commemorations of the whole year, “according to the order of the Chaldeans of Malabar”. The scan has 528 pages, and Google Books calls the book Missale Chaldaico Malabaricum.",
+        info: "The rites and the readings from the New and the Old Testament for the feasts, Sundays, fasts and commemorations of the whole year, “according to the order of the Chaldeans of Malabar”. The scan has 528 pages, with the missal after page 440. Google Books calls the book Missale Chaldaico Malabaricum.",
         scans: [google("RdlLAAAAYAAJ")],
+        other: [pio("991000303129807616")],
       },
       {
         year: "1845",
         title:
           "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum, second edition",
-        info: "The ritual of 1775, enlarged “according to the custom of the Church of Malabar”. It was printed again at Puthenpally in 1914 and at Alwaye in 1946, 1956 and 1965, and it was in use until the Malayalam texts of 1968. There is no confirmation in it, because only the bishops gave it, and they used the Latin Pontifical, according to Fr. Pallath. About 210 pages.",
+        syriac: "ܛܟܣܐ ܟܠܕܝܐ ܕܬܫܡܫܬܐ ܕܐܪ̈ܙܐ ܩܕܝ̈ܫܐ",
+        reading: "Ṭaḵsā kaldāyā d-ṯeshmeshtā d-rāzē qandīshē",
+        info: "The ritual of 1775, enlarged “according to the custom of the Church of Malabar”. It was printed again at Puthenpally in 1914 and at Alwaye in 1946, 1956 and 1965, and it was in use until the Malayalam texts of 1968. There is no confirmation in it, because only the bishops gave it, and they used the Latin Pontifical, according to Fr. Pallath. 196 pages.",
         scans: [
           google("LOOT6YF7xAIC"),
           google("dQpeAAAAcAAJ", "second copy"),
           google("CjfAHQ0QsVEC", "third copy"),
           google("hHuaYWNVnKMC", "fourth copy"),
         ],
+        other: [pio("991000296239807616")],
       },
       {
         year: "1859",
-        title: "Ordo Baptismi adultorum",
-        info: "The order of the baptism of adults. 110 pages.",
+        title: "Ordo Baptismi adultorum juxta ritum Ecclesiae Malabaricae",
+        syriac: "ܛܟܣܐ ܕܥܡܕܐ ܕܡܬܠܡ̈ܕܢܐ",
+        reading: "Ṭaḵsā da-ʿmāḏā d-meṯlammḏānē",
+        info: "The baptism of adults, “according to the custom of the Church of the Chaldeans in the lands of Malabar”. Joseph Guriel certified that the Syriac agrees with the original. 44 pages. The Oriental Institute has it under 1849, and the copy at DVK, with 43 pages, is recorded without a year.",
         scans: [google("SQpeAAAAcAAJ")],
+        other: [pio("991000294929807616"), urbaniana(24982), dvk(7305)],
       },
       {
         year: "1957",
@@ -85,14 +106,17 @@ export const syroMalabarPresses: Press[] = [
         syriac: "ܟܬܒܐ ܕܛܟܣ̈ܐ ܟܘܡܪ̈ܝܐ",
         reading: "Kṯāḇā d-ṭaḵsē kumrāyē",
         info: "The rites of ordination, for the Chaldeans and for the Syro-Malabar Church. 326 pages. It was published in Rome, but the printing was done at the press of St. Joseph’s University in Beirut from 1954 to 1957, according to Fr. Pallath.",
-        other: [cmsi("no-50-to-1/pontificial-book-of-holy-ordination")],
+        other: [
+          cmsi("no-50-to-1/pontificial-book-of-holy-ordination"),
+          pio("991000297689807616"),
+        ],
       },
       {
         year: "1958",
         title:
           "Ordo persolvendi ritus pontificales iuxta usum Ecclesiae Syro-Malabarensis",
-        info: "The instructions in Latin for the use of the Pontifical in the Syro-Malabar Church.",
-        source: [sources.pallath],
+        info: "The instructions in Latin for the use of the Pontifical in the Syro-Malabar Church. The library at Mangalapuzha has instructions with the same name in Malayalam, under Cardinal Tisserant.",
+        source: [sources.pallath, sources.mangalapuzha],
       },
       {
         year: "1959",
@@ -119,20 +143,18 @@ export const syroMalabarPresses: Press[] = [
         title: "Order of the Mysteries, editio typica",
         syriac: "ܛܟܣܐ ܕܐܪ̈ܙܐ",
         reading: "Ṭaḵsā d-rāzē",
-        info: "The Ṭaḵsā of the Syro-Malabar Church in Syriac, with the Qūdāshā of Mar Addai and Mar Mari.",
+        info: "The Ṭaḵsā of the Syro-Malabar Church in Syriac, with the Qūdāshā of Mar Addai and Mar Mari. Prepared by Fr. Charles Payngot and Fr. Pierre Yousif. 57 pages.",
         scans: [
           archive("taksa2003bwsuriyani"),
           malankara(
             "order-of-the-mysteries-with-the-first-hallowing-that-is-the-hallowing-of-the-blessed-apostles-mar-addai-and-mar-mari-preceptors-of-the-orient-syro-malabar-church-in-syriac-language",
           ),
         ],
-        other: [cmsi("no-50-to-1/suriyani-qurbana-taksa-2003")],
-      },
-      {
-        year: "Undated",
-        title: "Ordo Baptismi juxta ritum Ecclesiae Malabaricae Chaldaeorum",
-        info: "The order of baptism, printed at the Propaganda press. 43 pages. The library gives no year.",
-        other: [dvk(7305)],
+        other: [
+          cmsi("no-50-to-1/suriyani-qurbana-taksa-2003"),
+          urbaniana(77468),
+          pio("991000474659807616"),
+        ],
       },
     ],
   },
@@ -164,18 +186,32 @@ export const syroMalabarPresses: Press[] = [
         scans: [gpura("1868-suriyani-kramathile-pooja-karmangal")],
       },
       {
+        year: "1880",
+        title: "Suriyani Bhashayude Moolapadangal",
+        info: "“The first lessons of the Syriac language”, in three parts, 99 pages. The book only says that it is by a priest of the TOCD. He was Fr. Peter Thomas Andumalil, the rector of the seminary at Mannanam.",
+        source: [sources.harp14],
+      },
+      {
         year: "1882",
         title: "Office of the Dead",
         syriac: "ܟܬܒܐ ܕܬܫܡܫܬܐ ܕܚܠܦ ܥܢܝ̈ܕܐ",
         reading: "Kṯāḇā d-ṯeshmeshtā da-ḥlāp ʿannīdē",
-        info: "Arranged by St. Chavara and published after his death by Fr. Kuriakose Eliseus Porukara. 434 pages.",
+        info: "Arranged by St. Chavara and published after his death by Fr. Kuriakose Eliseus Porukara. The Carmelite history of 1932 calls the book the work of Fr. Porukara. 434 pages.",
         scans: [bonn(314560)],
-        other: [cmsi("no-450-to-401/anneedha-thaksa")],
+        other: [cmsi("no-450-to-401/anneedha-thaksa"), urbaniana(32803)],
+        source: [sources.carmelite1932],
+      },
+      {
+        year: "1887",
+        title: "Prayers of the Carmelite brothers of Mannanam",
+        info: "The prayers that were said in the oratory and in the refectory of the monastery. The title page and the text are in Syriac, 73 pages. The library describes the book in Latin and does not name the press. Gabriel Oussani names a Ṭaḵsā da-Ṣlāwāṯā w-Mazmōrē from Mannanam under 1886, which may be this one, or the breviary of 1890.",
+        other: [urbaniana(32799)],
+        source: [sources.oussani],
       },
       {
         year: "1888–92",
         title: "Syriac First Book and Second Book",
-        info: "School books in Syriac and Malayalam.",
+        info: "School books in Syriac and Malayalam. The book of 1892 below may be one of them.",
         source: [sources.oussani],
       },
       {
@@ -184,15 +220,36 @@ export const syroMalabarPresses: Press[] = [
         syriac: "ܛܟܣܐ ܕܨܠܘ̈ܬܐ ܘܡܙܡܘܪ̈ܐ ܘܕܣܛܪ ܕܬܫ̈ܡܫܬܐ ܥܕ̈ܬܢܝܬܐ ܕܝܘ̈ܡܬܐ ܕܥܐܕ̈ܐ",
         reading:
           "Ṭaḵsā da-ṣlāwāṯā w-mazmōrē w-da-sṭar d-ṯeshmshāṯā ʿēttānāyāṯā d-yawmāṯā d-ʿēdē",
-        info: "1,054 pages. Fr. Pallath gives 1894 as the year.",
+        info: "1,054 pages. Fr. Pallath gives 1894 as the year. The Carmelite history of 1932 says that the Carmelites prayed this office on the feasts, and that the other priests had only the office of the ordinary days.",
         scans: [bonn(315014)],
+        source: [sources.carmelite1932],
+      },
+      {
+        year: "1892",
+        title: "Suriyani Bhashayude Adyapadam",
+        info: "Another first book of Syriac by Fr. Andumalil, also without his name. It has 31 lessons, and the meanings of the words at the end. 41 pages.",
+        source: [sources.harp14],
+      },
+      {
+        year: "1893",
+        title: "Preparation for the Qurbānā",
+        reading: "Kṯāḇā d-ṭūyāḇā d-qūrāḇ qurbānā",
+        info: "Prayers in Syriac, 312 pages. Fr. Placid Podipara says that the preparation was printed as a separate book in the time of Bishop Lavigne, who was here from 1887 to 1896. The second edition, of 1924, is below.",
+        other: [urbaniana(32800), vadavathoor("264.01503 KTA")],
+        source: [sources.podipara],
+      },
+      {
+        year: "c. 1893",
+        title: "Ṭaḵsā d-Qūrāḇ Rāzē",
+        info: "The first printing of the book of the Rāzā, 82 pages. Fr. George Appassery gives the year as “1893?”. The second edition is of 1905.",
+        source: [sources.appassery],
       },
       {
         year: "1898",
         title: "Preparation for Holy Communion",
         syriac: "ܟܬܒܐ ܕܛܘܝܒܐ",
         reading: "Kṯāḇā d-ṭūyāḇā",
-        info: "Prayers before and after receiving the Qurbānā. 144 and 82 pages.",
+        info: "Prayers before and after receiving the Qurbānā. 144 and 82 pages. In The Harp it is the first of the books of Fr. Andrews Kalappura, most of which were printed at Puthenpally.",
         scans: [bonn(6834153)],
       },
       {
@@ -214,23 +271,37 @@ export const syroMalabarPresses: Press[] = [
       },
       {
         year: "1905",
-        title: "Rāzā",
-        info: "The first of the two printings that Cardinal Tisserant gives under the name Liber Rasae. The one of 1925 is below. Fr. Placid Podipara says that the Rāzā was printed more than once, both here and at Puthenpally.",
-        source: [sources.tisserant, sources.podipara],
+        title: "Ṭaḵsā d-Qūrāḇ Rāzē, second edition",
+        info: "The gazette calls it “Rules for assisting High Mass, Rasa”. 82 pages, in 500 copies. Cardinal Tisserant gives the printings of 1905 and 1925 under the name Liber Rasae, and Fr. Placid Podipara says that the Rāzā was printed more than once, both here and at Puthenpally.",
+        source: [
+          travancoreGazette("1906SEP18", 33, "18 September 1906"),
+          sources.appassery,
+          sources.tisserant,
+          sources.podipara,
+        ],
       },
       {
         year: "1906",
         title: "Thirukkarmma Geethangal",
-        info: "Hymns for the whole year, for the Syriac Qurbānā, the Rāzā, the Blessing, the Ladeenj, vespers, novenas, processions and Holy Week. It has a table of the Syriac letters with the Malayalam letters for them.",
-        source: [sources.printedCopy],
+        info: "Hymns for the whole year, for the Syriac Qurbānā, the Rāzā, the Blessing, the Ladeenj, vespers, novenas, processions and Holy Week. Most of them are printed in Syriac and in Malayalam. It has the prayers of the server at the beginning, and a table of the Syriac letters with the Malayalam letters for them. 279 pages. It was new in March 1906, and cost three quarters of a rupee.",
+        source: [
+          karmelaKusumam(
+            "1906-03-karmalakusumam-book-004-issue-01",
+            "March 1906",
+          ),
+          sources.printedCopy,
+        ],
       },
       {
         year: "1913",
         title: "Canonical prayers for Sundays and ordinary days",
         syriac: "ܟܬܒܐ ܕܬܫܡܫܬܐ ܕܚܕܒܫܒܐ ܘܕܝܘ̈ܡܬܐ ܫܚܝܡ̈ܐ",
         reading: "Kṯāḇā d-ṯeshmeshtā d-ḥadbshambā wad-yawmāṯā shḥīmē",
-        info: "Printed in the time of Pope Pius X, and published for the proprietor by A. P. Mani.",
-        other: [cmsi("no-1450-to-1401?start=30#:~:text=RR-1415")],
+        info: "Printed in the time of Pope Pius X, and published for the proprietor by A. P. Mani. 696 pages.",
+        other: [
+          cmsi("no-1450-to-1401?start=30#:~:text=RR-1415"),
+          pio("991000293669807616"),
+        ],
       },
       {
         year: "1915",
@@ -250,10 +321,21 @@ export const syroMalabarPresses: Press[] = [
         ],
       },
       {
+        year: "By 1921",
+        title: "Kontha Sabha Kramam",
+        info: "The order of the Rosary Confraternity. It is among the Syriac books in the list of books for sale that the press printed in its magazine in October 1921. The others are the Rāzā, the preparation for the Qurbānā, the prayer books for the feasts and for the week, and the Office of the Dead.",
+        source: [
+          karmelaKusumam(
+            "1921-10-oct-karmalakusumam-book-019-issue-10",
+            "October 1921",
+          ),
+        ],
+      },
+      {
         year: "1921",
         title: "Office of the Dead, second edition",
-        info: "The book of 1882, issued again. The editions of 1929 and 1945 are below.",
-        other: [dharmaram(40779)],
+        info: "The book of 1882, issued again. The editions of 1929 and 1945 are below. 316 pages.",
+        other: [dharmaram(40779), pio("991000293729807616")],
       },
       {
         year: "1921",
@@ -270,14 +352,26 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1922",
         title: "Syro-Chaldaic Grammar",
-        info: "By Fr. Gabriel, TOCD, with an introduction on the language and its literature by Fr. Romeo Thomas, TOCD. The year is from Fr. Thelly, and it is also given in the booklet of 1955 by Fr. Romeo Thomas, which is reprinted from this book. A handwritten copy of 1917 with 281 pages, called Manual of Syriac Grammar, is at Dharmaram College, Bangalore. The later editions are below, under 1951, 1954, 1956, 1961, 1966 and 1984.",
+        info: "By Fr. Gabriel, TOCD, with an introduction on the language and its literature by Fr. Romeo Thomas, TOCD. In English, 247 pages. A handwritten copy of 1917 with 281 pages, called Manual of Syriac Grammar, is at Dharmaram College, Bangalore. The later editions are below, under 1951, 1954, 1956, 1961, 1966 and 1984.",
         other: [
+          urbaniana(32805),
           gpura(
             "1917-manual-of-syriac-grammar-ms",
             "gpura.org, the copy of 1917",
           ),
         ],
-        source: [sources.thelly],
+      },
+      {
+        year: "1924",
+        title: "Preparation for the Qurbānā, second edition",
+        reading: "Kṯāḇā d-ṭūyāḇā",
+        info: "The book of 1893 with new prayers and blessings, and with the anointing of the sick. The press announced it in May 1924, with 312 pages, for one and a half rupees.",
+        source: [
+          karmelaKusumam(
+            "1924-05-may-karmalakusumam-book-022-issue-05",
+            "May 1924",
+          ),
+        ],
       },
       {
         year: "Before 1925",
@@ -297,15 +391,22 @@ export const syroMalabarPresses: Press[] = [
           "Thukasa, or Malayalathile Suriyani Reethanusarichulla Poojanushtana Vidhikal",
         info: "The rubrics of 1868 in newer language, with a letter of Archbishop Augustine Kandathil at the beginning. In Malayalam, with the Syriac words in Syriac letters. 144 pages.",
         scans: [gpura("1926-thookkasa")],
-        other: [cmsi("no-1400-to-1351#:~:text=RR-1398")],
+        other: [
+          cmsi("no-1400-to-1351#:~:text=RR-1398"),
+          pio("991000294259807616"),
+        ],
       },
       {
         year: "1928",
         title: "Ordo Chaldaicus Missae Beatorum Apostolorum",
         syriac: "ܛܟܣܐ ܟܠܕܝܐ ܕܩܘܕܫܐ ܕܫܠܝ̈ܚܐ ܛܘ̈ܒܢܐ",
         reading: "Ṭaḵsā kaldāyā d-qūdāshā da-shlīḥē ṭūḇānē",
-        info: "The Ṭaḵsā “according to the custom of the Church of Malabar”, printed at the press of the Syro-Malabar Carmelite fathers. 304 pages.",
-        other: [cmsi("no-1500-to-1451?start=10#:~:text=RR-1469")],
+        info: "The Ṭaḵsā “according to the custom of the Church of Malabar”, printed at the press of the Syro-Malabar Carmelite fathers. It has the readings, 527 pages, and the Qūdāshā, 64 pages, which is bound after page 304 of them.",
+        other: [
+          cmsi("no-1500-to-1451?start=10#:~:text=RR-1469"),
+          teresianum(60991),
+        ],
+        source: [sources.appassery],
       },
       {
         year: "1928",
@@ -413,24 +514,38 @@ export const syroMalabarPresses: Press[] = [
         other: [dharmaram(40938), vadavathoor("264.020 ANO-T")],
       },
       {
+        year: "1949",
+        title: "Canti functionum sacrarum, the hymns of the services",
+        info: "In Syriac, with the Malayalam on the facing pages. 276 pages. This is the title in the library, and the book is probably a later edition of the Thirukkarmma Geethangal of 1906.",
+        other: [pio("991000294199807616")],
+      },
+      {
+        year: "1949",
+        title: "Namaskarakramam",
+        info: "The order of the prayers that are said in the churches, in Malayalam and Syriac. The Latin title is Ordo precum quae recitantur in ecclesiis. 114 pages. The fifth edition, of 1955, is below.",
+        other: [pio("991000296659807616")],
+      },
+      {
         year: "1950",
         title: "Methodus Officiorum pro diebus festivis, second edition",
         syriac: "ܡܝܬܐܕܘܣ ܕܬܫܡ̈ܫܬܐ ܕܝܘ̈ܡܐ ܥܐܕܢܝ̈ܐ",
         reading: "Mētādōs d-ṯeshmshāṯā d-yawmē ʿēdānāyē",
         info: "Fr. Kalappura’s book of 1909, edited again by Fr. George Puthenpura, professor at the Mangalapuzha seminary. 205 pages. The permission of Archbishop Augustine Kandathil is dated 22 June 1950. The first edition was printed at Puthenpally.",
+        other: [pio("991000294179807616")],
         source: [sources.printedCopy],
       },
       {
         year: "1951",
         title: "Ṭumsōn Burkāṯā",
         syriac: "ܛܘܡܣܘܢ ܒܘܪ̈ܟܬܐ",
-        info: "Blessings and other prayers, collected by Fr. Andrews Kalappura and edited again by Fr. George Puthenpura. 92 pages. The imprimatur of Archbishop Augustine Kandathil is dated 26 February 1951.",
+        info: "Blessings and other prayers, collected by Fr. Andrews Kalappura and edited again by Fr. George Puthenpura. 181 pages. The imprimatur of Archbishop Augustine Kandathil is dated 26 February 1951.",
+        other: [pio("991000294229807616")],
         source: [sources.printedCopy],
       },
       {
         year: "1951",
         title: "Syro-Chaldaic (Aramaic) Grammar",
-        info: "Fr. Gabriel’s grammar, revised by Fr. Ludovic of the Mother of Sorrows, TOCD.",
+        info: "Fr. Gabriel’s grammar, revised by Fr. Ludovic Kuniyanthodath, TOCD. 245 pages.",
         other: [dharmaram(41068)],
       },
       {
@@ -448,7 +563,7 @@ export const syroMalabarPresses: Press[] = [
         title: "Syriac Grammar, third edition",
         syriac: "ܬܘܪܨ ܡܡܠܠܐ",
         reading: "Tūrāṣ mamllā",
-        info: "Fr. Gabriel’s grammar, revised and shortened by Fr. William, TOCD. 160 pages, and a second part with tables of the verbs.",
+        info: "Fr. Gabriel’s grammar, revised and shortened by Fr. William Neriamparambil, TOCD. 160 pages, and a second part with tables of the verbs.",
         scans: [gpura("1954-syriac-grammar"), archive("1954-syriac-grammar")],
       },
       {
@@ -503,7 +618,7 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1957",
         title: "Aramaic Grammar, volume I",
-        info: "By Fr. Thomas Arayathinal, in English, with a separate key to the exercises.",
+        info: "By Fr. Thomas Arayathinal, in English, 457 pages, with a separate key to the exercises.",
         scans: [
           archive("aramaicgrammarvo0001thom", "Grammar"),
           archive("keytoaramaicgram0000thom", "Key"),
@@ -512,11 +627,17 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1959",
         title: "Aramaic Grammar, volume II",
-        info: "By Fr. Thomas Arayathinal, with a letter from the Vatican dated 31 January 1958.",
+        info: "By Fr. Thomas Arayathinal, with a letter from the Vatican dated 31 January 1958. 423 pages.",
         scans: [
           archive("aramaicgrammarvo0000thom", "Grammar"),
           archive("keytoaramaicgram0000thom_m1j3", "Key"),
         ],
+      },
+      {
+        year: "1959",
+        title: "Syro-Chaldaic Grammar: Syntax",
+        info: "Fr. Gabriel’s book of 1956, printed again. 103 pages.",
+        other: [urbaniana(63027), pio("991000490989807616")],
       },
       {
         year: "1959",
@@ -612,6 +733,15 @@ export const syroMalabarPresses: Press[] = [
         scans: [archive("razamostsolemnqu0000jaco")],
       },
       {
+        year: "1991",
+        title: "The Book of Judith",
+        info: "A Syriac Judith that is not known from anywhere else, copied in East Syriac letters by a Catholic of Malabar in 1734. The pages of the manuscript, which is in Trivandrum, are printed as photographs, with an English translation and notes by J. P. M. van der Ploeg. Moran Etho 3, published by SEERI, Kottayam, and printed at Mannanam.",
+        scans: [
+          archive("bookofjudith0000jpmv"),
+          malankara("moran-etho-the-book-of-judith"),
+        ],
+      },
+      {
         year: "1996",
         title: "Suriyani Bhasha Padana Sahayi",
         info: "A guide for learning Syriac, in Malayalam, by Guru Yohend. Published by Denha Services, Kottayam.",
@@ -639,7 +769,7 @@ export const syroMalabarPresses: Press[] = [
     place: "Koonammavu",
     years: "1871–1879",
     about: [
-      "When St. Chavara wanted to print the breviary that he had arranged, it could not be done in Rome in those troubled years, so it was decided to print it at Koonammavu. Types were cut for it with the money that the priests and seminarians had paid in advance. He died in January 1871, and only parts of his work were printed. According to Fr. Placid Podipara, the part from Advent to Epiphany was printed there too, but I do not know its year.",
+      "When St. Chavara wanted to print the breviary that he had arranged, it could not be done in Rome in those troubled years, so it was decided to print it at Koonammavu. Types were cut for it with the money that the priests and seminarians had paid in advance. He died in January 1871, and only parts of his work were printed. According to Fr. Placid Podipara, the part from Advent to Epiphany was printed there too, but I do not know its year. The press was set up in 1869. In 1880 it was moved to Verapoly, and in 1897 to Ernakulam.",
     ],
     books: [
       {
@@ -651,16 +781,25 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1874",
         title: "Chrestomathia, a Syriac reader",
-        info: "A reader printed by the Carmelite fathers at the press of the monastery, with pieces from the Bible, Mar Aprem, Bar Hebraeus and Assemani. The contents and the notes are in Malayalam. It is dedicated in Syriac to Archbishop Leonard Mellano, and his reply, written at Koonammavu in May or June 1874, says that it is for the students of the seminaries. More than 420 pages. Dharmaram College has it also under the Malayalam name Suriyani Bhashabhyasanam, and calls the press St. Mary’s Press.",
+        info: "A reader printed by the Carmelite fathers at the press of the monastery, with pieces from the Bible, Mar Aprem, Bar Hebraeus and Assemani. The contents and the notes are in Malayalam. It is dedicated in Syriac to Archbishop Leonard Mellano, and his reply, written at Koonammavu in May or June 1874, says that it is for the students of the seminaries. It has three parts, 431 pages, and at the end a small catechism of 38 pages, which was made in Italian by order of Pope Urban VIII and put into Syriac. Dharmaram College has it also under the Malayalam name Suriyani Bhashabhyasanam, and calls the press St. Mary’s Press. In The Harp it is the Immaculate Conception Press. It was still a set book of the University of Madras in 1938.",
         other: [dharmaram(40826), dharmaram(19239, "second record")],
+        source: [sources.harp14, sources.madras],
       },
       {
         year: "1876",
         title: "Breviary for Sundays and ordinary days",
         syriac: "ܟܬܒܐ ܕܬܫܡܫܬܐ ܕܚܕܒܫܒܐ ܘܕܝܘ̈ܡܬܐ ܫܚܝܡ̈ܐ",
         reading: "Kṯāḇā d-ṯeshmeshtā d-ḥadbshambā wad-yawmāṯā shḥīmē",
-        info: "The first printed breviary of the Syro-Malabar Church, approved by Archbishop Leonard Mellano on 4 February 1876. It holds the office of one week, which was repeated through the year. The title page, as Fr. Kanichikattil gives it, has Koonammavu, while Fr. Pallath says that it was printed at Puthenpally.",
-        source: [sources.kanichikattil, sources.pallath],
+        info: "The first printed breviary of the Syro-Malabar Church, approved by Archbishop Leonard Mellano on 4 February 1876. It holds the office of one week, which was repeated through the year. The title page has Koonammavu and the press of the Vicariate Apostolic. Fr. Leopold Beccaro, a Carmelite missionary there, worked hard to get it printed, as his obituary says. Fr. Pallath has Puthenpally as the place, which must be a mistake.",
+        other: [teresianum(134159)],
+        source: [
+          sources.kanichikattil,
+          sources.pallath,
+          karmelaKusumam(
+            "1913-karmalakusumam-book-011-issue-02",
+            "February 1913",
+          ),
+        ],
       },
       {
         year: "1879",
@@ -679,9 +818,18 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1881",
         title: "Enchiridion d-Kāhnē, a handbook for priests",
-        info: "In Syriac, for the clergy of Malabar, edited by G. Valiavittil. The library at Vadavathoor has a book without a year, which it calls “Enkridion d’kahmae”, and it is probably this one. The copy at Trichur has 840 pages.",
-        other: [vadavathoor("492.3 ANO-E")],
-        source: [sources.oussani, sources.moolan, sources.marApremTrichur],
+        info: "The things that priests need “for the holiness of the soul and for the service of the sacraments”, in Syriac. Fr. George Valiaveettil, who taught Syriac at the Puthenpally seminary for many years, translated it from the Latin Manuale Sacerdotis. 832 pages. The Urbaniana library has a copy without a year, by “a pupil, now professor in the apostolic seminary of Puthenpally”. The library at Vadavathoor has one too, which it calls “Enkridion d’kahmae”.",
+        other: [
+          pio("991000294339807616"),
+          urbaniana(32817),
+          vadavathoor("492.3 ANO-E"),
+        ],
+        source: [
+          sources.oussani,
+          sources.moolan,
+          sources.marApremTrichur,
+          sources.outline1922,
+        ],
       },
       {
         year: "1886",
@@ -699,106 +847,186 @@ export const syroMalabarPresses: Press[] = [
     place: "Puthenpally and Alwaye",
     years: "1901–1965",
     about: [
-      "The seminary at Puthenpally had a press of its own, which is called the press of Mar Thoma Sleeha on the title pages. The books from 1940 onwards have the same name with Mangalapuzha, Alwaye, where the seminary had moved. Many of them were prepared by Fr. Andrews Kalappura, who was known as Kalappura Malpan.",
+      "The seminary at Puthenpally had a press of its own, which is called the press of Mar Thoma Sleeha on the title pages. The books from 1940 onwards have the same name with Mangalapuzha, Alwaye, where the seminary had moved. Many of them were prepared by Fr. Andrews Kalappura, who was known as Kalappura Malpan and who started the press in 1901 with his own money. Isaac Simon, a Chaldean from Mosul, was its printer in the early years. Fr. Zacharias Thekkekandom gives a list of 37 of Fr. Kalappura’s books in The Harp, and says that almost all of them are in the provincial archives at the monastery of Mannanam. Some of them have no year in his list, and four of these are at the end of this section.",
     ],
     books: [
       {
         year: "1901",
         title: "Ṭaḵsā d-Qūdāshā",
         syriac: "ܛܟܣܐ ܕܩܘܕܫܐ",
-        info: "The Qurbānā, printed by Fr. Kalappura and approved by the three bishops Mar Makil, Mar Menachery and Mar Pareparambil. Dated 21 December 1901.",
+        info: "The Qurbānā, printed by Fr. Kalappura and approved by the three bishops Mar Makil, Mar Menachery and Mar Pareparambil. Dated 21 December 1901. The Harp has a book with the name Ṭaḵsā, without a year, which may be this one.",
         other: [
           cmsi("no-50-to-1/thaksa-d-qudasa"),
           cmsi("no-50-to-1/thaksa-of-1901", "second record"),
         ],
+        source: [sources.harp14],
       },
       {
         year: "1904",
         title: "Schola discipulorum ecclesiasticorum",
         reading: "Tulmādā d-yālōpē ʿēttānāyē",
-        info: "A book on the rubrics for seminarians, by Fr. Kalappura.",
-        other: [cmsi("no-50-to-1/thukasa-compiled-by-fr-andrews-kalapura")],
+        info: "A book on the rubrics for seminarians, by Fr. Kalappura. It seems to be in two parts, because the Urbaniana library has it with 400 pages and the Oriental Institute with 249. The gazette of 1906 gives 674 pages, in 300 copies. The Harp gives 1900 as the year.",
+        other: [
+          cmsi("no-50-to-1/thukasa-compiled-by-fr-andrews-kalapura"),
+          urbaniana(32810),
+          pio("991000294319807616"),
+        ],
+        source: [
+          travancoreGazette("1906JAN16", 13, "16 January 1906"),
+          sources.harp14,
+        ],
+      },
+      {
+        year: "1904",
+        title: "Services of Ash Wednesday and Holy Week",
+        reading: "Arbʿā b-shambā d-qeṭmā da-ḇ-rēsh ṣawmā rambā",
+        info: "By Fr. Kalappura. The Harp calls it the services of Holy Week, but the Syriac title is “the Wednesday of ashes, at the beginning of the Great Fast”. Cyril Korolevskij says that the services of Holy Week, without the Saturday, are in the Schola, so this may be a part of that book.",
+        source: [sources.harp14, sources.korolevskij],
       },
       {
         year: "1904",
         title: "The missal of 1774, printed again",
-        info: "Fr. Jacob Moolan and Cardinal Tisserant give printings of 1904 and 1931. The Kleines Wörterbuch des Christlichen Orients has one of 1929 as well.",
-        source: [sources.moolan, sources.tisserant, sources.worterbuch],
-      },
-      {
-        year: "1904",
-        title: "Ṭumsā d-Aqlērōs",
-        info: "Fr. Placid Podipara says that it has the prayers of the priests, the part of the server at the Qurbānā, the order of the Rāzā and of the sung Qurbānā, and the burial service. The printing of 1919 is below.",
-        source: [sources.podipara],
+        info: "Fr. Jacob Moolan and Cardinal Tisserant give printings of 1904 and 1931. The Kleines Wörterbuch des Christlichen Orients has one of 1929 as well. According to Fr. George Appassery the one of 1904 has 56 pages, and is bound inside a book of readings.",
+        source: [
+          sources.moolan,
+          sources.tisserant,
+          sources.worterbuch,
+          sources.appassery,
+        ],
       },
       {
         year: "1906",
         title: "Lectionary with the order of services",
         syriac: "ܟܬܒܐ ܕܛܘܟܣ̈ܐ ܘܕܩܪ̈ܝܢܐ",
         reading: "Kṯāḇā d-ṭūkkāsē wad-qeryānē",
-        info: "Prepared by Fr. Kalappura. The Latin title is Ordo chaldaicus rituum et lectionum juxta morem ecclesiae malabaricae. It is in several parts, each with its own page numbers.",
+        info: "Prepared by Fr. Kalappura. The Latin title is Ordo chaldaicus rituum et lectionum juxta morem ecclesiae malabaricae. It is in several parts, each with its own page numbers, and one of them is the missal, which is given below. It came out on 15 July 1906, in 500 copies, and was printed again in 1929.",
         scans: [bonn(3724391)],
+        source: [travancoreGazette("1907APR09", 13, "9 April 1907")],
       },
       {
         year: "1906",
         title: "The rite of Confirmation",
         info: "Translated from Latin and printed by Mar Louis Pareparambil, with the order for the visit of a bishop to a parish. Cyril Korolevskij says that the book does not name the place. Fr. Placid Podipara says that it was printed at Puthenpally.",
-        source: [sources.podipara, sources.korolevskij, sources.vellian],
+        source: [
+          sources.podipara,
+          sources.korolevskij,
+          sources.vellian,
+          sources.ernakulam1936,
+        ],
       },
       {
         year: "1906",
         title: "Syro-Malabar Missal",
-        info: "Edited by Fr. Kalappura. Fr. Placid Podipara compares it with the missals of 1928 and 1929. Its biblical readings were changed to follow the Peshitta.",
+        syriac: "ܩܘܕܫܐ ܕܫܠܝ̈ܚܐ ܛܘ̈ܒܢܐ ܕܗܘܝܘ ܩܘܕܫܐ ܩܕܡܝܐ",
+        reading: "Qūdāshā da-shlīḥē ṭūḇānē d-hūyū qūdāshā qaḏmāyā",
+        info: "Edited by Fr. Kalappura, who got the permission of Pope Pius X for it in Rome in 1905. It has the preparation, the Qūdāshā, the thanksgiving, the order of the Rāzā and the part of the server. In the scan it is inside the lectionary of the same year, after page 224, and the link opens its first page. Fr. Placid Podipara compares it with the missals of 1928 and 1929. Its biblical readings were changed to follow the Peshitta.",
+        scans: [
+          {
+            label: "Bonn, inside the lectionary",
+            href: "https://digitale-sammlungen.ulb.uni-bonn.de/content/pageview/3979829",
+          },
+        ],
         other: [dharmaram(26291)],
-        source: [sources.podipara],
+        source: [sources.podipara, sources.harp13, sources.appassery],
       },
       {
         year: "1907",
         title: "Syriac–Malayalam Dictionary, first edition",
-        info: "By Fr. Kalappura. Printed by Isaac Simon and issued on Dukhrana, 3 July 1907.",
-        other: [cmsi("no-50-to-1/suruyani-malayalam-nikhandu")],
+        info: "By Fr. Kalappura. Printed by Isaac Simon and issued on Dukhrana, 3 July 1907, in 500 copies, for seven rupees. 698 and 37 pages.",
+        other: [
+          cmsi("no-50-to-1/suruyani-malayalam-nikhandu"),
+          urbaniana(32797),
+        ],
+        source: [travancoreGazette("1907OCT29", 8, "29 October 1907")],
+      },
+      {
+        year: "1907",
+        title: "Ṭūkkāsā d-Qurbānā Shḇīḥā",
+        info: "The order of the solemn Qurbānā, by Fr. Kalappura. 66 pages. The Harp has the name without a year, and Fr. George Appassery has the year and the pages of “Kalapura’s Tukasa”.",
+        source: [sources.harp14, sources.appassery],
+      },
+      {
+        year: "1908",
+        title: "Ṭumsā d-Aqlērōs l-Yuṯrānā d-ʿĒttānāyē",
+        info: "The manual of the clergy, by Fr. Kalappura, 652 pages. Fr. Placid Podipara says that it has the prayers of the priests, the part of the server at the Qurbānā, the order of the Rāzā and of the sung Qurbānā, and the burial service. It came out on 15 January 1908, in 500 copies. Others give 1907 as the year, and Fr. Placid Podipara gives 1904. The printing of 1919 is below.",
+        source: [
+          travancoreGazette("1908MAR17", 32, "17 March 1908"),
+          sources.harp14,
+          sources.appassery,
+          sources.podipara,
+        ],
+      },
+      {
+        year: "1908",
+        title: "Qeryānē w-Ewangelyōn",
+        info: "The readings and the Gospels, by Fr. Kalappura. The gazette calls it “The book of lessons and Gospels”. 278 pages. It came out on 1 December 1908, in 400 copies. The library at Mangalapuzha has readings and Gospels for the feasts, with a calendar, which must be this book.",
+        source: [
+          travancoreGazette("1909MAR16", 65, "16 March 1909"),
+          sources.harp14,
+          sources.mangalapuzha,
+        ],
+      },
+      {
+        year: "1908",
+        title: "Clothing and profession of the Carmelite sisters",
+        info: "The rites in Syriac. The Harp gives them among the books of Fr. Kalappura, but a book on the diocese of Ernakulam says that Mar Louis Pareparambil translated and printed them. Cyril Korolevskij names a rite for the clothing of the Carmelite Tertiaries, which must be the same.",
+        source: [
+          sources.harp14,
+          sources.ernakulam1936,
+          sources.korolevskij,
+          sources.vellian,
+        ],
       },
       {
         year: "1908",
         title: "Teshmeshtā d-Shammāshā d-Qūdāshā da-Shlīḥē",
-        info: "The part of the server at the Qurbānā, by Fr. Kalappura. It was printed again in 1946 and 1954.",
-        source: [sources.kalappuraList],
+        info: "The part of the server at the Qurbānā, by Fr. Kalappura. The Harp has it twice, the second time without a year. It was printed again in 1946 and 1954.",
+        source: [sources.kalappuraList, sources.harp14],
       },
       {
         year: "1909",
         title: "Methodus Officiorum pro diebus festivis",
         syriac: "ܡܝܬܐܕܘܣ ܕܬܫܡ̈ܫܬܐ ܕܝܘ̈ܡܐ ܥܐܕܢܝ̈ܐ",
         reading: "Mētādōs d-ṯeshmshāṯā d-yawmē ʿēdānāyē",
-        info: "The prayers of the feast days, collected by Fr. Andrews Kalappura, 316 and 68 pages. The title page has 1909, and the library of Bonn says that it came out in 1910. Fr. George Puthenpura edited it again in 1950 and 1959. Those two were printed at Mannanam with 205 pages, and they are given there.",
+        info: "The prayers of the feast days, collected by Fr. Andrews Kalappura, 316 and 68 pages. It came out on 25 December 1909, in 500 copies. Fr. George Puthenpura edited it again in 1950 and 1959. Those two were printed at Mannanam with 205 pages, and they are given there.",
         scans: [bonn(3724124)],
+        other: [urbaniana(32793)],
+        source: [travancoreGazette("1910JUN21", 39, "21 June 1910")],
       },
       {
         year: "1910",
         title: "Book of the Magnet",
         reading: "Kṯāḇā d-magnāṭīs rūḥānāyā",
-        info: "A spiritual book by Patriarch Joseph II of the Chaldeans. The calendar of the University of Madras for 1937–38, where it is a set book, says that it was printed at the Puthenpally seminary. Mar Aprem’s list has Ernakulam. It is also in the list of Fr. Kalappura’s books, so he may have prepared it. 378 pages. The library at Vadavathoor has a second part.",
+        info: "A spiritual book by Patriarch Joseph II of the Chaldeans. Fr. Kalappura bought a manuscript of it, corrected it and printed it, and the manuscript is now in the library of the Mangalapuzha seminary. 400 pages in two parts, with the contents in Malayalam. It was a set book at the University of Madras. Mar Aprem’s list has Ernakulam as the place, and 378 pages. The library at Vadavathoor has a second part.",
         other: [dharmaram(40845), vadavathoor("248.27 JOS-K")],
-        source: [sources.madras, sources.marApremTrichur],
+        source: [sources.harp14, sources.madras, sources.marApremTrichur],
       },
       {
         year: "1912",
         title: "Ordo Missae Syro-Chaldaeo-Malabaricae cum translatione Latina",
-        syriac: "ܩܘܕܫܐ ܕܫܠܝ̈ܚܐ",
-        reading: "Qūdāshā da-shlīḥē",
-        info: "The Qurbānā in Syriac with a Latin translation, by Fr. Kalappura. The Christian Musicological Society of India has it as Sacrum Beatorum Apostolorum. Gorgias Press printed it again in 2013 under the name of Mar Aloysius Pareparambil.",
+        info: "The Qurbānā in Syriac, with a Latin translation beside it. The large edition, 71 pages, printed in red and black, with the words “Sacrum Apostolorum” above the title. The Harp gives it among the books of Fr. Kalappura. Fr. George Appassery says that it is by Mar Louis Pareparambil, and Gorgias Press printed it again under his name in 2013.",
         other: [
-          cmsi("no-450-to-401/qurbana-thaksa"),
+          urbaniana(62980),
+          pio("991000297609807616"),
           {
             label: "Gorgias Press",
             href: "https://www.gorgiaspress.com/aloysius-pareparambil",
           },
         ],
+        source: [sources.harp14, sources.appassery],
       },
       {
         year: "1912",
-        title: "Qūdāshā da-Shlīḥē Ṭūḇānē",
-        info: "The first Qūdāshā, in Syriac only. The list of Fr. Kalappura’s books has it apart from the Syriac and Latin book of the same year. A copy at Trichur, of one or the other, has 128 pages.",
-        source: [sources.kalappuraList, sources.marApremTrichur],
+        title: "Sacrum Beatorum Apostolorum quod est Sacrum primum",
+        syriac: "ܩܘܕܫܐ ܕܫܠܝ̈ܚܐ ܛܘ̈ܒܢܐ ܕܗܘܝܘ ܩܘܕܫܐ ܩܕܡܝܐ",
+        reading: "Qūdāshā da-shlīḥē ṭūḇānē d-hūyū qūdāshā qaḏmāyā",
+        info: "The Qūdāshā of the Apostles, by Fr. Kalappura. A small book of 128 pages, with the Syriac and the Latin on facing pages.",
+        other: [
+          cmsi("no-450-to-401/qurbana-thaksa"),
+          urbaniana(32814),
+          pio("991000293869807616"),
+        ],
+        source: [sources.harp14, sources.marApremTrichur],
       },
       {
         year: "1913",
@@ -811,22 +1039,35 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1913",
         title: "Suriyani Moolapadam",
-        info: "A first book of Syriac, by Fr. Kalappura. Mar Thoma Sleeha Press.",
-        other: [dharmaram(19120), vadavathoor("492.35 KAL-S")],
+        info: "A grammar for beginners, by Fr. Kalappura, 275 and 40 pages. It also has the letter Orientalium Dignitas of Pope Leo XIII in Syriac and Latin, and a Syriac letter of the Chaldean patriarch of 1895. The gazette calls it “Principles of Syriac Grammar”, and says that 500 copies were printed. Mar Thoma Sleeha Press.",
+        other: [
+          dharmaram(19120),
+          vadavathoor("492.35 KAL-S"),
+          urbaniana(32801),
+        ],
+        source: [
+          travancoreGazette("1914MAY05", 57, "5 May 1914"),
+          sources.harp14,
+        ],
       },
       {
         year: "1914",
         title: "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum",
-        info: "Fr. Kalappura’s reprint of the Roman ritual of 1845, printed by A. Joseph.",
-        other: [cmsi("no-1500-to-1451?start=10#:~:text=RR-1468")],
+        info: "Fr. Kalappura’s reprint of the Roman ritual of 1845, printed by A. Joseph. 191 pages.",
+        other: [
+          cmsi("no-1500-to-1451?start=10#:~:text=RR-1468"),
+          urbaniana(32832),
+        ],
       },
       {
         year: "1917",
         title: "Breviary for Sundays and ordinary days",
         reading: "Kṯāḇā d-ṯeshmeshtā d-ḥadbshambā wad-yawmāṯā shḥīmē",
         info: "By Fr. Kalappura. 480, 114 and 84 pages.",
+        other: [urbaniana(32802)],
         source: [
           sources.kalappuraList,
+          sources.harp14,
           sources.moolan,
           sources.marApremTrichur,
         ],
@@ -835,59 +1076,97 @@ export const syroMalabarPresses: Press[] = [
         year: "1917",
         title: "Spar Ṣaprē",
         info: "The book of the morning prayers, by Fr. Kalappura.",
-        source: [sources.kalappuraList],
+        source: [sources.kalappuraList, sources.harp14],
       },
       {
         year: "1917",
         title: "Spar Ramshē",
         info: "The book of the evening prayers, by Fr. Kalappura.",
-        source: [sources.kalappuraList],
+        source: [sources.kalappuraList, sources.harp14],
       },
       {
         year: "1917",
         title: "Kṯāḇā d-Bāʿūṯā",
-        info: "The book of the Rogation, by Fr. Kalappura.",
-        source: [sources.kalappuraList],
+        info: "The name means “the book of the petition”, and it may be the prayers of the three-day fast. The Harp also gives a Kṯāḇā d-Ḇāʿūṯā da-ḇ-Ṣaprā of 1917, with the prayers before and after the Qurbānā, which may be the same book.",
+        source: [sources.kalappuraList, sources.harp14],
       },
       {
         year: "1918",
         title: "Kṯāḇōnā da-Ḥlāp Krīhē",
         info: "A booklet for the sick, by Fr. Kalappura. In 1919 it was printed again together with the Ṭumsōn Burkāṯā, 229 pages.",
-        source: [sources.kalappuraList, sources.marApremTrichur],
+        source: [
+          sources.kalappuraList,
+          sources.harp14,
+          sources.marApremTrichur,
+        ],
       },
       {
         year: "1919",
         title: "Ṭumsā d-Aqlērōs",
-        info: "The burial service for the clergy, by Fr. Kalappura. The edition of 1945 is below.",
+        info: "Fr. Kalappura’s manual of 1908, or a part of it, printed again. It is not in the list of The Harp. The burial service of 1945, below, has the same name.",
         source: [sources.kalappuraList],
+      },
+      {
+        year: "c. 1920",
+        title: "Syro-Malabar Missal, second edition",
+        info: "The missal of 1906, corrected by Fr. Kalappura. His jubilee book says that he brought out the missal twice in thirteen years, and Mar Thomas Kurialacherry, Bishop of Changanacherry, praises the new edition in a letter of 27 November 1920.",
+        source: [sources.jubilee1920],
+      },
+      {
+        year: "1920",
+        title: "Silver jubilee of Fr. Andrews Kalappura",
+        info: "A report on the feast of his 25 years as teacher of Syriac, with the story of his life, in Malayalam. A few pages are in Syriac. 70 pages. The Urbaniana library has another book on the jubilee, of 1921, with 48 pages in Malayalam, Syriac and English, and the Teresianum has a report of 38 pages.",
+        scans: [gpura("1920-kalappurakkal-anthrayos-malpan-silver-jubilee")],
+        other: [
+          urbaniana(32667, "Urbaniana, 1921"),
+          teresianum(59051, "Teresianum, report"),
+        ],
       },
       {
         year: "1921",
         title: "Ṭumsōn Burkāṯā",
         info: "Blessings, collected by Fr. Kalappura. The list of his books has it twice under this year, once alone and once with the booklet for the sick. The later editions, of 1951 and 1961, are from Mannanam.",
-        source: [sources.kalappuraList, sources.moolan],
+        source: [sources.kalappuraList, sources.harp14, sources.moolan],
       },
       {
         year: "1922",
         title: "Penqīṯā l-Deḇḥā",
-        info: "By Fr. Kalappura. The list of his books writes it as “Penqisa l’Devha”. From the name it must be a book for the Qurbānā.",
-        source: [sources.kalappuraList],
+        info: "By Fr. Kalappura. The name means “the book for the sacrifice”, so it must be for the Qurbānā.",
+        source: [sources.kalappuraList, sources.harp14],
       },
       {
         year: "1922",
         title: "Colloquial Phrases and Short and Easy Dialogues",
-        info: "By Fr. Kalappura. I do not know how much of it is in Syriac.",
-        source: [sources.kalappuraList],
+        reading: "Peṯgāmē ʿenyānāyē w-sūwāḏē karyē wa-ḏlīlē",
+        info: "A small book for learning to speak Syriac, by Fr. Kalappura, 24 pages. It has the phrases in English and then in Syriac, for 13 occasions, such as meeting, parting, thanking and asking for news.",
+        source: [sources.harp14, sources.kalappuraList],
       },
       {
         year: "1923",
-        title: "The “Rasa”, the Syriac Pontifical High Mass",
-        info: "The Rāzā in Malayalam, 146 pages, and translated into English by Fr. Kalappura, 152 pages. The catalogue of Dharmaram College and the list of Fr. Kalappura’s books have 1924 for the English one.",
-        scans: [gpura("1923-rasa-kaldaya-suriyani", "gpura.org, Malayalam")],
+        title: "Rasa, in Malayalam",
+        info: "The Rāzā put into Malayalam by Fr. Kalappura, with all the prayers of the Qurbānā. The title page has 30 November 1923. The scan has 146 pages. An explanation of the Rāzā in Malayalam, also by him, had come out earlier in the same year.",
+        scans: [gpura("1923-rasa-kaldaya-suriyani")],
+        other: [urbaniana(32673)],
+        source: [
+          karmelaKusumam(
+            "1923-04-apr-karmalakusumam-book-021-issue-04",
+            "April 1923",
+          ),
+        ],
+      },
+      {
+        year: "1924",
+        title: "The “Rasa”, or the Syriac Pontifical High Mass",
+        info: "The Rāzā in English, by Fr. Kalappura. He made it after the solemn Rāzā at the Marian Congress in Madras. 148 pages. It cost one rupee, and the Malayalam book twelve annas.",
         other: [
-          cmsi(
-            "no-150-to-101/the-rasa-the-syriac-pontifical-high-mass",
-            "CMSI, English",
+          cmsi("no-150-to-101/the-rasa-the-syriac-pontifical-high-mass"),
+          urbaniana(32806),
+          pio("991000293839807616"),
+        ],
+        source: [
+          karmelaKusumam(
+            "1924-04-apr-karmalakusumam-book-022-issue-04",
+            "April 1924",
           ),
         ],
       },
@@ -895,29 +1174,39 @@ export const syroMalabarPresses: Press[] = [
         year: "1926",
         title: "Methodus Officiorum pro diebus festivis",
         reading: "Mētādōs d-ṯeshmshāṯā d-yawmē ʿēdānāyē",
-        info: "Fr. Kalappura’s book of 1909, printed again.",
-        source: [sources.kalappuraList],
+        info: "Fr. Kalappura’s book of 1909, printed again. Cyril Korolevskij names a Book of Vespers of 1926 from Verapoly, which may be this one.",
+        source: [sources.kalappuraList, sources.korolevskij],
       },
       {
         year: "1928",
         title: "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum",
-        reading: "Ṭaḵsā kaldāyā d-ṯeshmeshtā d-rāzē qaddīshē",
+        reading: "Ṭaḵsā kaldāyā d-ṯeshmeshtā d-rāzē qandīshē",
         info: "The ritual of 1914, printed again by Fr. Kalappura.",
-        source: [sources.kalappuraList],
+        source: [sources.kalappuraList, sources.harp14],
       },
       {
         year: "1929",
         title: "Ṭumsā",
-        reading: "Ṭumsā l-yuṯrānā ʿēttānāyā",
+        reading: "Ṭumsā l-yuṯrān ʿēttānāyē",
         info: "The burial service, by Fr. Kalappura.",
-        source: [sources.maniyattu, sources.kalappuraList],
+        source: [sources.maniyattu, sources.kalappuraList, sources.harp14],
+      },
+      {
+        year: "1929",
+        title: "Lectionary with the order of services",
+        reading: "Kṯāḇā d-ṭūkkāsē wad-qeryānē",
+        info: "Fr. Kalappura’s lectionary of 1906, printed again. The first page has the readings “of the New and the Old Testament, according to the Chaldean order of Malabar”. 442 pages.",
+        other: [pio("991000295969807616")],
       },
       {
         year: "1940",
         title: "Syriac–Malayalam Dictionary",
         info: "Fr. Kalappura’s dictionary, enlarged by Fr. Mathew Vadakkel. It has 670 pages and an appendix.",
         scans: [archive("SyriacMalayalamDictionary")],
-        other: [cmsi("no-100-to-51/syriac-to-malayalam-dictionary")],
+        other: [
+          cmsi("no-100-to-51/syriac-to-malayalam-dictionary"),
+          pio("991000716279807616"),
+        ],
       },
       {
         year: "1941",
@@ -944,8 +1233,11 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1946",
         title: "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum",
-        info: "The Roman ritual of 1845, printed again by Fr. George Puthenpura at the Mar Thoma Sleeha Press, Alwaye. The permission of Archbishop Augustine Kandathil for the reprint is dated 5 March 1947.",
-        other: [cmsi("no-450-to-401/ordo-chaldaicus")],
+        info: "The Roman ritual of 1845, printed again by Fr. George Puthenpura at the Mar Thoma Sleeha Press, Alwaye. The permission of Archbishop Augustine Kandathil for the reprint is dated 5 March 1947. 150 pages.",
+        other: [
+          cmsi("no-450-to-401/ordo-chaldaicus"),
+          pio("991000294149807616"),
+        ],
       },
       {
         year: "1946",
@@ -975,6 +1267,7 @@ export const syroMalabarPresses: Press[] = [
         title: "Ṭumsā d-Ṯeshmeshtā d-ʿAnnīdē",
         syriac: "ܛܘܡܣܐ ܕܬܫܡܫܬܐ ܕܥܢܝ̈ܕܐ",
         info: "The services for the dead, collected by Fr. Andrews Kalappura and edited by Fr. George Puthenpura. Printed at the Mar Thoma Sleeha Press, Alwaye, 92 pages. The permission of Archbishop Augustine Kandathil is dated 4 July 1947. It was printed again at Mannanam in 1960.",
+        other: [pio("991000294109807616")],
         source: [sources.printedCopy, sources.palackal],
       },
       {
@@ -995,6 +1288,14 @@ export const syroMalabarPresses: Press[] = [
         reading: "Ṭaḵsā d-ṯeshmeshtā d-ḥadbshambā wad-yawmāṯā shḥīmē",
         info: "The breviary of 1876 printed again. J. P. M. van der Ploeg, who had a copy, says that it is from Alwaye.",
         other: [vadavathoor("264.034 ANO-T")],
+      },
+      {
+        year: "1953",
+        title: "Services of Holy Week",
+        reading: "Teshmeshtā d-Shāḇōʿā Rambā",
+        info: "By Fr. Mathew Vadakkel. Mar Thoma Sleeha Press, Alwaye, 195 pages.",
+        other: [pio("991000295709807616")],
+        source: [sources.mangalapuzha],
       },
       {
         year: "1956",
@@ -1020,13 +1321,14 @@ export const syroMalabarPresses: Press[] = [
             "gpura.org, with the book of 1962",
           ),
         ],
+        other: [pio("991000297909807616")],
       },
       {
         year: "1962",
         title: "Syro-Malabar Sabhayude Kurbana Kramam",
         info: "The Qurbānā in Malayalam, with some parts in Syriac, printed at the Mar Thoma Sleeha Press, Alwaye. The approval of the bishops is dated 3 July 1962. It has 56 pages, and the Syriac Ṭaḵsā of 1960 is bound with it.",
         scans: [gpura("1962-syro-malabar-sabhayude-kurbana-kramam")],
-        other: [harvard("990009381330203941")],
+        other: [harvard("990009381330203941"), pio("991000297989807616")],
       },
       {
         year: "1962",
@@ -1065,6 +1367,30 @@ export const syroMalabarPresses: Press[] = [
         info: "The book of 1960 printed again at the Mar Thoma Sleeha Press, Alwaye, with the same approval. The Qurbānā in Malayalam is at the other end of the volume, with its own title page of 1967.",
         scans: [archive("unset0000jose")],
         other: [cmsi("no-50-to-1/syriac-missal-of-the-syro-malabar-church")],
+      },
+      {
+        year: "Undated",
+        title: "Ṣlōṯā d-Ṯeshmeshtā ʿĒttānāytā",
+        info: "The prayers of the church office, by Fr. Kalappura. The Harp gives no year for this book, nor for the three that follow here.",
+        source: [sources.harp14],
+      },
+      {
+        year: "Undated",
+        title: "Ṭūyāḇā l-Qūrāḇ Qurbānā",
+        info: "The preparation for the Qurbānā, by Fr. Kalappura. His book of 1898 from Mannanam has almost the same name.",
+        source: [sources.harp14],
+      },
+      {
+        year: "Undated",
+        title: "Perunal Namaskaram",
+        info: "The prayers of the feasts, by Fr. Kalappura. The Harp gives the name in Malayalam.",
+        source: [sources.harp14],
+      },
+      {
+        year: "Undated",
+        title: "Ṭumsā d-Ṯeshmeshtā d-ʿAnnīdē",
+        info: "The services for the dead, by Fr. Kalappura, for the use of the clergy. Fr. George Puthenpura edited it again in 1948 and 1960.",
+        source: [sources.harp14],
       },
     ],
   },
@@ -1120,6 +1446,7 @@ export const syroMalabarPresses: Press[] = [
           cmsi(
             "no-50-to-1/kerala-kaldaaya-suriyaani-reethile-thirukkarmma-geethangal",
           ),
+          pio("991000296589807616"),
         ],
       },
       {
@@ -1150,19 +1477,11 @@ export const syroMalabarPresses: Press[] = [
   {
     id: "other",
     name: "Other presses, and books without a known press",
-    years: "1893–2023",
+    years: "1899–2025",
     about: [
       "These presses have only one or two books each in this list, and in some of the books the press is not named. Most of the later ones are school books and study books from Kottayam and nearby places.",
     ],
     books: [
-      {
-        year: "1893",
-        title: "Preparation for the Qurbānā",
-        reading: "Kṯāḇā d-ṭūyāḇā d-qūrāḇ qurbānā",
-        info: "The catalogue does not name the press. The book of 1898 from Mannanam has a similar title. Fr. Placid Podipara says that the preparation was printed as a separate book in the time of Bishop Lavigne, who was here from 1887 to 1896.",
-        other: [vadavathoor("264.01503 KTA")],
-        source: [sources.podipara],
-      },
       {
         year: "1899",
         title: "Suriyani Vyakarana Praveshanam",
@@ -1187,13 +1506,16 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1907",
         title: "Ṭaḵsā d-Qūrāḇ Rāzā",
-        info: "60 pages. The catalogues do not name the press.",
+        info: "60 pages. The catalogues do not name the press. It may be Fr. Kalappura’s book of the same year, which is under Puthenpally.",
         other: [dvk(7045), vadavathoor("264.01503 THA-07")],
       },
       {
         year: "1929",
         title: "Breviary for the feasts",
-        info: "Printed at Changanacherry.",
+        reading:
+          "Ṭaḵsā da-ṣlāwāṯā w-mazmōrē w-da-sṭar d-ṯeshmshāṯā ʿēttānāyāṯā d-yawmāṯā d-ʿēdē",
+        info: "The breviary of 1890 from Mannanam, printed again at Changanacherry. 322 pages.",
+        other: [pio("991000293769807616")],
         source: [sources.moolan],
       },
       {
@@ -1205,11 +1527,12 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1946",
         title: "Teshmeshtā d-Shammāshā d-Qūdāshā da-Shlīḥē",
-        info: "The part of the server at the Qurbānā. The catalogue does not name the press. It was first printed at Puthenpally in 1908, and at Ernakulam in 1954.",
+        info: "The part of the server at the Qurbānā. The catalogue does not name the press. It was first printed at Puthenpally in 1908, and at Ernakulam in 1954. The library at Mangalapuzha has it under the name of Fr. George Puthenpura.",
         other: [
           vadavathoor("492.3 ANO-T"),
           dharmaram(41034, "Dharmaram, 1954"),
         ],
+        source: [sources.mangalapuzha],
       },
       {
         year: "1947",
@@ -1248,6 +1571,12 @@ export const syroMalabarPresses: Press[] = [
         other: [harvard("990044451630203941")],
       },
       {
+        year: "1997",
+        title: "Suriyani Bhashapathanasamgraham",
+        info: "A short grammar of Syriac in verse, by Fr. Emmanuel Thelly, CMI. Denha Services, Manganam, Kottayam.",
+        source: [sources.harp14],
+      },
+      {
         year: "1999",
         title: "Syriac–English–Malayalam Lexicon",
         info: "By Fr. Emmanuel Thelly. Deepika Book House, Kottayam.",
@@ -1277,8 +1606,25 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "2015",
         title: "Syriac East, class XI",
-        info: "The school book of the government of Kerala for the higher secondary course.",
-        scans: [malankara("syriac-east-class-xi-higher-secondary-course")],
+        info: "The school book of the government of Kerala for the first year of the higher secondary course.",
+        scans: [
+          malankara("syriac-east-class-xi-higher-secondary-course"),
+          {
+            label: "Government of Kerala",
+            href: "https://samagra.kite.kerala.gov.in/files/samagra-resource/uploads/tbookscmq/Class_XI/Syriaceastfinal/SyriacEast.pdf",
+          },
+        ],
+      },
+      {
+        year: "2015",
+        title: "Syriac, class XII",
+        info: "The school book for the second year, 130 pages. The title page has only “Syriac”, but the government’s site gives it as East Syriac. The Syriac letters do not show in the file, because its font is missing.",
+        scans: [
+          {
+            label: "Government of Kerala",
+            href: "https://samagra.kite.kerala.gov.in/files/samagra-resource/uploads/tbookscmq/Class_XII/SyriacEast/SyriacEast.pdf",
+          },
+        ],
       },
       {
         year: "2017",
@@ -1308,6 +1654,12 @@ export const syroMalabarPresses: Press[] = [
         scans: [malankara("ramsha-shushroosha-ramsa-prayers-in-syriac")],
       },
       {
+        year: "2025",
+        title: "Holy Qurbānā of the Syro-Malabar Church, the Order of Rāzā",
+        info: "The most solemn form of the Qurbānā, in English, with Syriac prayers in an appendix. Published by the synod of the bishops. 725 pages.",
+        other: [urbaniana(227781), pio("991001737301807616")],
+      },
+      {
         year: "Undated",
         title: "Ṭaḵsā d-Mawmyānūṯā",
         syriac: "ܛܟܣܐ ܕܡܘܡܝܢܘܬܐ",
@@ -1327,12 +1679,6 @@ export const syroMalabarPresses: Press[] = [
       },
       {
         year: "Undated",
-        title: "Services of Holy Week",
-        info: "By Fr. Mathew Vadakkel. The catalogue writes the Syriac title as “Theshmestha d Shaboaa Rabba”, and does not name the press.",
-        source: [sources.mangalapuzha],
-      },
-      {
-        year: "Undated",
         title: "Songs of the Blessed Mary",
         info: "Hymns to Our Lady, by Ignatius Menachery. The catalogue writes the Syriac title as “Zmirtha d Marth Maryam Tuvanitha”, and does not name the press.",
         source: [sources.mangalapuzha],
@@ -1344,7 +1690,7 @@ export const syroMalabarPresses: Press[] = [
     name: "Books still to be checked",
     years: "1875–1984",
     about: [
-      "I found these in the catalogues of the libraries in Bangalore, Vadavathoor and Alwaye, and in printed lists of books, but the details are too short to be sure what they are. Some may be other copies of books that are given above, and one or two may not be in Syriac. If you can see one of them, a photo of the title page would help.",
+      "I found these in the catalogues of the libraries in Bangalore, Vadavathoor, Alwaye and Rome, and in printed lists of books, but the details are too short to be sure what they are. Some may be other copies of books that are given above, and one or two may not be in Syriac. If you can see one of them, a photo of the title page would help.",
     ],
     books: [
       {
@@ -1360,28 +1706,16 @@ export const syroMalabarPresses: Press[] = [
         source: [sources.moolan],
       },
       {
-        year: "1886",
-        title: "Ṭaḵsā da-Ṣlāwāṯā w-Mazmōrē",
-        info: "A book of prayers from Mannanam. The breviary of 1890 begins with the same words, so it may be that book with a wrong year.",
-        source: [sources.oussani],
-      },
-      {
         year: "1904",
         title: "Liber lectionum",
         reading: "Kṯāḇā d-qeryānē",
-        info: "By Fr. Kalappura. It may be his lectionary of 1906.",
+        info: "By Fr. Kalappura. It may be the book of readings in which the missal of 1904 is bound, or the lectionary of 1906.",
         other: [vadavathoor("264.01503 KAL-K")],
-      },
-      {
-        year: "1908",
-        title: "Oblatus a sacerdotibus ritus Syro-Chaldaici",
-        info: "The library has only this part of the title, “offered by the priests of the Syro-Chaldaic rite”. 23 pages. It may be only in Latin.",
-        other: [dharmaram(12690), dharmaram(19174, "second copy")],
       },
       {
         year: "1919",
         title: "Ordo precum in ecclesia recitandarum",
-        info: "Mannanam, 1919 and 1928, in Syriac. They are probably earlier editions of the Malayalam and Syriac prayer book of 1955, which is under Mannanam.",
+        info: "Mannanam, 1919 and 1928, in Syriac. They are probably earlier editions of the Malayalam and Syriac prayer books of 1949 and 1955, which are under Mannanam.",
         source: [sources.moolan],
       },
       {
@@ -1409,17 +1743,16 @@ export const syroMalabarPresses: Press[] = [
         other: [vadavathoor("264.01503 THA-34")],
       },
       {
+        year: "1937",
+        title: "Kunosh Margonyotho Suryoyotho",
+        info: "A Syriac reader by Fr. Thomas Arayathinal, with a glossary and a translation, for the students of the University of Madras. The name is in the West Syriac pronunciation, so it may be in West Syriac letters only. The Collection of Syriac Gems of 1967, under Mannanam, has the same name and is in both letters.",
+        source: [sources.harp14, sources.travancore],
+      },
+      {
         year: "1943",
         title: "Services of Holy Saturday",
         info: "Fr. Jacob Vellian says that it was printed again in 1943. The year may be a mistake for 1933.",
         source: [sources.vellian],
-      },
-      {
-        year: "1954",
-        title: "Burial service for lay people",
-        reading: "Kṯāḇā d-qūrrāsṯā d-ʿannīdē bnay ʿālmā",
-        info: "It may be the book of the Mar Narsai Press, Trichur, which belongs to the Church of the East.",
-        other: [vadavathoor("264.018085 KTA")],
       },
       {
         year: "1956",
@@ -1436,15 +1769,15 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "Undated",
         title: "Thirukarma Geethangal",
-        info: "Mannanam, 259 pages. It may be the hymn book of 1906, or a later printing of it.",
+        info: "Mannanam, 259 pages. It must be another printing of the hymn book of 1906, which has 279 pages. The one of 1949 has 276.",
         other: [dvk(7327)],
       },
       {
         year: "Undated",
         title: "Office for the feast days",
         reading: "Ṭaḵsā da-ṣlōṯā",
-        info: "Mannanam. It may be one of the breviaries given above.",
-        other: [dharmaram(40833)],
+        info: "Mannanam. It may be one of the breviaries given above. The Urbaniana library has an office for the feasts with 440 pages, but without the place and the year.",
+        other: [dharmaram(40833), urbaniana(32796)],
       },
       {
         year: "Undated",
@@ -1483,9 +1816,37 @@ export const syroMalabarPresses: Press[] = [
       },
       {
         year: "Undated",
-        title: "Clothing of the Carmelite Tertiaries",
-        info: "A rite in Syriac, printed before about 1933. Fr. Jacob Vellian also names an order for the clothing of nuns, printed by Mar Louis Pareparambil.",
-        source: [sources.korolevskij, sources.vellian],
+        title: "Malayalam–Syriac dictionary",
+        info: "184 pages, without a title page. A book of 1922 names such a dictionary among the works of Fr. Kalappura, and The Harp says that he could not finish it. This may be the part that was printed. The library at Mangalapuzha has a Malayalam–Syriac lexicon too.",
+        other: [urbaniana(32792)],
+        source: [sources.outline1922, sources.harp14, sources.mangalapuzha],
+      },
+      {
+        year: "Undated",
+        title: "Book of Tobit",
+        reading: "Kṯāḇā d-Ṭōḇīṯ",
+        info: "The library at Mangalapuzha has it as a book of its own. The whole Book of Tobit was read for the B.A. in Syriac at the University of Travancore in 1942, so it may have been printed here for the students.",
+        source: [sources.mangalapuzha, sources.travancore],
+      },
+      {
+        year: "Undated",
+        title: "Syriac Grammar",
+        reading: "Gramaṭīqī d-leshānā suryāyā",
+        info: "The catalogue at Mangalapuzha has only “Isaac” for the author. This may be Isaac Simon, the printer from Mosul, or the book may be from Iraq.",
+        source: [sources.mangalapuzha],
+      },
+      {
+        year: "Undated",
+        title: "The seven sacraments of the Church",
+        reading: "Mawdʿānūṯā ʿal rāzē shaḇʿā d-ʿēḏaṯ qūḏshā",
+        info: "The catalogue at Mangalapuzha gives no author, no press and no year. It may be a Chaldean book.",
+        source: [sources.mangalapuzha],
+      },
+      {
+        year: "Undated",
+        title: "Qūdāshā da-Shlīḥē Ṭūḇānē",
+        info: "The Qūdāshā of the Apostles. The catalogue at Mangalapuzha has it under the name P. Cruse, which I have not found anywhere else.",
+        source: [sources.mangalapuzha],
       },
     ],
   },
