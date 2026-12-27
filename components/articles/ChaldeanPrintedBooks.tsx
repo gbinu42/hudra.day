@@ -15,11 +15,11 @@ export default function ChaldeanPrintedBooks() {
     <>
       <p>
         This is a list of the Syriac books printed for the Chaldean Church, or
-        by Chaldean authors and editors, from the Roman missal of 1767 up to our
+        by Chaldean authors and editors, from the seventeenth century up to our
         own time. It has service books, Bibles, grammars, dictionaries and
-        catechisms. One older book is here too, the Codex liturgicus of Assemani
-        (Rome, 1749–50), because it has the first printed text of the baptism
-        service. Wherever I found a free scan, there is a link to it.
+        catechisms. The Codex liturgicus of Assemani (Rome, 1749–50) is here
+        too, because it has the first printed text of the baptism service.
+        Wherever I found a free scan, there is a link to it.
       </p>
       <p>
         The books are arranged by press. The presses are in the order of their
@@ -72,8 +72,11 @@ export default function ChaldeanPrintedBooks() {
         catalogues of{" "}
         <Ext href="https://digitale-sammlungen.ulb.uni-bonn.de/">Bonn</Ext>,{" "}
         <Ext href="https://archive.org/details/bethmardutho">Beth Mardutho</Ext>
-        , Harvard, Princeton, the French National Library, HathiTrust and Google
-        Books. The details of the books from Tbilisi are from{" "}
+        , Harvard, Princeton, the French National Library, HathiTrust, Google
+        Books, the <Ext href="https://opac.vatlib.it/stp">Vatican Library</Ext>,
+        the Oriental Institute in Rome and the{" "}
+        <Ext href="https://opac.sbn.it/">Italian union catalogue</Ext>. The
+        details of the books from Tbilisi are from{" "}
         <Ext href="https://subaran.com/en/books">
           the site of the Chaldean mission in Georgia
         </Ext>

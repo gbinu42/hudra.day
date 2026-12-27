@@ -217,6 +217,9 @@ export function PressList({ presses }: { presses: Press[] }) {
         <section key={press.id}>
           <Heading id={press.id}>
             {press.place ? `${press.name}, ${press.place}` : press.name}
+            <span className="font-normal text-slate-500">
+              {"\u00A0"}({press.books.length})
+            </span>
           </Heading>
           {press.about?.map((text) => (
             <p key={text} className="my-3! text-left hyphens-none">

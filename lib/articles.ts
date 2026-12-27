@@ -75,7 +75,7 @@ export const articles: Article[] = [
     date: "2026-12-25",
     author: "Binu George",
     description:
-      "A list of the Syriac books printed for the Chaldean Church in Rome, Mosul, Urmia, Paris, Leipzig, Chicago, Baghdad and Tbilisi from 1767 onwards, with links to free scans.",
+      "A list of the Syriac books printed for the Chaldean Church in Rome, Mosul, Urmia, Paris, Leipzig, Chicago, Baghdad and Tbilisi from the seventeenth century onwards, with links to free scans.",
     keywords: [
       "Chaldean Church",
       "Chaldean books",

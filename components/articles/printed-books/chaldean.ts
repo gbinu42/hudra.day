@@ -9,8 +9,11 @@ import {
   malankara,
   munich,
   openLibrary,
+  pio,
   princeton,
+  sbn,
   sources,
+  vatican,
   type Press,
 } from "./types";
 
@@ -19,8 +22,31 @@ export const chaldeanPresses: Press[] = [
     id: "rome",
     name: "Propaganda Fide and other presses",
     place: "Rome",
-    years: "1749–2002",
+    years: "1617–2002",
     books: [
+      {
+        year: "1617",
+        title: "Synodalia Chaldaeorum",
+        info: "Published by Pietro Strozzi and printed by Bartolomeo Zannetti. It has the letter of the synod of 1616 under the patriarch Elia to Pope Paul V, a sermon of Archbishop Timothy of Amed, poems in praise of the Pope by Archbishop Gabriel, and prayers used by the Chaldeans. The poems are in Syriac, with a Latin translation. 86 pages. I have not seen the book.",
+        other: [sbn("VEAE006531")],
+      },
+      {
+        year: "1633",
+        title: "Dottrina christiana",
+        syriac: "ܝܘܠܦܢܐ ܡܫܝܚܝܐ",
+        reading: "Yūlpānā mshīḥāyā",
+        info: "Cardinal Bellarmine’s catechism, with the Italian and the Syriac on facing pages. The translator was the Chaldean priest Yaʿqōḇ Benyāmīn, Giacomo Beniamino in Italian, who had studied in Rome. In the dedication to Pope Urban VIII he writes that he is going home as a missionary and wants to take many copies with him. The book was given away free. 100 pages.",
+        scans: [archive("bub_gb_7slFQq8n_x8C")],
+      },
+      {
+        year: "1634",
+        title: "Alphabetum Chaldaicum",
+        info: "A primer of 11 pages, with the letters, the vowel signs, the syllables, the Lord’s Prayer, the Hail Mary and the Salve Regina, in East Syriac letters and Latin. The letters and vowels have their eastern names, such as alap and ptahha. The alphabets of 1636 and 1797 from the same press are Estrangela and West Syriac.",
+        scans: [
+          munich("bsb10859346"),
+          munich("bsb10921994", "Munich, second copy"),
+        ],
+      },
       {
         year: "1749–50",
         title: "Codex liturgicus ecclesiae universae, volumes I–III",
@@ -55,6 +81,14 @@ export const chaldeanPresses: Press[] = [
         other: [google("KFvloQEACAAJ")],
       },
       {
+        year: "1856",
+        title: "Te Deum",
+        syriac: "ܣܘܓܝܬܐ ܕܡܪܝ ܐܡܒܪܘܣܝܘܣ ܘܕܡܪܝ ܐܓܘܣܛܝܢܘܣ",
+        reading: "Sūḡīṯā d-Mār Ambrōsiyōs wa-d-Mār Aḡōsṭīnōs",
+        info: "“Hymnus SS. Ambrosii et Augustini”, translated into Syriac by Joseph Guriel. 15 pages.",
+        scans: [archive("bub_gb_KjLusGqLXY0C")],
+      },
+      {
         year: "1857",
         title: "Imitation of Christ",
         syriac: "ܬܐܘܡܐ ܡܢ ܟܡܦܝܣ ܥܠ ܕܘܡܝܐ ܕܡܪܢ ܝܫܘܥ ܡܫܝܚܐ",
@@ -69,6 +103,13 @@ export const chaldeanPresses: Press[] = [
         reading: "Qeryānē tēōlōḡāyē ʿal meṯbarnāshānūṯā d-mellaṯ Alāhā",
         info: "Joseph Guriel’s lectures on the Incarnation, mostly in Syriac. 232 pages.",
         scans: [google("lRDttTQ-zDcC")],
+      },
+      {
+        year: "1858",
+        title: "Manuale Sacerdotum",
+        reading: "Kṯāḇā d-īḏāyā d-ḵāhnē",
+        info: "A handbook for priests according to the rite of the Church of the Chaldeans, by Joseph Guriel. The text is in Syriac, with a second title page in Latin. 463 pages.",
+        other: [vatican(11087987), pio("991000293249807616")],
       },
       {
         year: "1860",
@@ -1011,6 +1052,15 @@ export const chaldeanPresses: Press[] = [
       },
       {
         year: "1886",
+        title: "Syllabaire chaldéen",
+        syriac: "ܟܬܒܐ ܕܗܘܓܝܐ",
+        reading: "Kṯāḇā d-hūgāyā",
+        info: "A primer in the dialect of Urmia, 59 pages.",
+        scans: [archive("unset0000anon_k8s8")],
+        other: [sbn("RMS2941591")],
+      },
+      {
+        year: "1886",
         title: "Manual of piety",
         info: "Prayers, meditations and offices. A new edition came out in 1893.",
         scans: [
@@ -1226,6 +1276,12 @@ export const chaldeanPresses: Press[] = [
         reading: "Īlap leshshānāḵ",
         info: "By Hormiz Shisha Gulla. Printed at the press of the Chaldeans.",
         scans: [archive("unset0000unse_o7d0")],
+      },
+      {
+        year: "1934",
+        title: "Sermons of St. Alphonsus Liguori",
+        info: "“Le guide des âmes dans la pratique des vertus”, translated from Italian by Fr. Jean Kerio and printed at the press of the Chaldeans. 366 pages.",
+        other: [pio("991000073069807616")],
       },
       {
         year: "1936",
@@ -1744,6 +1800,13 @@ export const chaldeanPresses: Press[] = [
         scans: [hathi("008435307")],
       },
       {
+        year: "c. 1890",
+        title: "Ṭaḵsā of the Mysteries, Constantinople",
+        reading: "Ṭaḵsā d-rāzē w-quddāshā",
+        info: "The missal with the anaphora of Mar Addai and Mar Mari, 45 large pages in red and black. The place, the year and the printer, A. Zellich, are guesses of the Vatican Library. A note on the cover of its copy says that the book was sent to the exhibition at Senigallia in 1894.",
+        other: [vatican(10455166)],
+      },
+      {
         year: "1951",
         title: "The Bible in the Peshitta version, three volumes, Beirut",
         syriac: "ܦܫܝܛܬܐ",
@@ -1818,11 +1881,6 @@ export const chaldeanPresses: Press[] = [
         title: "Prayers for the commemoration of Rabban Hormizd, Ankawa",
         info: "By the monk Ashur Yaqo al-Bazi.",
         scans: [archive("unset0000unse_z9s8")],
-      },
-      {
-        year: "Undated",
-        title: "Reader for the Chaldeans of Urmia",
-        scans: [archive("unset0000anon_k8s8")],
       },
       {
         year: "Undated",

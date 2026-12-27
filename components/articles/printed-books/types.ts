@@ -150,6 +150,21 @@ export const teresianum = (id: number, label = "Teresianum"): BookLink => ({
   href: `https://biblioteca.teresianum.net/cgi-bin/koha/opac-detail.pl?biblionumber=${id}`,
 });
 
+/** The Vatican Library has a catalogue of its own */
+export const vatican = (id: number, label = "Vatican Library"): BookLink => ({
+  label,
+  href: `https://opac.vatlib.it/stp/detail/${id}`,
+});
+
+/** The common catalogue of the libraries of Italy */
+export const sbn = (
+  id: string,
+  label = "Italian union catalogue",
+): BookLink => ({
+  label,
+  href: `https://opac.sbn.it/bid/${id}`,
+});
+
 /** The gazette printed lists of the books that came out. The day is written as in "1906JAN16" */
 export const travancoreGazette = (
   day: string,

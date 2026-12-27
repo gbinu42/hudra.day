@@ -52,17 +52,18 @@ export default function SyroMalabarPrintedBooks() {
         neither a scan nor a catalogue record online, the small line gives the
         source of the details. “Dharmaram”, “DVK” and “Vadavathoor” are records
         in the catalogues of three seminary libraries, and “Oriental Institute”,
-        “Biblical Institute”, “Urbaniana” and “Teresianum” are records of
-        libraries in Rome. I have not seen the books that have only such a
-        record, so their Syriac names are not given in Syriac letters, and I
-        read them from the spelling of the catalogue. At Vadavathoor the number
-        is the shelf mark. Many of the scans on archive.org have only a Syriac
-        title and do not mention Kerala, so they are hard to find by searching.
-        The Syriac names are also given in English letters, as they are
-        pronounced in Malabar. A line under a letter means that it is soft: ḇ is
-        said as v, ṯ as the th of “thin”, and ḵ is close to an h. A line over a
-        vowel makes it long, and a dot is for Ḥēṯ, Ṭēṯ and Ṣāḏē. The names of
-        people and places have their usual spelling.
+        “Biblical Institute”, “Urbaniana”, “Teresianum” and “Vatican Library”
+        are records of libraries in Rome. I have not seen the books that have
+        only such a record, so their Syriac names are not given in Syriac
+        letters, and I read them from the spelling of the catalogue. At
+        Vadavathoor the number is the shelf mark. Many of the scans on
+        archive.org have only a Syriac title and do not mention Kerala, so they
+        are hard to find by searching. The Syriac names are also given in
+        English letters, as they are pronounced in Malabar. A line under a
+        letter means that it is soft: ḇ is said as v, ṯ as the th of “thin”, and
+        ḵ is close to an h. A line over a vowel makes it long, and a dot is for
+        Ḥēṯ, Ṭēṯ and Ṣāḏē. The names of people and places have their usual
+        spelling.
       </p>
 
       <PressList presses={syroMalabarPresses} />
@@ -93,7 +94,9 @@ export default function SyroMalabarPrintedBooks() {
         at Alwaye. The libraries of the pontifical universities in Rome have
         many of them too, and{" "}
         <Ext href="https://parsifal.urbe.it/parsifal/">Parsifal</Ext> searches
-        these libraries together.
+        these libraries together. The{" "}
+        <Ext href="https://opac.vatlib.it/stp">Vatican Library</Ext> has a
+        catalogue of its own.
       </p>
       <p>
         For the early books I used Fr. Paul Pallath’s{" "}

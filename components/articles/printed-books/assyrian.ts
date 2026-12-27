@@ -8,8 +8,10 @@ import {
   libris,
   munich,
   openLibrary,
+  pio,
   princeton,
   sources,
+  vatican,
   type BookLink,
   type Press,
 } from "./types";
@@ -2449,7 +2451,8 @@ export const assyrianPresses: Press[] = [
         year: "1954",
         title: "Kūrāstā d-ʿAnnīḏē",
         syriac: "ܟܘܪܣܬܐ ܕܥܢܝ̈ܕܐ",
-        info: "The burial service, 519 pages. The list of 1996 calls it Kṯāḇā d-ʿAnnīḏē. (8)",
+        info: "The burial service for lay people. Mar Aprem gives 519 pages, but the library of the Oriental Institute in Rome gives 419. The list of 1996 calls it Kṯāḇā d-ʿAnnīḏē. (8)",
+        other: [pio("991000298019807616")],
         source: [sources.marAprem],
       },
       {
@@ -3495,6 +3498,13 @@ export const assyrianPresses: Press[] = [
         syriac: "ܟܬܒܐ ܕܩܕܡ ܘܕܒܬܪ",
         info: "Edited by Daniel d-Beth Benyamin.",
         scans: [archive("unset0000anon_r3x3")],
+      },
+      {
+        year: "2012",
+        title: "Gospel readings for the whole year",
+        reading: "Kṯāḇā d-ewangelīyōn mparshā d-ḵullāh shattā",
+        info: "The Gospel lectionary, printed at the press of the Church of the East in Chicago. 144 pages, 40 cm high. Mar Dinkha IV gave the copy in the Vatican Library to Pope Francis on 2 October 2014.",
+        other: [vatican(20072012)],
       },
       {
         year: "2014",

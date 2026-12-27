@@ -19,6 +19,7 @@ import {
   travancoreGazette,
   urbaniana,
   vadavathoor,
+  vatican,
   type Press,
 } from "./types";
 
@@ -790,8 +791,8 @@ export const syroMalabarPresses: Press[] = [
         title: "Breviary for Sundays and ordinary days",
         syriac: "ܟܬܒܐ ܕܬܫܡܫܬܐ ܕܚܕܒܫܒܐ ܘܕܝܘ̈ܡܬܐ ܫܚܝܡ̈ܐ",
         reading: "Kṯāḇā d-ṯeshmeshtā d-ḥadbshambā wad-yawmāṯā shḥīmē",
-        info: "The first printed breviary of the Syro-Malabar Church, approved by Archbishop Leonard Mellano on 4 February 1876. It holds the office of one week, which was repeated through the year. The title page has Koonammavu and the press of the Vicariate Apostolic. Fr. Leopold Beccaro, a Carmelite missionary there, worked hard to get it printed, as his obituary says. Fr. Pallath has Puthenpally as the place, which must be a mistake.",
-        other: [teresianum(134159)],
+        info: "The first printed breviary of the Syro-Malabar Church, approved by Archbishop Leonard Mellano on 4 February 1876. It holds the office of one week, which was repeated through the year. The title page has Koonammavu and the press of the Vicariate Apostolic. Fr. Leopold Beccaro, a Carmelite missionary there, worked hard to get it printed, as his obituary says. 569 pages. Fr. Pallath has Puthenpally as the place, which must be a mistake.",
+        other: [teresianum(134159), vatican(10403873)],
         source: [
           sources.kanichikattil,
           sources.pallath,
@@ -1688,11 +1689,17 @@ export const syroMalabarPresses: Press[] = [
   {
     id: "to-check",
     name: "Books still to be checked",
-    years: "1875–1984",
+    years: "1850–2000",
     about: [
       "I found these in the catalogues of the libraries in Bangalore, Vadavathoor, Alwaye and Rome, and in printed lists of books, but the details are too short to be sure what they are. Some may be other copies of books that are given above, and one or two may not be in Syriac. If you can see one of them, a photo of the title page would help.",
     ],
     books: [
+      {
+        year: "c. 1850",
+        title: "Horologium Malabaricum",
+        info: "A breviary of 604 pages without its beginning, bound with the baptism of adults of 1859. The Vatican Library thinks that it was printed in Rome at the press of the Propaganda Fide. I have not found any other mention of a breviary printed there for Malabar.",
+        other: [vatican(10403868)],
+      },
       {
         year: "1875",
         title: "Letters from Rome about the Mellus schism",
@@ -1765,6 +1772,12 @@ export const syroMalabarPresses: Press[] = [
         title: "Ṭaḵsā da-Ṣlōṯā",
         info: "It may be the Malayalam book of Corepiscopa Raphael Vattakuzhi, which is in the list of the Assyrian Church.",
         other: [vadavathoor("264.023 ANO-T")],
+      },
+      {
+        year: "2000",
+        title: "The Order of the Third Sanctification",
+        info: "By Fr. Robert Matheus, Kottayam, 330 pages. The catalogues give the Syriac name as “Taksha d’Qoudasha Tlithaya”, which is the anaphora of Mar Nestorius. The book is in English, and the records do not say whether the Syriac text is in it.",
+        other: [vatican(10952035), pio("991000240609807616")],
       },
       {
         year: "Undated",

@@ -73,8 +73,9 @@ export default function AssyrianPrintedBooks() {
         catalogues of{" "}
         <Ext href="https://digitale-sammlungen.ulb.uni-bonn.de/">Bonn</Ext>,{" "}
         <Ext href="https://archive.org/details/bethmardutho">Beth Mardutho</Ext>
-        , Harvard and Princeton. The section on the American press at Urmia
-        follows David G. Malick’s{" "}
+        , Harvard, Princeton and the{" "}
+        <Ext href="https://opac.vatlib.it/stp">Vatican Library</Ext>. The
+        section on the American press at Urmia follows David G. Malick’s{" "}
         <Ext href="https://www.academia.edu/1575824/The_American_Mission_Press_A_Preliminary_Bibliography">
           The American Mission Press: A Preliminary Bibliography
         </Ext>{" "}
