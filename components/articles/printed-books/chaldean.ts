@@ -628,7 +628,7 @@ export const chaldeanPresses: Press[] = [
         title: "Order of Marriage",
         syriac: "ܛܟܣܐ ܕܒܘܪܟܐ",
         reading: "Ṭaḵsā d-ḇūrāḵā",
-        info: "Wilson Muriyadan of Trichur typed the text again in 2010, and the Christian Musicological Society of India (CMSI) shows some pages of it. (68)",
+        info: "Wilson Muriyadan of Trichur typed the text again in 2010. (68)",
         scans: [bonn(3724170)],
         other: [cmsi("no-300-to-251/chaldean-marriage-thaksa-1907")],
       },

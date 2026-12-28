@@ -4050,8 +4050,8 @@ export const assyrianPresses: Press[] = [
     place: "Trichur",
     years: "2010–2026",
     about: [
-      "Wilson Muriyadan of Trichur belongs to the Church of the East. He collects Syriac books, and he types old books again and publishes some of them. According to the Christian Musicological Society of India (CMSI) he has the largest private collection of Syriac books and manuscripts in Kerala, and many of the books that CMSI shows are from it.",
-      "Some of the books in this section were first printed by the Chaldeans or by the Syro-Malabar Catholics. Those first printings are in the other two lists. CMSI shows a few pages of each book.",
+      "Wilson Muriyadan of Trichur, a member of the Church of the East, is a Syriac typist and a collector of Syriac books. He has typed a number of old books anew and published some of them. According to the Christian Musicological Society of India (CMSI), he has the largest private collection of Syriac books and manuscripts in Kerala.",
+      "Some of the books in this section were first printed by the Chaldeans or by the Syro-Malabar Catholics. Those first printings are in the other two lists.",
     ],
     books: [
       {
@@ -4059,7 +4059,7 @@ export const assyrianPresses: Press[] = [
         title: "Order of Marriage, after the book of Mosul 1907",
         syriac: "ܛܟܣܐ ܕܒܘܪܟܐ",
         reading: "Ṭaḵsā d-ḇūrāḵā",
-        info: "The Chaldean marriage service of the Dominican press in Mosul, typed again in 2010. His name stands in Syriac at the foot of each page. The last page that CMSI shows is page 93.",
+        info: "The Chaldean marriage service of the Dominican press in Mosul, typed again in 2010. At least 93 pages.",
         other: [cmsi("no-300-to-251/chaldean-marriage-thaksa-1907")],
       },
       {
@@ -4077,7 +4077,7 @@ export const assyrianPresses: Press[] = [
         year: "2019",
         title: "Kārōzwāṯā",
         syriac: "ܟܪ̈ܘܙܘܬܐ",
-        info: "The litanies of the deacon, as they are said in the Church of the East. They name Mar Diodore, Mar Theodore and Mar Nestorius among the fathers. CMSI has it from his collection. The pages carry the name of Ann Lia Wilson.",
+        info: "The litanies of the deacon, as they are said in the Church of the East. They name Mar Diodore, Mar Theodore and Mar Nestorius among the fathers.",
         other: [cmsi("no-400-to-351/karosootha")],
       },
       {
@@ -4085,7 +4085,7 @@ export const assyrianPresses: Press[] = [
         title: "Homilies of Aphrahat",
         syriac: "ܡܐܡܪ̈ܐ ܕܡܪܝ ܝܥܩܘܒ ܚܟܝܡܐ ܦܪܣܝܐ",
         reading: "Mēmrē d-Mār Yaʿqōḇ ḥakkīmā Pārsāyā",
-        info: "The Syriac text of William Wright’s edition (London, 1869), typed again. 376 pages, with his name in Syriac at the foot of each page.",
+        info: "The Syriac text of William Wright’s edition (London, 1869), typed again. 376 pages.",
         other: [
           cmsi("no-350-to-301/homilies-of-saint-aphraates-the-persian-sage"),
         ],
@@ -4102,19 +4102,19 @@ export const assyrianPresses: Press[] = [
         title: "Evening prayer of the feast of the Cross",
         syriac: "ܛܟܣܐ ܘܩܢܘܢ̈ܐ ܕܡܫܬܡܫܝܢ ܒܥܐܕܐ ܕܨܠܝܒܐ ܣܓܝܕܐ",
         reading: "Ṭaḵsā w-qānōnē d-meshtamshīn b-ʿēḏā da-ṣlīḇā sḡīḏā",
-        info: "37 pages, in red and black. CMSI has it from him. It is newly typed like the others, but his name is not on the pages.",
+        info: "Newly typed. 37 pages, in red and black.",
         other: [cmsi("no-350-to-301/sleewa-thirunaalinte-ramsa-prarthana")],
       },
       {
         year: "Undated",
         title: "Hymns of the burial service",
-        info: "Newly typed. CMSI has it from his collection under the name “Funeral of East Syriac Tradition”, and shows four pages. They do not have his name.",
+        info: "Newly typed.",
         other: [cmsi("no-450-to-401/funeral-of-east-syriac-tradition")],
       },
       {
         year: "Undated",
         title: "Two texts for Holy Week",
-        info: "The Reproaches of the Latin service of Good Friday in Syriac, and the Syriac of “Navamoru Kalpana”, the song of the Syro-Malabar Church for the washing of the feet on Maundy Thursday. CMSI has had them since April 2026, and says that he typed them.",
+        info: "The Reproaches of the Latin service of Good Friday in Syriac, and the Syriac of “Navamoru Kalpana”, the song of the Syro-Malabar Church for the washing of the feet on Maundy Thursday.",
         other: [
           cmsi("no-1450-to-1401#:~:text=RR-1445", "CMSI, Good Friday"),
           cmsi("no-1450-to-1401#:~:text=RR-1444", "CMSI, Maundy Thursday"),
