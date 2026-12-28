@@ -6,6 +6,7 @@ import {
   britishLibrary,
   cmsi,
   ecoleBiblique,
+  gallica,
   google,
   harvard,
   hathi,
@@ -219,6 +220,7 @@ export const chaldeanPresses: Press[] = [
             "breviariumiuxtar0001vari",
             "archive.org, volume I, to borrow",
           ),
+          archive("breviariumiuxtar0002vari", "II"),
           pio("991000293159807616"),
         ],
       },
@@ -553,7 +555,7 @@ export const chaldeanPresses: Press[] = [
         title: "Missale juxta ritum Ecclesiae Syrorum Orientalium",
         syriac: "ܛܟܣܐ ܕܩܘܕܫ̈ܐ",
         reading: "Ṭaḵsā d-qūdāshē",
-        info: "The Chaldean missal, with the anaphoras of Addai and Mari, Theodore and Nestorius, and the propers. 406 pages. It was issued only in April 1902. The ordinary was printed again at Mosul in 1936. (58)",
+        info: "The Chaldean missal, in two parts, 406 pages together. The first has the ordinary with the anaphoras of Addai and Mari, Theodore and Nestorius (96 pages). The second, ܢܩ̈ܦܝܬܐ ܕܐܪ̈ܙܐ, has the propers (310 pages): the anthems for the whole year, from the Annunciation to the Dedication of the Church (1–264), the feasts and the saints (264–290), and the Kārōzwāṯā, the creed and the thanksgiving hymns for communion (291–310). The readings are given by chapter and verse only. The missal was issued only in April 1902. The ordinary was printed again at Mosul in 1936. (58)",
         scans: [
           bonn(3058397),
           bonn(3054856, "Bonn, propers"),
@@ -682,6 +684,7 @@ export const chaldeanPresses: Press[] = [
           bonn(4268713),
           archive("grammairedelalan00rhet"),
           google("6S81AQAAMAAJ"),
+          gallica("bpt6k5773123w"),
         ],
       },
       {
@@ -720,7 +723,10 @@ export const chaldeanPresses: Press[] = [
         syriac: "ܡܙܡܘܪ̈ܐ",
         reading: "Mazmōrē",
         info: "In the dedication to the patriarch Joseph Audo, Mazaji calls it the first fruit of his press.",
-        scans: [bonn(241253)],
+        scans: [
+          bonn(241253),
+          gallica("bpt6k1509467q", "Gallica, under 1856"),
+        ],
       },
       {
         year: "1866",
@@ -1020,7 +1026,7 @@ export const chaldeanPresses: Press[] = [
         title: "Ṭaḵsā according to the Chaldean rite",
         syriac: "ܛܟܣܐ ܟܠܕܝܐ",
         reading: "Ṭaḵsā kalḏāyā",
-        info: "Edited by Thomas Audo. 245 pages, with a preface in French. (39)",
+        info: "A missal with the propers of the whole year in one book, edited by Thomas Audo. After the ordinary of Rome 1767, with one anaphora, come the anthems, Epistles and Gospels for the year (1–197) and for the feasts and the saints (198–245). The French preface says that the priest had needed four books for the Mass until then. 245 pages. (39)",
         scans: [bonn(3058506)],
       },
       {
@@ -1713,12 +1719,6 @@ export const chaldeanPresses: Press[] = [
         other: [cmsi("no-950-to-901#:~:text=RR-906")],
       },
       {
-        year: "2017",
-        title: "Propria",
-        info: "The propers of the Chaldean Mass, published by the Patriarch Louis Raphael Sako.",
-        other: [cmsi("no-100-to-51/propia")],
-      },
-      {
         year: "2018",
         title:
           "Anaphoras of the Church of the East, after the manuscript of Mar Eshaya",
@@ -2161,8 +2161,8 @@ export const chaldeanPresses: Press[] = [
         year: "1985",
         title: "Book of the church services, Champigny-sur-Marne",
         reading: "Kṯāḇā d-ṯeshmshāṯā ʿēttānāyāṯā w-ṭaḵsē ʿēttānāyē",
-        info: "“According to the custom of the holy Church of the Chaldeans”. Printed in France by the Imprimerie Concordia, 595 pages. The catalogue does not name the editor.",
-        other: [pio("991000299559807616")],
+        info: "“According to the custom of the holy Church of the Chaldeans”. A facsimile of the edition of the Dominican press, Mosul, 1907, according to the French National Library. Printed in France by the Imprimerie Concordia, 595 pages. The catalogues do not name the editor.",
+        other: [pio("991000299559807616"), bnf("348780689")],
       },
       {
         year: "1986",
@@ -2243,6 +2243,14 @@ export const chaldeanPresses: Press[] = [
         reading: "Pardaysā",
         info: "By Benyamin Haddad. Published by the Oriental Cultural Center and printed at the Hawar press, 750 copies.",
         scans: [archive("HAD2012ARAS")],
+      },
+      {
+        year: "2017",
+        title: "Themes of the Chaldean Mass with the petitions, Toronto",
+        syriac: "ܟܬܒܐ ܕܚܫܒܬܐ ܛܟܣܝܬܐ ܕܩܘܕܫܐ ܟܠܕܝܐ ܥܡ ܟܪ̈ܘܙܘܬܐ",
+        reading: "Kṯāḇā da-ḥshaḇtā ṭaḵsaytā d-qūdāshā kalḏāyā ʿam kārōzwāṯā",
+        info: "By the Patriarch Louis Raphael Sako, translated into Sureth by the deacon Khairi Dawid Tomka and printed with the permission of Mar Emmanuel Shaleta, bishop of the Chaldeans in Canada. An introduction to the day and its readings, and the petitions. The catalogue calls it “Propia”, but the propers of the Mass are not in it.",
+        other: [cmsi("no-100-to-51/propia")],
       },
       {
         year: "2019",

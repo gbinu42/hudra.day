@@ -108,6 +108,12 @@ export const bnf = (id: string): BookLink => ({
   href: `https://catalogue.bnf.fr/ark:/12148/cb${id}`,
 });
 
+/** Gallica, the scans of the French National Library */
+export const gallica = (id: string, label = "Gallica"): BookLink => ({
+  label,
+  href: `https://gallica.bnf.fr/ark:/12148/${id}`,
+});
+
 export const libris = (id: number): BookLink => ({
   label: "Libris, Sweden",
   href: `http://libris.kb.se/bib/${id}`,

@@ -7,6 +7,7 @@ import {
   cmsi,
   dharmaram,
   dvk,
+  gallica,
   google,
   gpura,
   harvard,
@@ -53,7 +54,8 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1775",
         title: "Ordo Chaldaicus Rituum et Lectionum",
-        info: "Rites and readings “according to the custom of the Malabar Church”. 433 pages.",
+        info: "Rites and readings “according to the custom of the Malabar Church”. 462 pages, with the table of contents and the corrections at the end.",
+        scans: [gallica("bpt6k1914352m")],
         other: [bnf("36826464s"), pio("991000303039807616"), urbaniana(24886)],
       },
       {
@@ -1853,6 +1855,7 @@ export const syroMalabarPresses: Press[] = [
         year: "2014",
         title: "The Mystery of Baptism, new edition",
         info: "Fr. Paul Blaize Kadicheeni’s book of 1980 again, with the Syriac text, an introduction and the English translation. It is no. 33 of the series Moran Etho. SEERI, Kottayam, 219 pages.",
+        scans: [archive("mysteryofbaptism0000paul")],
         other: [worldcat(892788135)],
       },
       {
