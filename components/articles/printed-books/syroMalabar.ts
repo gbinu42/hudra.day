@@ -640,7 +640,9 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1954",
         title: "Service for the Dead",
-        info: "Fr. Andrews Kalappura’s edition, revised by Fr. George Puthenpura.",
+        syriac: "ܛܘܡܣܐ ܕܬܫܡܫܬܐ ܕܥܢܝܕܐ",
+        reading: "Ṭumsā d-ṯeshmeshtā d-ʿannīdē",
+        info: "Fr. Andrews Kalappura’s edition, revised by Fr. George Puthenpura. 104 pages. The permission of Archbishop Augustine Kandathil is dated 20 April 1953.",
         other: [
           cmsi(
             "no-150-to-101/thumsa-marichavarkku-vendiyulla-shusrushakal-1954",
@@ -1029,7 +1031,7 @@ export const syroMalabarPresses: Press[] = [
     id: "puthenpally",
     name: "The seminary press",
     place: "Puthenpally and Alwaye",
-    years: "1901–1966",
+    years: "1901–1968",
     about: [
       "The seminary at Puthenpally had a press of its own, which is called the press of Mar Thoma Sleeha on the title pages. The books from 1940 onwards have the same name with Mangalapuzha, Alwaye, where the seminary had moved. Many of them were prepared by Fr. Andrews Kalappura, who was known as Kalappura Malpan and who started the press in 1901 with his own money. Isaac Simon, a Chaldean from Mosul, was its printer in the early years, until he went to Trichur in 1908. Fr. Zacharias Thekkekandom gives a list of 37 of Fr. Kalappura’s books in The Harp, and says that almost all of them are in the provincial archives at the monastery of Mannanam. Some of them have no year in his list, and four of these are at the end of this section.",
     ],
@@ -1587,6 +1589,18 @@ export const syroMalabarPresses: Press[] = [
         source: [sources.funeralThesis],
       },
       {
+        year: "1968",
+        title: "Syro-Malabar Sabhayude Kurbanakramam",
+        info: "The Qurbānā in Malayalam, by the Syro-Malabar Liturgical Committee, printed at the Mar Thoma Sleeha Press, Alwaye. The words of institution are also given in Syriac.",
+        other: [
+          cmsi("no-100-to-51/1968-taksa-in-malayalam"),
+          cmsi(
+            "no-100-to-51/institution-narrative-in-syriac-in-the-malayalam-thaksa-of-1968",
+            "CMSI: the Syriac page",
+          ),
+        ],
+      },
+      {
         year: "Undated",
         title: "Ṣlōṯā d-Ṯeshmeshtā ʿĒttānāytā",
         info: "The prayers of the church office, by Fr. Kalappura. The Harp gives no year for this book, nor for the three that follow here.",
@@ -1862,6 +1876,16 @@ export const syroMalabarPresses: Press[] = [
             label: "Government of Kerala",
             href: "https://samagra.kite.kerala.gov.in/files/samagra-resource/uploads/tbookscmq/Class_XII/SyriacEast/SyriacEast.pdf",
           },
+        ],
+      },
+      {
+        year: "2016",
+        title: "Syro-Malabar Sabhayude Aghoshamaya Pattukurbana",
+        info: "The sung Qurbānā in Syriac, in Malayalam letters, for private use. Published by the faith formation centre (Vishwasa Parishilana Kendram) of the diocese of Pala, 80 pages. The preface is dated 8 September 2016, and says that this is a renewed edition of a book by Fr. George Plathottam.",
+        other: [
+          cmsi(
+            "no-100-to-51/solemn-high-mass-of-syro-malabar-church-in-syriac",
+          ),
         ],
       },
       {
@@ -2147,6 +2171,18 @@ export const syroMalabarPresses: Press[] = [
         title: "Qūdāshā da-Shlīḥē Ṭūḇānē",
         info: "The Qūdāshā of the Apostles. The catalogue at Mangalapuzha has it under the name P. Cruse, which I have not found anywhere else.",
         source: [sources.mangalapuzha],
+      },
+      {
+        year: "Undated",
+        title: "Suriyani Kurbana Geethangal",
+        info: "Songs of the Qurbānā in Syriac, in Malayalam letters. 10 pages, with no year, press or place. It was typed on a computer, and I do not know whether it was printed as a book.",
+        other: [cmsi("no-350-to-301/suriyani-qurbana-geethangal")],
+      },
+      {
+        year: "Undated",
+        title: "Suriyani Rasakurbana Geethangal",
+        info: "Songs of the Rāzā in Syriac, in Malayalam letters. It has no year, press or place either, and was also typed on a computer.",
+        other: [cmsi("no-550-to-501/syriac-rasa-qurbana-songs")],
       },
     ],
   },
