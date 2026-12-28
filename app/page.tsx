@@ -12,7 +12,6 @@ import ArticleTitle from "@/components/ArticleTitle";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import HomeFeature from "@/components/peshitta/HomeFeature";
-import HomeRecordings from "@/components/peshitta/HomeRecordings";
 import { Button } from "@/components/ui/button";
 import { getArticlesForIndex } from "@/lib/articles";
 
@@ -133,8 +132,6 @@ export default function HomePage() {
         </section>
 
         <HomeFeature />
-
-        <HomeRecordings />
 
         <section id="library" className="bg-slate-50 px-4 py-16 lg:px-8">
           <div className="mx-auto max-w-6xl">

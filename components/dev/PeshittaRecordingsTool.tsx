@@ -200,8 +200,8 @@ export function PeshittaRecordingsTool() {
       <p className="text-sm leading-relaxed text-muted-foreground">
         The audio goes to Firebase Storage (peshitta/recordings/). The list is
         written to <code>data/peshitta-recordings.json</code>; the site shows
-        the recordings after the next build, so commit and push that file. On
-        the home page the voices are shown in the order they were first added.
+        the recordings after the next build, so commit and push that file. They
+        appear on the page of their chapter.
       </p>
 
       {user && list.length > 0 && (
