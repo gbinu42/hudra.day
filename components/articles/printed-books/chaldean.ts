@@ -203,6 +203,14 @@ export const chaldeanPresses: Press[] = [
         other: [pio("991001172409807616")],
       },
       {
+        year: "1937–38",
+        title:
+          "Pontificale iuxta ritum Ecclesiae Syrorum Orientalium id est Chaldaeorum: versio latina",
+        info: "The Pontifical of the Chaldeans in Latin, printed at the Vatican Polyglot Press for the theologians and cardinals who could not read Syriac. Fr. J.-M. Vosté OP edited it as president of the commission for the Pontifical. It has four parts: the ordinations up to bishop (1937); the patriarch and other rites for persons (1938); the consecration of the altar, the oils and other things (1938); and the monastic rites, with an essay on the teaching of the Pontifical (1938). The Syriac text followed in 1957, below.",
+        other: [pio("991000303009807616")],
+        source: [sources.pontifical],
+      },
+      {
         year: "1938",
         title: "Breviarium juxta ritum Syrorum Orientalium id est Chaldaeorum",
         info: "A new printing of Bedjan’s breviary, in three volumes, for the Congregation for the Eastern Churches. Bedjan’s own edition is below under Paris and Leipzig.",
@@ -219,7 +227,7 @@ export const chaldeanPresses: Press[] = [
         title: "Liber Officiorum Pontificalium, the Pontifical",
         syriac: "ܟܬܒܐ ܕܛܟܣ̈ܐ ܟܘܡܪ̈ܝܐ",
         reading: "Kṯāḇā d-ṭaḵsē kumrāyē",
-        info: "The book of the ordinations, for the Chaldeans and the Syro-Malabar Church. 326 pages. It was published in Rome, but the printing was done at the press of St. Joseph’s University in Beirut from 1954 to 1957, according to Fr. Pallath.",
+        info: "The book of the ordinations, for the Chaldeans and the Syro-Malabar Church. 326 pages. The text was prepared by a commission in Rome, with Fr. J.-M. Vosté OP as president from 1937. It was published in Rome, but the printing was done at the press of St. Joseph’s University in Beirut from 1954 to 1957, according to Fr. Pallath.",
         other: [
           cmsi("no-50-to-1/pontificial-book-of-holy-ordination"),
           pio("991000297689807616"),

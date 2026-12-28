@@ -327,6 +327,11 @@ export const sources = {
     label: "Fr. Placid Podipara, Nammude Reeth (1943)",
     href: "https://gpura.org/items/1997-nammude-reeth-placid-podipara/",
   },
+  pontifical: {
+    label:
+      "Fr. Paul Pallath and Joseph Kollara, Roman Pontifical into Syriac (2012)",
+    href: "https://archive.org/details/RomanPontificalIntoSyriac",
+  },
   korolevskij: {
     label: "Cyril Korolevskij, report of about 1933, in Fr. Pallath (2012)",
     href: "https://archive.org/details/RomanPontificalIntoSyriac",

@@ -134,7 +134,7 @@ export const syroMalabarPresses: Press[] = [
         title: "Liber Officiorum Pontificalium, the Pontifical",
         syriac: "ܟܬܒܐ ܕܛܟܣ̈ܐ ܟܘܡܪ̈ܝܐ",
         reading: "Kṯāḇā d-ṭaḵsē kumrāyē",
-        info: "The rites of ordination, for the Chaldeans and for the Syro-Malabar Church. 326 pages. It was published in Rome, but the printing was done at the press of St. Joseph’s University in Beirut from 1954 to 1957, according to Fr. Pallath.",
+        info: "The rites of ordination, for the Chaldeans and for the Syro-Malabar Church. 326 pages. The text was prepared by a commission in Rome, with Fr. J.-M. Vosté OP as president from 1937. It was published in Rome, but the printing was done at the press of St. Joseph’s University in Beirut from 1954 to 1957, according to Fr. Pallath.",
         other: [
           cmsi("no-50-to-1/pontificial-book-of-holy-ordination"),
           pio("991000297689807616"),
