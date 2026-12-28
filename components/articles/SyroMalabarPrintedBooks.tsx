@@ -33,6 +33,21 @@ export default function SyroMalabarPrintedBooks() {
         </Link>
         .
       </p>
+      <p>
+        Syriac may have been printed in Kerala long before the first book of
+        this list. Pope Clement VIII sent a press with Syriac types, and Fr.
+        Albert Laerzio brought it to the Jesuit college at Vaippicotta in 1602.
+        The Roman Ritual is said to have been printed there in Syriac, and after
+        it the missal and the breviary that Bishop Francis Ros had corrected,
+        with notes in Malayalam in Syriac letters. No copy of these books is
+        known, and Giuseppe Beltrami, who wrote on the Chaldean Church of that
+        time, thought that they could not have been printed. Fr. Domenico
+        Ferroli gives both opinions in{" "}
+        <Ext href="https://archive.org/details/JesuitsInMalabarVolI">
+          The Jesuits in Malabar
+        </Ext>
+        .
+      </p>
 
       <TitlePages
         src="/images/printed-books/syro-malabar.jpg"
@@ -53,17 +68,17 @@ export default function SyroMalabarPrintedBooks() {
         source of the details. “Dharmaram”, “DVK” and “Vadavathoor” are records
         in the catalogues of three seminary libraries, and “Oriental Institute”,
         “Biblical Institute”, “Urbaniana”, “Teresianum” and “Vatican Library”
-        are records of libraries in Rome. I have not seen the books that have
-        only such a record, so their Syriac names are not given in Syriac
-        letters, and I read them from the spelling of the catalogue. At
-        Vadavathoor the number is the shelf mark. Many of the scans on
-        archive.org have only a Syriac title and do not mention Kerala, so they
-        are hard to find by searching. The Syriac names are also given in
-        English letters, as they are pronounced in Malabar. A line under a
-        letter means that it is soft: ḇ is said as v, ṯ as the th of “thin”, and
-        ḵ is close to an h. A line over a vowel makes it long, and a dot is for
-        Ḥēṯ, Ṭēṯ and Ṣāḏē. The names of people and places have their usual
-        spelling.
+        are records of libraries in Rome. “WorldCat” is a common catalogue of
+        libraries all over the world. I have not seen the books that have only
+        such a record, so their Syriac names are not given in Syriac letters,
+        and I read them from the spelling of the catalogue. At Vadavathoor the
+        number is the shelf mark. Many of the scans on archive.org have only a
+        Syriac title and do not mention Kerala, so they are hard to find by
+        searching. The Syriac names are also given in English letters, as they
+        are pronounced in Malabar. A line under a letter means that it is soft:
+        ḇ is said as v, ṯ as the th of “thin”, and ḵ is close to an h. A line
+        over a vowel makes it long, and a dot is for Ḥēṯ, Ṭēṯ and Ṣāḏē. The
+        names of people and places have their usual spelling.
       </p>
 
       <PressList presses={syroMalabarPresses} />
@@ -134,8 +149,18 @@ export default function SyroMalabarPrintedBooks() {
         from Fr. Pauly Maniyattu’s{" "}
         <Ext href="https://zenodo.org/records/4284898">
           study of the funeral rites
+        </Ext>{" "}
+        and from the{" "}
+        <Ext href="http://hdl.handle.net/10603/448963">
+          thesis of Mathew Joseph
         </Ext>
-        , and a few books are known to me only from printed copies.
+        , who has collected fifteen of them. The first books of Koonammavu are
+        from the{" "}
+        <Ext href="https://gpura.org/items/1908-kanimusa-charithra-samkshepam/">
+          history of the Carmelites
+        </Ext>{" "}
+        that Fr. Bernard Thoma wrote in 1908. A few books are known to me only
+        from printed copies.
       </p>
       <p>
         The government of Travancore printed lists of new books in its gazette.

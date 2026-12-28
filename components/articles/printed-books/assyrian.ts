@@ -1167,7 +1167,8 @@ export const assyrianPresses: Press[] = [
         syriac: "ܓ̰ܝܐܓܪܘܦܝܐ ܒܕܪ̈ܣܐ ܟܪ̈ܝܐ: ܒܫܘܐܠܐ ܘܦܘܢܝܐ ܩܐ ܡܕܪ̈ܣܐ ܕܝ̈ܠܐ",
         reading:
           "Jiyāgrōpiyā b-ḏarsē karyē, b-shuʾālā w-pūnāyā qā madrāsē d-yālē",
-        info: "Questions and answers for the primary schools, second edition. 156 pages. (116)",
+        info: "Questions and answers for the primary schools, second edition. 156 pages. The scan is of a photocopy without the title page. Its 156 pages of questions and answers agree with this book, and it runs from the back to the front, with the maps at the beginning. (116)",
+        scans: [archive("geographybookwit0000unse", "archive.org, photocopy")],
         source: [sources.malick],
       },
       {
@@ -1454,6 +1455,7 @@ export const assyrianPresses: Press[] = [
         year: "1891",
         title: "Spelling book",
         info: "32 pages, bound with the grammar. (7)",
+        other: [pio("991000498599807616")],
         source: [sources.coakley],
       },
       {
@@ -1465,14 +1467,15 @@ export const assyrianPresses: Press[] = [
       {
         year: "1891",
         title: "Easy church history",
-        info: "About 140 pages. No copy is known. (9)",
+        info: "141 pages. Coakley did not know of a copy, but the Oriental Institute in Rome has one. (9)",
+        other: [pio("991000584279807616")],
         source: [sources.coakley],
       },
       {
         year: "1891",
         title: "English grammar and vocabulary of modern Syriac verbs",
         info: "38 and 40 pages. (10)",
-        other: [openLibrary(33150363)],
+        other: [openLibrary(33150363), pio("991000110059807616")],
       },
       {
         year: "1891",
@@ -1717,7 +1720,8 @@ export const assyrianPresses: Press[] = [
       {
         year: "1907",
         title: "New grammar of classical Syriac",
-        info: "No copy is known. (47)",
+        info: "139 pages. Coakley did not know of a copy, but the Oriental Institute in Rome has one. (47)",
+        other: [pio("991000490819807616")],
         source: [sources.coakley],
       },
       {
@@ -1910,6 +1914,7 @@ export const assyrianPresses: Press[] = [
     years: "1914–1943",
     about: [
       "Many Assyrians settled in Chicago, and small Assyrian presses there printed school books, hymnals and translations from English. The hymnals are mostly from the Protestant congregations. The books of Qasha Samuel David, who was a Chaldean priest in the same city, are in the Chaldean list.",
+      "The Good Samaritan Society of New Britain, Connecticut, printed from pages written on a Syriac typewriter, which the Underwood company had made for the Assyrians there. Atour Publications of Chicago has printed many of the books of this section again since 2009, in the series Assyrian Printing in the U.S.A. 1915–1943, with introductions by J. F. Coakley.",
     ],
     books: [
       {
@@ -2013,6 +2018,18 @@ export const assyrianPresses: Press[] = [
         ],
       },
       {
+        year: "1927",
+        title: "Heart of Youth",
+        info: "Songs by Joseph J. Aivaz. New Britain, Connecticut.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1928",
+        title: "The Story of Francel Wensen",
+        info: "A story set in Spain in the year 1245. Printed at the Ator press of the Good Samaritan Society, New Britain, Connecticut, 100 pages. The catalogue in Chicago writes the title as “History of Pransil and Nasin”.",
+        source: [sources.chicago],
+      },
+      {
         year: "1929",
         title: "History of the Nestorian Church",
         syriac: "ܬܫܥܝܬܐ ܕܢܣܛܘܪܢܝܘܬܐ ܒܟܪܝܘܬܐ",
@@ -2063,9 +2080,11 @@ export const assyrianPresses: Press[] = [
       },
       {
         year: "1931",
-        title: "The story of St. Thérèse",
-        info: "175 pages. I have not found where it was printed.",
-        other: [google("CW0IjwEACAAJ")],
+        title: "History of the Assyrians in Christian times",
+        syriac: "ܬܫܥܝܬܐ ܕܐܬܘܪ̈ܝܐ ܒܙܒܢܐ ܕܟܪܣܛܝܢܘܬܐ",
+        reading: "Tashʿīṯā d-āṯōrāyē b-zaḇnā da-ḵresṭyānūṯā",
+        info: "By Yonatan Bet Solieman, from King Abgar of Edessa to the twentieth century. Ator press, New Britain, Connecticut, 160 pages. Mar Aprem’s list shows that there is a copy in Trichur too.",
+        source: [sources.chicago, sources.marApremTrichur],
       },
       {
         year: "1932",
@@ -2091,6 +2110,12 @@ export const assyrianPresses: Press[] = [
         syriac: "ܢܩܘܫܐ",
         info: "By Biyu’aqil. Assyrian Press, Chicago. 70 pages.",
         scans: [archive("naqusha-1933")],
+      },
+      {
+        year: "1933",
+        title: "Stories of Mullah Nasreddin",
+        info: "By Yonatan Bet Solieman. Ator press, New Britain, Connecticut, 104 pages.",
+        source: [sources.chicago],
       },
       {
         year: "1935",
@@ -2217,7 +2242,8 @@ export const assyrianPresses: Press[] = [
         year: "1923",
         title: "Kṯāḇā da-Qḏām waḏ-Ḇāṯar",
         syriac: "ܟܬܒܐ ܕܩܕܡ ܘܕܒܬܪ",
-        info: "Known to me from the Chicago edition of 2004.",
+        info: "The prayers of the ordinary days, and those of the feasts, Sundays, commemorations and Lent. 280 pages, printed at the Assyrian press. The Chicago edition of 2004 names it.",
+        other: [pio("991000297719807616")],
         source: [
           {
             label: "the edition of 2004",
@@ -2256,8 +2282,12 @@ export const assyrianPresses: Press[] = [
         year: "1924",
         title: "Rushmā d-Qeryānē",
         syriac: "ܪܘܫܡܐ ܕܩܪ̈ܝܢܐ",
-        info: "The list of the readings for the Sundays, feasts and memorials, edited by Nimrod Rassam. 500 copies.",
+        info: "The list of the readings for the Sundays, feasts and memorials, edited by Nimrod Rassam. 88 pages, 500 copies. The Oriental Institute in Rome has a copy with the year 1923 as well.",
         scans: [archive("unset0000anon_a4m8")],
+        other: [
+          pio("991000293599807616"),
+          pio("991000408669807616", "the copy of 1923"),
+        ],
       },
       {
         year: "1925",
@@ -2303,14 +2333,17 @@ export const assyrianPresses: Press[] = [
       {
         year: "1928",
         title: "An Exposition of the Mysteries",
-        info: "The homily of Mar Narsai on the Qurbānā.",
+        syriac: "ܦܘܫܩ ܐܪ̈ܙܐ",
+        reading: "Pūshāq rāzē",
+        info: "The homily of Mar Narsai on the Qurbānā, printed under the care of Qasha Yosip d-Beth Qelaita.",
         scans: [archive("expositionofmyst0000marn")],
+        other: [cmsi("no-350-to-301/pusak-raze-by-mar-narse")],
       },
       {
         year: "1928",
         title: "Ṭaḵsā d-Ḵāhnē",
         syriac: "ܛܟܣܐ ܕܟܗ̈ܢܐ",
-        info: "The priest’s book of services: the Qurbānā with its three anaphoras (from page 1), baptism (107–160), absolution (172), the renewal of the holy leaven (180), various prayers (192), the diptychs (235), the blessings at the door of the sanctuary (250), the prayers of the priests (from 293) and the consecration of the altar with oil (362), without oil (416) and of a new altar (427). 485 pages. The scan is of the reprint of 2002. The diocese of Australia also has it on its library page.",
+        info: "The priest’s book of services: the Qurbānā with its three anaphoras (from page 1), baptism (107–160), absolution (172–179), the renewal of the holy leaven (180), various prayers (192), the diptychs (235), the blessings at the door of the sanctuary (250), the prayers of the priests (from 293), more prayers of absolution, for those who return from another confession and for sinners who repent (348–355), and the consecration of the altar with oil (362), without oil (416) and of a new altar (427). 485 pages. The scan is of the reprint of 2002. The diocese of Australia also has it on its library page.",
         scans: [
           archive("20230927_20230927_0322", "archive.org, 2002"),
           {
@@ -2372,6 +2405,12 @@ export const assyrianPresses: Press[] = [
         scans: [archive("pj5425.d45")],
       },
       {
+        year: "1953",
+        title: "History of the blessed Yohannan bar Malke",
+        info: "Translated from classical into modern Syriac, and published by Musheh Saumo of Ashitha. 30 pages.",
+        source: [sources.chicago],
+      },
+      {
         year: "1987",
         title: "A Grammar of the Aramaic Language",
         info: "A later reprint of Qasha Yosip’s grammar of classical Syriac, by the parish of St. Mary in Toronto.",
@@ -2397,6 +2436,12 @@ export const assyrianPresses: Press[] = [
         source: [sources.marApremThesis],
       },
       {
+        year: "1929",
+        title: "Suriyani Ganamalika (Garland of Syriac songs)",
+        info: "Songs in Malayalam, most of them by T. D. Paulose. Some are translated from Syriac or follow Syriac melodies. At the end it has the order of the Qurbānā and Syriac songs in Malayalam letters. The foreword by Mar Abimalek Timotheus is dated 15 August 1929. The copy at CMSI is of the 21st printing, of 2014.",
+        other: [cmsi("no-500-to-451/suriyaniganamaalika")],
+      },
+      {
         year: "1931",
         title: "Spelling book",
         syriac: "ܟܬܒܐ ܕܗܘܓܝܐ",
@@ -2417,7 +2462,7 @@ export const assyrianPresses: Press[] = [
         title: "Service of the Qurbānā of the departed",
         syriac: "ܟܬܒܘܢܐ ܕܬܫܡܫܬܐ ܕܩܘܪܒܢܐ ܕܥܢܝ̈ܕܐ",
         reading: "Kṯāḇōnā d-ṯeshmeshtā d-qurbānā d-ʿannīḏē",
-        info: "With the prayers at table, the prayers at the tomb on the third day and the blessing of the house. Published by Isaac Simon. The second part, the blessing of the house, was arranged by Mar Abimalek Timotheus. 92 and 23 pages. Printed again in 1984. (3, 41)",
+        info: "With the prayers at table, the prayers at the tomb on the third day and the blessing of the house. Published by Isaac Simon. The second part, the blessing of the house, was arranged by Mar Abimalek Timotheus. 92 and 23 pages. Printed again in 1984, and also at Baghdad. (3, 41)",
         scans: [archive("bookofserviceofq0000anon")],
         other: [cmsi("no-450-to-401/services-for-the-dead")],
       },
@@ -2492,6 +2537,7 @@ export const assyrianPresses: Press[] = [
         year: "1956",
         title: "Kṯāḇā da-Shrārā Galyā",
         info: "“The book of the revealed truth”, by Ishaq Rehana. 170 pages. (13)",
+        other: [pio("991000845779807616")],
         source: [sources.chicago],
       },
       {
@@ -2572,6 +2618,7 @@ export const assyrianPresses: Press[] = [
         title: "Ṭaḵsā d-Qūdāshē, in Syriac and Malayalam",
         syriac: "ܛܟܣܐ ܕܩܘܕܫ̈ܐ",
         info: "The Qūdāshā of Mar Addai and Mar Mari, and those of Mar Theodore and Mar Nestorius, with a Malayalam translation. The foreword of Mar Thoma Darmo is dated 7 January 1959. 182 pages in Malayalam and 204 in Syriac. The second edition is of 2003. (22)",
+        other: [pio("991000298319807616")],
         source: [sources.printedCopy],
       },
       {
@@ -2594,8 +2641,11 @@ export const assyrianPresses: Press[] = [
         year: "1960",
         title: "Ṭaḵsā da-Mḵuryā waḏ-Ḇūrāḵā",
         syriac: "ܛܟܣܐ ܕܡܟܘܪܝܐ ܘܕܒܘܪܟܐ",
-        info: "The service of betrothal and marriage, 72 pages. There was an edition in Syriac and Malayalam as well, with 68 pages of Malayalam. (23, 24)",
+        info: "The service of betrothal and marriage, 72 pages. There was an edition in Syriac and Malayalam as well, with 68 pages of Malayalam, and the copy of it in Rome is dated 1962. (23, 24)",
         scans: [archive("20230927_20230927_0303")],
+        other: [
+          pio("991000365659807616", "Oriental Institute, with Malayalam"),
+        ],
       },
       {
         year: "1960–62",
@@ -2653,7 +2703,7 @@ export const assyrianPresses: Press[] = [
         title: "Open reply to a letter",
         syriac: "ܦܘܢܝܐ ܓܠܝܐ ܠܐܓܪܬܐ",
         reading: "Pūnāyā galyā l-eggartā",
-        info: "In the dispute with Mar Eshai Shimun. The scan does not name the press, but it is probably the open letter of 22 pages in Mar Aprem’s list.",
+        info: "In the dispute with Mar Eshai Shimun. The scan does not name the press. It has 22 pages, like the open letter in Mar Aprem’s list.",
         scans: [archive("bx153.2.t461961")],
       },
       {
@@ -2708,8 +2758,9 @@ export const assyrianPresses: Press[] = [
       {
         year: "1967",
         title: "The Liturgy of the Holy Apostles Adai and Mari, in English",
-        info: "With the liturgies of Mar Theodore and Mar Nestorius and the order of baptism (pages 117–173), translated by K. A. Paul and George Mooken, who later became Mar Aprem. 217 pages.",
+        info: "With the liturgies of Mar Theodore and Mar Nestorius, the order of baptism (pages 117–173) and the order of absolution (187–203), translated by K. A. Paul and George Mooken, who later became Mar Aprem. 217 pages. The scan has only the order of absolution.",
         other: [
+          archive("the-order-of-husaya-english", "archive.org, pages 187–203"),
           {
             label: "syri.ac",
             href: "https://syri.ac/bibliography/1503816437",
@@ -2772,8 +2823,14 @@ export const assyrianPresses: Press[] = [
     id: "baghdad",
     name: "Assyrian printers",
     place: "Baghdad",
-    years: "1940–2002",
+    years: "1939–2003",
     books: [
+      {
+        year: "1939",
+        title: "First reader",
+        info: "By the author of the second reader of 1952, which is below. 40 pages. It was printed again in 1954, with 39 pages.",
+        source: [sources.chicago],
+      },
       {
         year: "1940",
         title: "Aesop’s fables",
@@ -2827,20 +2884,6 @@ export const assyrianPresses: Press[] = [
         scans: [archive("ce6.d451953")],
       },
       {
-        year: "1965",
-        title: "Kṯāḇā d-Hūgāyā",
-        syriac: "ܟܬܒܐ ܕܗܘܓܝܐ",
-        info: "A spelling book for beginners, by Giwargis d-Beth Benyamin. The place is not certain. There is also an edition printed in Stockholm.",
-        scans: [
-          archive("pj5425.b4834v.11965"),
-          archive("pj5425b4834v.11965", "second scan"),
-        ],
-        other: [
-          google("Sz3ezwEACAAJ", "Google Books record"),
-          cmsi("no-450-to-401/kthawa-khugaya"),
-        ],
-      },
-      {
         year: "1970",
         title: "History of the Apostles",
         info: "By Yosip Khnanisho. 161 pages.",
@@ -2851,6 +2894,19 @@ export const assyrianPresses: Press[] = [
         title: "Margānīṯā d-Ḥeḵmṯā (The Pearl of Wisdom)",
         info: "By Tubya Giwargis. Babylon Printing, 87 pages.",
         other: [google("p9XyZwEACAAJ")],
+      },
+      {
+        year: "1970",
+        title: "The journey of Mar Eshai Shimun to Iraq",
+        info: "On the patriarch’s visit in 1970, by the deacon Giwargis d-Beth Benyamin of Ashitha. Dar al-Saʿa press, 71 pages.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1971",
+        title: "Pearls of Virtue",
+        reading: "Margānyāṯā da-myattrūṯā",
+        info: "Advice in verse, by the deacon Giwargis d-Beth Benyamin of Ashitha. Dar al-Saʿa press, 91 pages.",
+        source: [sources.chicago],
       },
       {
         year: "1972",
@@ -2864,9 +2920,35 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1974",
+        title: "History of the chiefs and tribes of Hakkari",
+        syriac: "ܬܫܥܝܬܐ ܕܪ̈ܫܢܐ ܘܚܝ̈ܐ ܘܪܦܬܪܘܬܐ ܒܝܠ ܫܒ̈ܛܐ ܩܘܪ̈ܕܝܐ ܘܐܬܘܪ̈ܝܐ",
+        info: "By Yaqob bar Malik Ismael, on the chiefs, the life and the dealings of the Kurdish and Assyrian tribes in the mountains of Hakkari in the eighteenth and nineteenth centuries. Dar al-Saʿa press, April 1974.",
+        scans: [archive("unset0000auth_i8w5")],
+      },
+      {
         year: "1977",
         title: "Life of Qasha Yosip d-Beth Qelaita",
         info: "60 pages.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1980",
+        title: "Spelling book for learners",
+        info: "Published by the Assyrian Church of the East. 15 pages.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1993–95",
+        title: "Assyrian language book, three parts",
+        info: "School books of the Assyrian Church of the East for the first three classes. 33, 32 and 30 pages. Printed at the press of the metropolitanate.",
+        other: [pio("991000859339807616")],
+        source: [sources.chicago],
+      },
+      {
+        year: "1994",
+        title: "Prayers and Praises with the Old Testament History",
+        info: "Questions and answers in English and Syriac, by Athanasis Joseph. Nineveh Printing, 143 pages.",
         source: [sources.chicago],
       },
       {
@@ -2878,11 +2960,32 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1997",
+        title: "Syriac–Arabic dictionary",
+        reading: "Hilqā d-leshshānā",
+        info: "By Odisho M. Gewargis Ashitha, published by the author. With a list of scientific terms in Syriac, Arabic and English. Printed at al-Maghreb press, 705 pages.",
+        other: [pio("991000503159807616")],
+        source: [sources.brock2000],
+      },
+      {
+        year: "2002",
+        title: "The Book of Ashitha",
+        info: "On the history, the culture and the religious life of the village, in modern Syriac, by Odisho M. Gewargis Ashitha. Published by the author.",
+        source: [sources.brock2004],
+      },
+      {
         year: "2002",
         title: "Pūshāq Rāzē",
         syriac: "ܦܘܫܩ ܐܪ̈ܙܐ",
         info: "The homily of Mar Narsai on the Mysteries, printed again from the Mosul edition of 1928 by the library of the metropolitanate.",
         scans: [archive("unset0000anon_r9w0")],
+      },
+      {
+        year: "2003",
+        title: "Service of the Qurbānā of the departed",
+        reading: "Kṯāḇōnā d-ṯeshmeshtā d-qurbānā d-ʿannīḏē",
+        info: "With the grace at table, the prayers at the tomb on the third day and the blessing of houses. Sindibad Press, 92 and 23 pages. It has the same contents and the same number of pages as the book of Trichur of 1937. The catalogue calls it a reprint of an edition of 1976.",
+        other: [pio("991000437729807616")],
       },
       {
         year: "Undated",
@@ -2915,6 +3018,13 @@ export const assyrianPresses: Press[] = [
         reading: "Sūʿrānā d-āṯōrāyē b-Āsyā",
         info: "The place is not certain.",
         scans: [archive("bx153.2.a7731954_20220608")],
+      },
+      {
+        year: "1981",
+        title: "On the bitter war of Lebanon",
+        syriac: "ܥܠ ܦܠܫܐ ܨܡܢܐ ܕܠܒܢܢ",
+        info: "A poem on the years 1975 to 1981, by Isho Mando Barkho. 24 pages.",
+        scans: [archive("bk_003")],
       },
       {
         year: "2011",
@@ -3066,6 +3176,14 @@ export const assyrianPresses: Press[] = [
         reading: "Tashʿīṯā d-Ḇēṯ-Nahrēn ʿattīqtā",
         info: "By Ishaya Shamasha Bet-Zaia. 906 pages.",
         scans: [archive("ds59.a75b5891963")],
+      },
+      {
+        year: "1963",
+        title: "On the feast of the first of Nisan",
+        syriac: "ܚܕ ܢܘܗܪܐ ܥܠ ܙܘܝܚܐ ܕܚܕ ܒܢܝܣܢ",
+        reading: "Ḥaḏ nuhrā ʿal zūyāḥā d-ḥaḏ b-Nīsān",
+        info: "On the Assyrian new year 6713, by the Society of National Progress and the council of the Assyrians of Tehran.",
+        scans: [archive("bk_002")],
       },
       {
         year: "1963",
@@ -3231,6 +3349,12 @@ export const assyrianPresses: Press[] = [
         scans: [archive("pj5611.s531958")],
       },
       {
+        year: "1959",
+        title: "The History of Joseph",
+        info: "By Giwargis d-Beth Benyamin. Kirkuk, 87 pages.",
+        source: [sources.chicago],
+      },
+      {
         year: "1960",
         title: "A look at life",
         syriac: "ܚܕܐ ܓܫܩܬܐ ܠܚܝ̈ܐ",
@@ -3261,23 +3385,49 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1963",
+        title: "The End of a Dream, and other stories",
+        info: "By George Isa Giwargis. Kirkuk, 111 pages.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1963",
+        title: "Traveller on the Horizon, two books",
+        info: "Poems by Benyamin Yousif Gundelove. Kirkuk. The first book has 20 pages and no year, and the second, of 1963, has 74. A third book came out in Chicago in 1989.",
+        source: [sources.chicago],
+      },
+      {
         year: "1964",
         title: "Pastoral letter of Mar Eshai Shimun",
         info: "11 pages.",
         source: [sources.chicago],
       },
       {
+        year: "1965",
+        title: "Kṯāḇā d-Hūgāyā",
+        syriac: "ܟܬܒܐ ܕܗܘܓܝܐ",
+        info: "A spelling book for pupils who begin to read, by the deacon Giwargis d-Beth Benyamin of Ashitha. Printed at Kirkuk, 24 pages. There is also an edition printed in Stockholm.",
+        scans: [
+          archive("pj5425.b4834v.11965"),
+          archive("pj5425b4834v.11965", "second scan"),
+        ],
+        other: [
+          google("Sz3ezwEACAAJ", "Google Books record"),
+          cmsi("no-450-to-401/kthawa-khugaya"),
+        ],
+      },
+      {
         year: "1966",
         title: "Kṯāḇā da-Qḏām waḏ-Ḇāṯar, with the prayers of the year",
         syriac: "ܟܬܒܐ ܕܩܕܡ ܘܕܒܬܪ",
-        info: "Edited by Giwargis d-Beth Benyamin, and printed at Kirkuk. Alpha Graphic printed it again in Chicago in 1997.",
+        info: "Edited by Giwargis d-Beth Benyamin, and printed at Kirkuk. Alpha Graphic printed it again in Chicago in 1997, and the scan is of that reprint.",
         scans: [archive("20230927_20230927_0159")],
       },
       {
         year: "1968",
         title: "Turgāmē for the Gospel",
         syriac: "ܬܘܪ̈ܓܡܐ",
-        info: "The Turgāmē of Mar Abdisho of Nisibis with the deacons’ service, edited by the deacon Giwargis d-Beth Benyamin of Ashitha. Printed at Baghdad, with a letter of Mar Eshai Shimun written in San Francisco in 1966. It was printed again in Chicago in 1997.",
+        info: "The Turgāmē of Mar Abdisho of Nisibis with the deacons’ service, edited by the deacon Giwargis d-Beth Benyamin of Ashitha. Printed at Baghdad, with a letter of Mar Eshai Shimun written in San Francisco in 1966. It was printed again at Dora in 1983 and in Chicago in 1997.",
         scans: [archive("unset0000anon_r5z2")],
       },
       {
@@ -3360,6 +3510,18 @@ export const assyrianPresses: Press[] = [
         ],
       },
       {
+        year: "1980",
+        title: "The life of the deacon Giwargis d-Beth Benyamin",
+        info: "Written by himself. He had the Nineveh Press at Kirkuk before he came to America. Nineveh Printing, Chicago, 190 pages.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1981",
+        title: "Teacher for the pupils of the church",
+        info: "Lessons from the Bible and on the Church of the East, with songs and prayers. 76 pages.",
+        source: [sources.chicago],
+      },
+      {
         year: "1981",
         title: "Hymns of the Church of the East",
         info: "86 pages.",
@@ -3373,6 +3535,20 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1982",
+        title: "Life in Tiyari",
+        info: "By Giwargis d-Beth Benyamin, on the life and the customs of the Assyrians of Tiyari before the First World War. 121 pages.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1982",
+        title: "History of the Rogation of Nineveh",
+        syriac: "ܟܬܒܐ ܕܬܫܥܝܬܐ ܕܒܥܘܬܐ ܕܐܬܘܪ̈ܝܐ ܕܓܘ ܡܕܝܢܬܐ ܕܢܝܢܘܐ",
+        reading: "Kṯāḇā d-ṯashʿīṯā d-ḇāʿūṯā d-Āṯōrāyē d-ḡāw mḏīttā d-Nīnwē",
+        info: "The history of the three-day fast, by Badal Piro. Turlock, California, 18 December 1982. The book was written by hand and copied. CMSI shows the first pages.",
+        other: [cmsi("no-400-to-351/baavootha-moonnu-nombu")],
+      },
+      {
         year: "1982–95",
         title: "Lives of the saints",
         info: "Small books by Badal Piro, printed at Turlock, California. The link is to the one of 1991, 110 pages.",
@@ -3380,10 +3556,26 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1983",
+        title: "Short history of the tribe of Tkhuma",
+        syriac: "ܬܫܥܝܬܐ ܓܕܝܡܬܐ ܕܫܒܛܐ ܕܬܚܘܡܐ",
+        reading: "Tashʿīṯā gḏīmtā d-shaḇṭā da-Ṯḥūmā",
+        info: "By Isho Shimun Shlemon and Adam Gullo Azo of Sydney. Printed by the Nineveh press in the United States.",
+        scans: [archive("bk_001_202411")],
+      },
+      {
         year: "1985",
         title: "Letters of Mar Timotheus",
         info: "90 pages.",
         source: [sources.chicago],
+      },
+      {
+        year: "1987",
+        title: "Gospel readings for the whole year",
+        syriac: "ܟܬܒܐ ܕܐܘܢܓܠܝܘܢ ܡܦܪܫܐ ܕܟܠܗ̇ ܫܢܬܐ",
+        reading: "Kṯāḇā d-ewangelīyōn mparshā d-ḵullāh shattā",
+        info: "The Gospel lectionary, in red and black, printed at the press of the Church of the East in Chicago. Mar Dinkha IV signed the preface at Morton Grove, Illinois, on the feast of the Cross. The printing of 2012 is below.",
+        other: [cmsi("no-350-to-301/evangaliyon"), pio("991000454719807616")],
       },
       {
         year: "1988",
@@ -3422,6 +3614,24 @@ export const assyrianPresses: Press[] = [
         title: "History of Mar Zayya and Mar Tabor",
         info: "Alpha Graphic.",
         source: [sources.simtho],
+      },
+      {
+        year: "1990",
+        title: "Collection of poems",
+        info: "By Eshaya Elisha Khinno. Youel A. Baaba Library, El Sobrante, California, 172 pages. Mar Aprem’s list shows that there is a copy in Trichur too.",
+        source: [sources.chicago, sources.marApremTrichur],
+      },
+      {
+        year: "1991",
+        title: "History of the patriarchs of the Church of the East",
+        info: "By Badal Piro. California, 205 pages.",
+        source: [sources.chicago],
+      },
+      {
+        year: "1991",
+        title: "Soḡyāṯā for the service of the Mysteries",
+        info: "By Mar Dinkha IV and Daniel D. Benjamin. 48 pages.",
+        source: [sources.chicago],
       },
       {
         year: "1991",
@@ -3468,6 +3678,13 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1997",
+        title: "Seḏrā d-Ṭaḵsā d-Rāzē, with hymns and songs",
+        syriac: "ܣܕܪܐ ܕܛܟܣܐ ܕܐܪ̈ܙܐ",
+        info: "The Qurbānā with the communion hymns through the year, for the choirs of the Assyrian Church of the East, by Alexander Michaelian and Samuel Dinkha. The English title is “Liturgy, Hymns & Songs of the Assyrian Church of the East”. Babylon Printing, Milpitas, California. The English half has 134 pages and the Syriac half 128. The copies of 128 pages that give no place or year must be the Syriac half alone.",
+        source: [sources.chicago, sources.marApremTrichur, sources.printedCopy],
+      },
+      {
         year: "2001",
         title: "Order of the Holy Qurbana",
         info: "In Syriac and English, translated by Michael Birnie. San Jose, California.",
@@ -3498,6 +3715,14 @@ export const assyrianPresses: Press[] = [
         syriac: "ܟܬܒܐ ܕܩܕܡ ܘܕܒܬܪ",
         info: "Edited by Daniel d-Beth Benyamin.",
         scans: [archive("unset0000anon_r3x3")],
+      },
+      {
+        year: "2005",
+        title: "The Beast and the End-Time Events",
+        syriac: "ܚܝܘܐ ܘܓܕܫܐ ܕܙܒܢܐ ܐܚܪܝܐ",
+        reading: "Ḥāywā w-geḏshē d-zaḇnē ḥārāyē",
+        info: "In modern Syriac, by Zomaya Sh. Solomon. Ellicott City, Maryland.",
+        scans: [archive("unset0000unse_v1e4")],
       },
       {
         year: "2012",
@@ -3531,7 +3756,7 @@ export const assyrianPresses: Press[] = [
     id: "dora",
     name: "Metropolitan Press of the Church of the East",
     place: "Dora, Baghdad",
-    years: "1983–1985",
+    years: "1983–2012",
     about: [
       "Books of the metropolitanate under Mar Giwargis Sliwa, who was then metropolitan of Iraq and later became patriarch.",
     ],
@@ -3540,7 +3765,9 @@ export const assyrianPresses: Press[] = [
         year: "1983",
         title: "Kṯāḇā d-Ṯurgāmā",
         syriac: "ܟܬܒܐ ܕܬܘܪܓܡܐ",
+        info: "The book that the deacon Giwargis d-Beth Benyamin printed at Baghdad in 1968, photographed and printed again by the metropolitan press. 218 pages. The printing was done at the Afaq Arabiya press.",
         scans: [archive("unset0000anno")],
+        other: [pio("991000855959807616")],
       },
       {
         year: "1983",
@@ -3554,7 +3781,9 @@ export const assyrianPresses: Press[] = [
         title: "Psalter",
         syriac: "ܟܬܒܐ ܕܡܙܡܘܪ̈ܐ ܕܕܘܝܕ",
         reading: "Kṯāḇā d-mazmōrē d-Ḏāwīḏ",
+        info: "Prepared under Mar Giwargis Sliwa. 173 pages. Printed for the metropolitan press at the Afaq Arabiya press.",
         scans: [archive("unset0000anon_i4b4")],
+        other: [pio("991000152599807616")],
       },
       {
         year: "1983",
@@ -3577,6 +3806,19 @@ export const assyrianPresses: Press[] = [
             "no-400-to-351/marana-thaksa-almayarudeyum-purohithanmarudeyum-assyrian-church-of-the-east",
           ),
         ],
+      },
+      {
+        year: "1988",
+        title: "Yūlpānā Mshīḥāyā",
+        info: "“Christian teaching”, a catechism of 116 pages. It may be a new printing of the one of 1983.",
+        other: [pio("991000859309807616")],
+      },
+      {
+        year: "2012",
+        title: "Kṯāḇā d-Naqpāyāṯā d-Rāzē",
+        syriac: "ܟܬܒܐ ܕܢܩܦܝ̈ܬܐ ܕܐܪ̈ܙܐ",
+        info: "The propers of the Qurbānā in the order of the Church of the East, prepared by the deacon Elisha Shimun. Printed with the permission of Mar Dinkha IV and under the care of Mar Giwargis Sliwa. The book does not name the press.",
+        scans: [archive("20250615_20250615_0446")],
       },
     ],
   },
@@ -3686,6 +3928,16 @@ export const assyrianPresses: Press[] = [
         ],
       },
       {
+        year: "2012",
+        title: "Two indexes to the prayers of the Church of the East",
+        reading: "Mḥawwyānā d-ʿōnyāṯā d-qālē d-ʿuḏrānē",
+        info: "By Ishaq Timris. The first has the ʿōnyāṯā of the Qālē d-ʿUḏrānē, 139 pages, and the second the verses of the Psalms as they are used in the prayers, 293 pages. Culture press, Arbil.",
+        other: [
+          pio("991001151409807616"),
+          pio("991001151449807616", "the second index"),
+        ],
+      },
+      {
         year: "2013",
         title: "Turgāmē of Moses bar Kepha",
         info: "530 pages.",
@@ -3741,12 +3993,28 @@ export const assyrianPresses: Press[] = [
   {
     id: "ancient-church",
     name: "Ancient Church of the East",
-    place: "Hassake and Sydney",
-    years: "2003–2009",
+    place: "Hassake, Chicago and Sydney",
+    years: "1996–2009",
     about: [
-      "The Ancient Church of the East has been separate from the Assyrian Church of the East since the 1960s. I have found only these two books of its own.",
+      "The Ancient Church of the East has been separate from the Assyrian Church of the East since the 1960s. I have found only these four books of its own.",
     ],
     books: [
+      {
+        year: "1996",
+        title: "Turgāmē, the deacons’ service and Soḡyāṯā",
+        syriac: "ܟܬܒܐ ܕܬܘܪ̈ܓܡܐ ܘܪܘܫܡܐ ܕܛܟܣܐ ܕܡܫܡܫܢ̈ܐ ܘܕܒܝܡ ܥܡ ܣܘܓܝ̈ܬܐ",
+        reading:
+          "Kṯāḇā d-ṯurgāmē w-rushmā d-ṭaḵsā da-mshammshānē waḏ-ḇīm ʿam soḡyāṯā",
+        info: "By Daniel Dawid d-Beth Benyamin, with the permission of Mar Addai II. Chicago, 201 pages: the Turgāmē (2–79), the order of the deacons (from 82) and the Soḡyāṯā (from 102). The scan runs from the back to the front.",
+        scans: [archive("unset0000anon_a5e4")],
+      },
+      {
+        year: "2001",
+        title: "Kṯāḇā d-Gazzōnā (Little Gazzā)",
+        syriac: "ܟܬܒܐ ܕܓܙܘܢܐ",
+        info: "The prayers for the commemoration of all the saints and of Rabban Hormizd, prepared by Yaqub Daniel, metropolitan of Syria, with Qashisha Benyamin Slibo. Printed at Tel Hormizd.",
+        scans: [archive("unset0000anon_p4r8")],
+      },
       {
         year: "2003",
         title: "Ṭaḵsā d-Rāzē",
@@ -3759,11 +4027,97 @@ export const assyrianPresses: Press[] = [
         title: "Order of Holy Baptism",
         syriac: "ܛܟܣܐ ܕܥܡܕܐ ܩܕܝܫܐ",
         reading: "Ṭaḵsā da-ʿmāḏā qaddīshā",
-        info: "“According to the order of the Ancient Church of the East”, as the title page says. Sydney, newly set in type, 51 pages or more.",
+        info: "“According to the order of the Ancient Church of the East”, as the title page says. Sydney, newly set in type, 51 pages or more. CMSI also has the Qurbānā and the marriage service in modern Syriac, in new type and without a year or a place.",
         other: [
           cmsi(
             "no-300-to-251/paurasthya-sahbayude-mammodisa-kramam-puthiya-suriyaniyil",
           ),
+          cmsi(
+            "no-300-to-251/order-of-solemn-high-mass-in-new-syriac",
+            "Qurbānā",
+          ),
+          cmsi(
+            "no-350-to-301/paurasthya-sabhayude-vivaha-kramam",
+            "marriage service",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    id: "wilson-muriyadan",
+    name: "Wilson Muriyadan",
+    place: "Trichur",
+    years: "2010–2026",
+    about: [
+      "Wilson Muriyadan of Trichur belongs to the Church of the East. He collects Syriac books, and he types old books again and publishes some of them. According to the Christian Musicological Society of India (CMSI) he has the largest private collection of Syriac books and manuscripts in Kerala, and many of the books that CMSI shows are from it.",
+      "Some of the books in this section were first printed by the Chaldeans or by the Syro-Malabar Catholics. Those first printings are in the other two lists. CMSI shows a few pages of each book.",
+    ],
+    books: [
+      {
+        year: "2010",
+        title: "Order of Marriage, after the book of Mosul 1907",
+        syriac: "ܛܟܣܐ ܕܒܘܪܟܐ",
+        reading: "Ṭaḵsā d-ḇūrāḵā",
+        info: "The Chaldean marriage service of the Dominican press in Mosul, typed again in 2010. His name stands in Syriac at the foot of each page. The last page that CMSI shows is page 93.",
+        other: [cmsi("no-300-to-251/chaldean-marriage-thaksa-1907")],
+      },
+      {
+        year: "2018",
+        title: "Aalap beth: A Beginner’s Book for the Syriac Language",
+        info: "Compiled by him. Seminary Publications, Trichur, 38 pages. The library of Nirmala College at Muvattupuzha has two copies.",
+        other: [
+          {
+            label: "Nirmala College, 492.307 WIL-A",
+            href: "https://nirmalacollegelibrary.libsoft.org/",
+          },
+        ],
+      },
+      {
+        year: "2019",
+        title: "Kārōzwāṯā",
+        syriac: "ܟܪ̈ܘܙܘܬܐ",
+        info: "The litanies of the deacon, as they are said in the Church of the East. They name Mar Diodore, Mar Theodore and Mar Nestorius among the fathers. CMSI has it from his collection. The pages carry the name of Ann Lia Wilson.",
+        other: [cmsi("no-400-to-351/karosootha")],
+      },
+      {
+        year: "Undated",
+        title: "Homilies of Aphrahat",
+        syriac: "ܡܐܡܪ̈ܐ ܕܡܪܝ ܝܥܩܘܒ ܚܟܝܡܐ ܦܪܣܝܐ",
+        reading: "Mēmrē d-Mār Yaʿqōḇ ḥakkīmā Pārsāyā",
+        info: "The Syriac text of William Wright’s edition (London, 1869), typed again. 376 pages, with his name in Syriac at the foot of each page.",
+        other: [
+          cmsi("no-350-to-301/homilies-of-saint-aphraates-the-persian-sage"),
+        ],
+      },
+      {
+        year: "Undated",
+        title: "Kṯāḇā d-Mēmrā d-Ḇāʿūṯā, after the book of Pulincunnu",
+        syriac: "ܟܬܒܐ ܕܡܐܡܪܐ ܕܒܥܘܬܐ",
+        info: "The prayers of the three-day fast, or Moonnu Nombu. He typed the book of the church of Pulincunnu again and published it. It has the two permissions of 1927 at the beginning, and that year on the cover. The first printing, from St. Joseph’s Press at Mannanam, is in the Syro-Malabar list under 1928.",
+        other: [cmsi("no-900-to-851#:~:text=RR-897")],
+      },
+      {
+        year: "Undated",
+        title: "Evening prayer of the feast of the Cross",
+        syriac: "ܛܟܣܐ ܘܩܢܘܢ̈ܐ ܕܡܫܬܡܫܝܢ ܒܥܐܕܐ ܕܨܠܝܒܐ ܣܓܝܕܐ",
+        reading: "Ṭaḵsā w-qānōnē d-meshtamshīn b-ʿēḏā da-ṣlīḇā sḡīḏā",
+        info: "37 pages, in red and black. CMSI has it from him. It is newly typed like the others, but his name is not on the pages.",
+        other: [cmsi("no-350-to-301/sleewa-thirunaalinte-ramsa-prarthana")],
+      },
+      {
+        year: "Undated",
+        title: "Hymns of the burial service",
+        info: "Newly typed. CMSI has it from his collection under the name “Funeral of East Syriac Tradition”, and shows four pages. They do not have his name.",
+        other: [cmsi("no-450-to-401/funeral-of-east-syriac-tradition")],
+      },
+      {
+        year: "Undated",
+        title: "Two texts for Holy Week",
+        info: "The Reproaches of the Latin service of Good Friday in Syriac, and the Syriac of “Navamoru Kalpana”, the song of the Syro-Malabar Church for the washing of the feet on Maundy Thursday. CMSI has had them since April 2026, and says that he typed them.",
+        other: [
+          cmsi("no-1450-to-1401#:~:text=RR-1445", "CMSI, Good Friday"),
+          cmsi("no-1450-to-1401#:~:text=RR-1444", "CMSI, Maundy Thursday"),
         ],
       },
     ],
@@ -3802,12 +4156,37 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1989",
+        title: "Christian teaching in questions and answers",
+        reading:
+          "Kṯāḇā d-yulpānā mshīḥāyā, shūʾālē w-pūnāyē b-leshshānā sūrāyā",
+        info: "A catechism by the archdeacon Kako Lazar. 52 pages. The catalogue does not give the place or the press.",
+        other: [pio("991000820529807616")],
+      },
+      {
+        year: "1994",
+        title: "The Liturgy of the Assyrian Church of the East",
+        info: "The chief prayers in modern Syriac, with an English translation, and the same text in English letters. Diocese of Australia and New Zealand, Sydney, 50 and 39 pages.",
+        source: [sources.chicago],
+      },
+      {
         year: "2002",
         title: "Evening prayers and the service of the Resurrection",
         syriac: "ܟܬܒܐ ܕܨܠܘܬܐ ܕܪܡܫܐ",
         reading: "Kṯāḇā da-ṣlōṯā d-ramshā",
         info: "Printed at Stockholm in the time of Mar Dinkha IV, with help from Aid to the Church in Need. The preface is in modern Syriac. 126 pages.",
         source: [sources.printedCopy],
+      },
+      {
+        year: "2005",
+        title: "The Nomocanon of Mar Abdisho of Nisibis, a facsimile",
+        info: "Manuscript no. 64 of the Church of the East in Trichur, edited by István Perczel as the first volume of Syriac Manuscripts from Malabar. Gorgias Press, Piscataway, New Jersey. The second edition, in colour, is of 2009.",
+        other: [
+          {
+            label: "Gorgias Press",
+            href: "https://www.gorgiaspress.com/syriac-manuscripts-from-malabar",
+          },
+        ],
       },
       {
         year: "2018",
@@ -3823,10 +4202,9 @@ export const assyrianPresses: Press[] = [
       },
       {
         year: "Undated",
-        title: "Seḏrā d-Ṭaḵsā d-Rāzē",
-        syriac: "ܣܕܪܐ ܕܛܟܣܐ ܕܐܪ̈ܙܐ",
-        info: "The Qurbānā with the communion hymns through the year, for the choirs of the Assyrian Church of the East. 128 pages. It does not give the place or the year, but the last hymn is about Mar Dinkha IV.",
-        source: [sources.printedCopy],
+        title: "Epistles of the Apostle Paul for the whole year",
+        info: "The readings from the Epistles for the days of the year, according to the Ṭaḵsā. Published by the Church of the East, 178 pages. The book does not give the place or the year.",
+        source: [sources.chicago],
       },
     ],
   },
@@ -3911,19 +4289,6 @@ export const assyrianPresses: Press[] = [
         source: [sources.marApremTrichur],
       },
       {
-        year: "1990",
-        title: "Collection of poems",
-        info: "172 pages.",
-        source: [sources.marApremTrichur],
-      },
-      {
-        year: "1997",
-        title: "Seḏrā d-Ṭaḵsā d-Rāzē",
-        syriac: "ܣܕܪܐ ܕܛܟܣܐ ܕܐܪ̈ܙܐ",
-        info: "262 pages. The undated book with the same title, given above, has 128.",
-        source: [sources.marApremTrichur],
-      },
-      {
         year: "1998",
         title: "The Psalms of David",
         syriac: "ܟܬܒܐ ܕܡܙܡܘܪ̈ܐ ܕܕܘܝܕ",
@@ -3943,14 +4308,6 @@ export const assyrianPresses: Press[] = [
         year: "2000",
         title: "Mēmrē from a Penqīṯā",
         info: "On the divine economy, as it seems from the title. 179 pages.",
-        source: [sources.marApremTrichur],
-      },
-      {
-        year: "Undated",
-        title: "History of the Assyrians in Christian times",
-        syriac: "ܬܫܥܝܬܐ ܕܐܬܘܪ̈ܝܐ ܒܙܒܢܐ ܕܟܪܣܛܝܢܘܬܐ",
-        reading: "Tashʿīṯā d-āṯōrāyē b-zaḇnā da-ḵresṭyānūṯā",
-        info: "160 pages.",
         source: [sources.marApremTrichur],
       },
     ],

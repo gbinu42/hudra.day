@@ -72,9 +72,11 @@ export default function ChaldeanPrintedBooks() {
         catalogues of{" "}
         <Ext href="https://digitale-sammlungen.ulb.uni-bonn.de/">Bonn</Ext>,{" "}
         <Ext href="https://archive.org/details/bethmardutho">Beth Mardutho</Ext>
-        , Harvard, Princeton, the French National Library, HathiTrust, Google
-        Books, the <Ext href="https://opac.vatlib.it/stp">Vatican Library</Ext>,
-        the Oriental Institute in Rome and the{" "}
+        , Harvard, Princeton, the French National Library, the British Library,
+        the <Ext href="https://biblio.ebaf.edu/">École Biblique</Ext> in
+        Jerusalem, Le Saulchoir in Paris, HathiTrust, Google Books, the{" "}
+        <Ext href="https://opac.vatlib.it/stp">Vatican Library</Ext>, the
+        Oriental Institute in Rome and the{" "}
         <Ext href="https://opac.sbn.it/">Italian union catalogue</Ext>. The
         details of the books from Tbilisi are from{" "}
         <Ext href="https://subaran.com/en/books">

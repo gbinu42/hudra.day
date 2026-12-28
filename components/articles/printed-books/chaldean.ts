@@ -1,8 +1,11 @@
 import {
   archive,
+  bethMardutho,
   bnf,
   bonn,
+  britishLibrary,
   cmsi,
+  ecoleBiblique,
   google,
   harvard,
   hathi,
@@ -13,6 +16,7 @@ import {
   princeton,
   sbn,
   sources,
+  urbaniana,
   vatican,
   type Press,
 } from "./types";
@@ -78,7 +82,7 @@ export const chaldeanPresses: Press[] = [
         year: "1842",
         title: "Psalterium Chaldaicum",
         info: "335 pages.",
-        other: [google("KFvloQEACAAJ")],
+        other: [google("KFvloQEACAAJ"), pio("991000296349807616")],
       },
       {
         year: "1856",
@@ -164,6 +168,12 @@ export const chaldeanPresses: Press[] = [
       },
       {
         year: "1870",
+        title: "Sex conjugationes verborum linguae Chaldaicae",
+        info: "“The six conjugations of the verbs of the Chaldean language”, by Joseph Guriel. Gabriel Oussani names it among Guriel’s books. I have not found a copy in any library.",
+        source: [sources.oussani],
+      },
+      {
+        year: "1870",
         title:
           "Syri orientales, seu Chaldaei, Nestoriani, et Romanorum Pontificum primatus",
         info: "By George Abdisho Khayyath, then archbishop of Amadiya and later patriarch, on the primacy of the Pope. It is in Latin, with the passages that he cites in Syriac letters.",
@@ -171,6 +181,26 @@ export const chaldeanPresses: Press[] = [
           google("AZeocUOwA3UC"),
           google("x6hdAAAAcAAJ", "Google Books, second copy"),
         ],
+      },
+      {
+        year: "1900",
+        title: "Monte Singar, on the Yazidis",
+        reading: "Tashʿīṯā d-ḏāsnāyē",
+        info: "“Monte Singar: storia di un popolo ignoto”. A Syriac text by the priest Isaac of Bartella on the beliefs and customs of the Yazidis, edited by Fr. Samuel Giamil with an Italian translation. 72 and 94 pages, published by Loescher. Gorgias Press printed it again in 2012.",
+        other: [
+          pio("991000901529807616"),
+          {
+            label: "Rutgers University",
+            href: "https://rucore.libraries.rutgers.edu/rutgers-lib/45733/",
+          },
+        ],
+      },
+      {
+        year: "1902",
+        title:
+          "Genuinae relationes inter Sedem Apostolicam et Assyriorum Orientalium seu Chaldaeorum Ecclesiam",
+        info: "Documents on the relations between Rome and the Church of the Chaldeans, collected by Fr. Samuel Giamil, in Latin, Syriac and Italian. 648 pages, published by Loescher.",
+        other: [pio("991001172409807616")],
       },
       {
         year: "1938",
@@ -181,6 +211,7 @@ export const chaldeanPresses: Press[] = [
             "breviariumiuxtar0001vari",
             "archive.org, volume I, to borrow",
           ),
+          pio("991000293159807616"),
         ],
       },
       {
@@ -189,13 +220,31 @@ export const chaldeanPresses: Press[] = [
         syriac: "ܟܬܒܐ ܕܛܟܣ̈ܐ ܟܘܡܪ̈ܝܐ",
         reading: "Kṯāḇā d-ṭaḵsē kumrāyē",
         info: "The book of the ordinations, for the Chaldeans and the Syro-Malabar Church. 326 pages. It was published in Rome, but the printing was done at the press of St. Joseph’s University in Beirut from 1954 to 1957, according to Fr. Pallath.",
-        other: [cmsi("no-50-to-1/pontificial-book-of-holy-ordination")],
+        other: [
+          cmsi("no-50-to-1/pontificial-book-of-holy-ordination"),
+          pio("991000297689807616"),
+        ],
+      },
+      {
+        year: "1989",
+        title: "Taksa d-Hussaya, the rite of forgiveness",
+        reading: "Ṭaḵsā d-ḥūssāyā",
+        info: "“Le rite du pardon dans l’Église syriaque orientale”, by Jacques Isaac, in French and Syriac. Orientalia Christiana Analecta 233, 244 pages.",
+        other: [pio("991001206039807616")],
       },
       {
         year: "2002",
         title: "Breviarium Chaldaicum, third printing",
-        info: "The three volumes in one.",
+        info: "The three volumes in one, prepared by Chorbishop Pierre Yousif.",
+        other: [pio("991000365719807616")],
         source: [sources.mando],
+      },
+      {
+        year: "Undated",
+        title: "Evening prayer of the ordinary days",
+        reading: "Ṭaḵsā d-ramshā d-yawmāṯā shḥīmē",
+        info: "268 pages. The catalogue gives Rome as the place, but no printer and no year.",
+        other: [pio("991000296169807616")],
       },
     ],
   },
@@ -236,8 +285,9 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1883",
         title: "Tables of conjugations, derived forms and declensions",
-        info: "86 pages, printed again in 1891. (17, 33)",
+        info: "86 pages, printed again in 1891. The École Biblique in Jerusalem has a “Grammaire chaldéenne” of 1882 under the name of Jacques Rhétoré, 87 pages, which may be the same book. (17, 33)",
         scans: [archive("unset0000none_f9w6", "archive.org, 1891")],
+        other: [ecoleBiblique(42839, "École Biblique, 1882")],
       },
       {
         year: "1883",
@@ -250,7 +300,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1883",
         title: "Short sacred history",
-        info: "Vernacular. The second edition is of 1890, and there was a fourth before 1914. (19, 32, 82)",
+        info: "Vernacular. The second edition is of 1890, and there was a fourth before 1914. The École Biblique in Jerusalem has a printing of 1913. The fifth edition, of 1937, is from another press and is given below. (19, 32, 82)",
+        other: [ecoleBiblique(73467, "École Biblique, 1913")],
         source: [sources.coakleyTaylor],
       },
       {
@@ -280,6 +331,7 @@ export const chaldeanPresses: Press[] = [
         year: "1885",
         title: "Small catechism, second printing",
         info: "Vernacular. The fourth printing is of 1908. (24, 73)",
+        other: [ecoleBiblique(73457, "École Biblique, 1908")],
         source: [sources.coakleyTaylor],
       },
       {
@@ -304,6 +356,10 @@ export const chaldeanPresses: Press[] = [
         year: "1888",
         title: "Morning and evening prayers, second printing",
         info: "Vernacular, 15 pages. The third is of 1902. (29, 60)",
+        other: [
+          ecoleBiblique(73466, "École Biblique, 1888"),
+          ecoleBiblique(73468, "1902"),
+        ],
         source: [sources.coakleyTaylor],
       },
       {
@@ -319,10 +375,10 @@ export const chaldeanPresses: Press[] = [
         title: "Chaldean grammar",
         syriac: "ܬܘܪܨ ܡܡܠܠܐ",
         reading: "Tūrāṣ mamllā",
-        info: "By Jeremiah Makdasi, a monk of Rabban Hormizd, written in classical Syriac. 225 pages. (31)",
+        info: "By Jeremiah Makdasi, a monk of Rabban Hormizd, written in classical Syriac. 225 pages. It was printed again at Baghdad in 1978, and a copy of that reprint came out in Holland in 1997. (31)",
         scans: [
           archive("grammaairechalde0000unse"),
-          archive("turosmamlo0000fath", "a later reprint"),
+          archive("turosmamlo0000fath", "archive.org, Holland 1997"),
         ],
       },
       {
@@ -446,11 +502,12 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1898",
         title: "Short explanation of Christian doctrine",
-        info: "Vernacular, 165 pages. (53)",
+        info: "Vernacular, 165 pages. The reprint of 1954 was made at the convent of the Dominican Fathers in Mosul. (53)",
         scans: [
           archive("unset0000none_f8w6"),
           archive("unset0000none_m1o9", "archive.org, reprint of 1954"),
         ],
+        other: [britishLibrary("990183746660109251", "British Library, 1954")],
       },
       {
         year: "1898",
@@ -473,8 +530,9 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1900",
         title: "Chaldean–Arabic vocabulary",
-        info: "By Jacques Eugène Manna, 873 pages. (57)",
+        info: "By Jacques Eugène Manna, 873 pages. It was printed again in Beirut in 1975 with an appendix by Raphael Bidawid, 986 pages. (57)",
         scans: [archive("unset0000unse_g4z7"), hathi("100638936")],
+        other: [pio("991000574229807616", "Oriental Institute, Beirut 1975")],
       },
       {
         year: "1900",
@@ -570,7 +628,7 @@ export const chaldeanPresses: Press[] = [
         title: "Order of Marriage",
         syriac: "ܛܟܣܐ ܕܒܘܪܟܐ",
         reading: "Ṭaḵsā d-ḇūrāḵā",
-        info: "The Christian Musicological Society of India has the text typed again in 2010. (68)",
+        info: "Wilson Muriyadan of Trichur typed the text again in 2010, and the Christian Musicological Society of India (CMSI) shows some pages of it. (68)",
         scans: [bonn(3724170)],
         other: [cmsi("no-300-to-251/chaldean-marriage-thaksa-1907")],
       },
@@ -587,7 +645,7 @@ export const chaldeanPresses: Press[] = [
         title: "Priest’s manual",
         syriac: "ܟܬܒܐ ܕܐܝܕ̈ܝܐ ܕܟܗ̈ܢܐ",
         reading: "Kṯāḇā d-īḏayyā d-ḵāhnē",
-        info: "Absolution in confession, the giving of communion and the anointing of the sick (from page 3), prayers for the dying (20), the coming of women to church forty days after a birth (43), the blessing of water (53), and blessings of sacred vessels, images and a new house (from 59). 93 pages. (70)",
+        info: "Absolution in confession (pages 3–4, also in Arabic in Syriac letters), the giving of communion (4), the anointing of the sick (5), prayers for the dying (20), the coming of women to church forty days after a birth (43), the blessing of water (53), and blessings of sacred vessels, images and a new house (from 59). 93 pages. (70)",
         scans: [bonn(3724159), archive("unset0000anon_g4g0")],
       },
       {
@@ -622,6 +680,7 @@ export const chaldeanPresses: Press[] = [
         year: "1913",
         title: "The childhood of our Lord",
         info: "Vernacular, in verse, by Rhétoré. 72 pages. (75)",
+        other: [ecoleBiblique(73469)],
         source: [sources.coakleyTaylor],
       },
       {
@@ -661,6 +720,18 @@ export const chaldeanPresses: Press[] = [
         syriac: "ܟܬܒܐ ܕܩܕܡ ܘܕܒܬܪ",
         info: "Prepared under Abdisho Khayyath. 344 pages.",
         scans: [bonn(312835)],
+      },
+      {
+        year: "1866",
+        title: "Catechism in the vernacular of Alqosh",
+        info: "I know it only from the catalogue of the École Biblique in Jerusalem, which calls it “Catéchisme chaldéen vulgaire d’Alcoche”. It does not name the author. The book is 17 cm high.",
+        other: [ecoleBiblique(73458)],
+      },
+      {
+        year: "1868",
+        title: "Kṯāḇā da-Qḏām waḏ-Ḇāṯar, 384 pages",
+        info: "“The order of the church services of the ordinary days”, as the title says. I know it only from the catalogue of the Oriental Institute in Rome, which gives Mosul as the place but does not name the press.",
+        other: [pio("991000293509807616")],
       },
       {
         year: "1869",
@@ -850,7 +921,7 @@ export const chaldeanPresses: Press[] = [
         title: "Qālā da-Shrārā",
         syriac: "ܩܠܐ ܕܫܪܪܐ",
         info: "“The Voice of Truth”, a monthly paper in modern Syriac. Its first editors were Fr. Raphaël Niéberidzé and Fr. Salomon. The second volume has been reprinted by Atour Publications. (26)",
-        other: [harvard("99158660894803941")],
+        source: [sources.coakleyLazarist],
       },
       {
         year: "1897",
@@ -949,8 +1020,9 @@ export const chaldeanPresses: Press[] = [
         title: "Selected readings",
         syriac: "ܟܬܒܐ ܕܩܪ̈ܝܢܐ ܓܘܒ̈ܝܐ",
         reading: "Kṯāḇā d-qeryānē gūbāyē",
-        info: "By Thomas Audo, for schools. 227 pages. There was a new edition in Tehran in 1983. (40)",
+        info: "By Thomas Audo, for schools. 227 pages. Nimrod Simono printed it again in Tehran in 1983, 150 pages. (40)",
         scans: [archive("pj5425.a931906")],
+        other: [pio("991001195469807616", "Oriental Institute, Tehran 1983")],
       },
       {
         year: "1908",
@@ -1234,18 +1306,11 @@ export const chaldeanPresses: Press[] = [
     id: "mosul-later",
     name: "After the Dominican press",
     place: "Mosul",
-    years: "1915–1957",
+    years: "1924–1957",
     about: [
       "Printing went on in Mosul after 1914, on the press of the Chaldean patriarchate and on others. Some of these books do not name their press, so I have put them together.",
     ],
     books: [
-      {
-        year: "1915",
-        title: "The month of May",
-        syriac: "ܟܬܒܐ ܕܝܪܚܐ ܕܐܝܪ",
-        reading: "Kṯāḇā d-yarḥā d-īyār",
-        scans: [archive("unset0000unse_u9c9")],
-      },
       {
         year: "1924",
         title: "Kṯāḇā da-Qḏām waḏ-Ḇāṯar",
@@ -1266,16 +1331,38 @@ export const chaldeanPresses: Press[] = [
         title: "Ladder for students, second part",
         syriac: "ܣܒܠܬܐ ܕܐܣܟܘܠܝ̈ܐ",
         reading: "Sebbeltā d-eskōlāyē",
-        info: "By Fr. Fransis Haddad.",
+        info: "By Fr. Fransis Haddad of Alqosh. The third part came out in 1934.",
         scans: [archive("unset0000unse_j6a4")],
       },
       {
+        year: "1931",
+        title: "Life of St. Thérèse of the Child Jesus",
+        info: "Printed at Alqosh, 179 pages.",
+        other: [pio("991000093969807616"), google("CW0IjwEACAAJ")],
+      },
+      {
+        year: "1933",
+        title: "Madrāshē of the burial service",
+        info: "“Kurrāsat al-madārīsh”, a booklet of 20 pages with the madrāshē that are in use in the Chaldean rite. Printed at the Umm al-Rabīʿayn press.",
+        other: [pio("991000297419807616")],
+      },
+      {
+        year: "1933–34",
+        title: "Pastoral letters of the Patriarch Emmanuel II Thomas",
+        info: "Three letters in Syriac from the press of the Chaldeans: on the family and its duties (1933, 66 pages), on the jubilee of the Redemption (1934, 19 pages), and to the whole Chaldean nation for the new year (1934, 27 pages).",
+        other: [
+          pio("991000043289807616", "Oriental Institute, 1933"),
+          pio("991000043159807616", "1934, jubilee"),
+          pio("991000043219807616", "1934, new year"),
+        ],
+      },
+      {
         year: "1934",
-        title: "Learn your language",
-        syriac: "ܝܠܦ ܠܫܢܟ",
-        reading: "Īlap leshshānāḵ",
-        info: "By Hormiz Shisha Gulla. Printed at the press of the Chaldeans.",
-        scans: [archive("unset0000unse_o7d0")],
+        title: "Ladder for students, third part",
+        syriac: "ܣܒܠܬܐ ܕܐܣܟܘܠܝ̈ܐ",
+        reading: "Sebbeltā d-eskōlāyē",
+        info: "By Fr. Fransis Haddad of Alqosh. Printed at the press of the Chaldeans. The scan is of a much later course, “Learn your language” by Hormiz Shisha Gulla, which has this reader again on pages 56 to 75.",
+        scans: [archive("unset0000unse_o7d0", "archive.org, later copy")],
       },
       {
         year: "1934",
@@ -1288,19 +1375,42 @@ export const chaldeanPresses: Press[] = [
         title: "Ṭaḵsā of the Mysteries",
         syriac: "ܛܟܣܐ ܕܐܪ̈ܙܐ",
         reading: "Ṭaḵsā d-rāzē",
-        info: "A new printing of the first part of the missal of 1901, with the three anaphoras. In the same year the ordinary was printed with Arabic by Fr. Sulaiman Sayegh.",
+        info: "A new printing of the first part of the missal of 1901, with the three anaphoras, in red and black. 96 pages, printed at the press of the Chaldean Patriarchate. In the same year the ordinary was printed with Arabic by Fr. Sulaiman Sayegh.",
+        other: [pio("991000304119807616")],
         source: [sources.mando, sources.coakleyTaylor],
+      },
+      {
+        year: "1936",
+        title: "Book of holy prayers",
+        info: "“Kitāb al-Ibtihālāt al-qudsiyya”, in Syriac and Arabic. Printed at the press of the Chaldeans, 223 pages.",
+        other: [
+          pio("991000293389807616"),
+          {
+            label: "Le Saulchoir, Paris",
+            href: "https://catalogue.bibliothequedusaulchoir.org/cgi-bin/koha/opac-detail.pl?biblionumber=436131",
+          },
+        ],
       },
       {
         year: "1937",
         title: "Short sacred history",
-        info: "Vernacular. Printed at the press of the Chaldean Patriarchate.",
+        info: "Vernacular. The fifth edition of the Dominican book of 1883, printed at the press of the Chaldean Patriarchate.",
         scans: [archive("abrgdhistoiresai0000none_f9y0")],
       },
       {
+        year: "1947",
+        title: "Kṯāḇā da-Qḏām waḏ-Ḇāṯar",
+        info: "Printed at the press of the Chaldeans, 300 pages.",
+        other: [pio("991000297759807616")],
+      },
+      {
         year: "1948",
-        title: "Instruction for those who walk on the way of asceticism",
+        title: "Encouraging instruction for beginners on the way",
+        syriac: "ܡܠܦܢܘܬܐ ܡܠܒܒܢܝܬܐ",
+        reading: "Mallpānūṯā mlabbḇānāytā",
+        info: "“For those who walk on the way of beginners”, by St. Alphonsus Liguori, translated from Italian by Abba Stephen Bello of the monastery of Rabban Hormizd, who was later bishop of Aleppo. Printed at the press of the Chaldeans.",
         scans: [archive("unset0000tran_y8k0")],
+        other: [pio("991000083049807616")],
       },
       {
         year: "1951",
@@ -1315,11 +1425,20 @@ export const chaldeanPresses: Press[] = [
         scans: [archive("recueildechantsr0000chez")],
       },
       {
+        year: "1955",
+        title: "The month of May",
+        syriac: "ܟܬܒܐ ܕܝܪܚܐ ܕܐܝܪ",
+        reading: "Kṯāḇā d-yarḥā d-īyār",
+        info: "By the Jesuit Alfonso Muzzarelli, translated by Fr. Edward Bikoma. Printed at the press of the Chaldeans, with the approval of Mar Yohannan Nissan, metropolitan of Zakho and Nuhadra, dated 5 March 1955. The year is in Syriac letters, ܐܨܢܗ, and archive.org has it wrongly as 1915.",
+        scans: [archive("unset0000unse_u9c9")],
+        other: [britishLibrary("990185242170109251")],
+      },
+      {
         year: "1957",
         title: "Towards the way of perfection",
         syriac: "ܠܐܦ̈ܝ ܐܘܪܚܐ ܕܓܡܝܪ̈ܐ",
         reading: "L-appay ūrḥā da-ḡmīrē",
-        info: "By Abba Stephen Balo.",
+        info: "By Abba Stephen Bello. 242 pages.",
         scans: [
           archive("unset0000unse_y6y0"),
           archive("bt766.b551957", "archive.org, second copy"),
@@ -1399,7 +1518,7 @@ export const chaldeanPresses: Press[] = [
     id: "baghdad",
     name: "Several presses",
     place: "Baghdad",
-    years: "1950–2017",
+    years: "1950–2018",
     books: [
       {
         year: "1950",
@@ -1417,7 +1536,8 @@ export const chaldeanPresses: Press[] = [
         title: "Ṭaḵsā of the Mysteries, with the first Qūdāshā",
         syriac: "ܛܟܣܐ ܕܐܪ̈ܙܐ",
         reading: "Ṭaḵsā d-rāzē",
-        info: "Issued by the Patriarch Paul II Cheikho.",
+        info: "Issued by the Patriarch Paul II Cheikho. 53 pages, 31 cm high.",
+        other: [pio("991000303409807616")],
         source: [sources.mando],
       },
       {
@@ -1425,6 +1545,13 @@ export const chaldeanPresses: Press[] = [
         title: "Qīṯārā",
         info: "A hymnal, by Fr. Emmanuel Khoshaba.",
         source: [sources.mando],
+      },
+      {
+        year: "1973",
+        title: "Hymns of the Hosannas and of the Resurrection",
+        reading: "Sōḡyāṯā d-ōshaʿnē w-da-qyāmtā",
+        info: "In classical Syriac, Sureth and Arabic, prepared by Joseph Thomas. Dar al-Saʿa press, 59 pages.",
+        other: [pio("991000297529807616")],
       },
       {
         year: "1974",
@@ -1435,20 +1562,29 @@ export const chaldeanPresses: Press[] = [
         scans: [archive("bx157.a20841974")],
       },
       {
-        year: "1976",
-        title: "Second reader, second printing",
-        syriac: "ܟܬܒܐ ܕܩܪܝܢܐ",
-        reading: "Kṯāḇā d-qeryānā",
-        info: "Printed at the Syriac Press.",
-        scans: [archive("unset0000anon_r8i7")],
-      },
-      {
         year: "1977",
         title: "Selected pieces of Aramaic literature, two volumes",
         syriac: "ܡܪ̈ܓܐ ܦܓܝ̈ܢܝܐ",
         reading: "Margē peḡyānāyē",
-        info: "Manna’s anthology of 1901, printed again by the Syriac Academy. 353 and 450 pages. The academy also printed poems of Fr. Paulos Bidari in the same year.",
+        info: "Manna’s anthology of 1901, printed again by the Syriac Academy. 353 and 450 pages.",
+        other: [pio("991001273749807616")],
         source: [sources.chicago],
+      },
+      {
+        year: "1977",
+        title: "Selected articles and poems of Fr. Paulos Bidari",
+        syriac: "ܡܐܡܪ̈ܐ ܡܓܒ̈ܝܐ",
+        reading: "Mēmrē mḡabbayyā",
+        info: "Chosen by Fr. Albert Abouna from the writings that he left, and published by the Syriac Academy. 86 pages.",
+        scans: [archive("unset0000unse_r6x7")],
+      },
+      {
+        year: "1978",
+        title: "Chaldean grammar",
+        syriac: "ܬܘܪܨ ܡܡܠܠܐ",
+        reading: "Tūrāṣ mamllā",
+        info: "The grammar of Jeremiah Makdasi (Mosul, 1889), printed again by the Syriac Academy, with a life of the author in Arabic.",
+        scans: [archive("unset0000unse_l0s9")],
       },
       {
         year: "1982–84",
@@ -1461,15 +1597,44 @@ export const chaldeanPresses: Press[] = [
         ],
       },
       {
-        year: "1987",
-        title: "Service of the Chaldean Mass",
-        scans: [archive("unset0000anon_l6o4")],
-      },
-      {
         year: "1988",
         title: "Book of hours of the monks of Rabban Hormizd",
         info: "From a manuscript of 1935.",
         source: [sources.mando],
+      },
+      {
+        year: "1989",
+        title: "Hymns on Paradise by St. Ephrem",
+        info: "“Anāshīd al-Firdaws”, the Syriac text with an Arabic translation by Mar Gewargis Garmo, bishop of Mosul. Published by the Chaldean diocese of Mosul, 186 pages.",
+        other: [pio("991000857829807616")],
+      },
+      {
+        year: "1991",
+        title: "Perpetual church calendar",
+        syriac: "ܣܘܪܓܕܐ ܡܒܫܠܐ",
+        reading: "Sūrgāḏā mḇashshlā",
+        info: "By Fr. Philippos Ishaq, monk. The first of the publications of the Chaldean monks, printed at the press of the Church of the East in Dora.",
+        scans: [archive("unset0000auth_i5g0")],
+      },
+      {
+        year: "1991",
+        title: "The Gospel of Mark in Sureth",
+        syriac: "ܡܪܩܘܣ ܒܠܫܢܗ ܕܝܫܘܥ",
+        reading: "Marqōs b-leshshānēh d-Īshōʿ",
+        info: "“Mark in the language of Jesus”. The Gospel in modern Syriac that was printed at Urmia in 1873, revised after the Greek, in the text of Fr. Ablahad Warda al-Hozi and edited by Fr. Mansour al-Mukhallisi, whose name in Europe is Vincent van Vossel. The first volume, of 1990, is his study of the Gospel.",
+        scans: [archive("unset0000ed_t0w1")],
+        other: [pio("991000027999807616")],
+      },
+      {
+        year: "1995",
+        title: "Dictionary of roots",
+        syriac: "ܠܗܟܣܝܩܘܢ ܕܫܪ̈ܫܐ ܠܫܢ̈ܝܐ",
+        reading: "Lehksīqōn d-shershē leshshānāyē",
+        info: "The letters Ālap to Kāp. Prepared by Benyamin Haddad for the Iraqi Academy, 118 pages. The deposit number is of July 1996. Printed at the press of the Church of the East in Dora.",
+        scans: [
+          archive("unset0000edit_q1x0"),
+          archive("HDD1996SYRAR", "archive.org, second copy"),
+        ],
       },
       {
         year: "1998",
@@ -1482,6 +1647,13 @@ export const chaldeanPresses: Press[] = [
         title: "Qḏām waḏ-Ḇāṯar in Sureth",
         info: "By Fr. Yohanna Cholagh, who also translated the mēmrē of the Rogation.",
         source: [sources.mando],
+      },
+      {
+        year: "2000",
+        title: "Service of the Divine Mysteries",
+        reading: "Teshmeshtā d-rāzē alāhāyē",
+        info: "The text of the Mass as revised by the liturgical committee of the patriarchate. 84 pages, photocopied. The place is in brackets in the catalogue.",
+        other: [pio("991000241449807616")],
       },
       {
         year: "2002",
@@ -1498,6 +1670,19 @@ export const chaldeanPresses: Press[] = [
         source: [sources.mando],
       },
       {
+        year: "2005",
+        title: "Garden of Words, an Arabic–Syriac dictionary",
+        syriac: "ܓܢܬ ܠܡ̈ܐ",
+        info: "By Benyamin Haddad, two volumes, with an introduction by Bishop Andraos Sana. It has 40,000 Arabic and 140,000 Syriac words. Published by the Jibrail Danbo centre.",
+        scans: [archive("20210722_20210722_1032")],
+      },
+      {
+        year: "2012",
+        title: "Gabriel Qatraya’s commentary on the Mass",
+        info: "By Gabriel Qatraya bar Lipah, written about the year 615. The Syriac text with an Arabic translation by Mar Jacques Ishaq. Najm al-Mashriq, 114 pages.",
+        other: [pio("991001043209807616")],
+      },
+      {
         year: "2013",
         title: "Bāʿūṯā d-Ninwāyē",
         syriac: "ܒܥܘܬܐ ܕܢܝܢܘܝ̈ܐ",
@@ -1505,10 +1690,32 @@ export const chaldeanPresses: Press[] = [
         other: [cmsi("no-200-to-151/fcc-bautha-d-ninevah-moonu-nooyambu")],
       },
       {
+        year: "2014",
+        title: "Order of the Mass, Mar Addai and Mar Mari",
+        syriac: "ܩܘܕܫܐ ܕܫܠܝܚܐ ܛܘܒܢܐ",
+        reading: "Quddāshā da-shlīḥē ṭūḇānē",
+        info: "“According to the Chaldean Church of the East”. The text revised by the synod of June 2014 at Ankawa, with a preface by the Patriarch Louis Raphael Sako and the approval of Rome for five years, dated 20 October 2014. There is an edition in Syriac and Arabic and another with English.",
+        scans: [
+          archive(
+            "chaldeancatholicholymasstextwitharabicandsyriac",
+            "archive.org, with Arabic",
+          ),
+          malankara("the-order-of-the-mass-chaldean-church-of-the-east"),
+        ],
+        other: [cmsi("no-950-to-901#:~:text=RR-906")],
+      },
+      {
         year: "2017",
         title: "Propria",
         info: "The propers of the Chaldean Mass, published by the Patriarch Louis Raphael Sako.",
         other: [cmsi("no-100-to-51/propia")],
+      },
+      {
+        year: "2018",
+        title:
+          "Anaphoras of the Church of the East, after the manuscript of Mar Eshaya",
+        info: "The Syriac text with an Arabic translation and an introduction by Fr. Mansour al-Mukhallisi. Publications of the Centre of Eastern Studies, no. 20, 148 pages.",
+        other: [pio("991001326109807616")],
       },
     ],
   },
@@ -1523,6 +1730,19 @@ export const chaldeanPresses: Press[] = [
         title: "Month of the Heart of Jesus",
         info: "The book of St. Alphonsus Liguori, translated by Chorbishop Hanna Goshaba. Nineveh Press.",
         scans: [archive("unset0000anon_i6q6")],
+      },
+      {
+        year: "1957",
+        title: "The Light of the World",
+        syriac: "ܢܘܗܪܐ ܕܥܠܡܐ",
+        reading: "Nuhrā d-ʿālmā",
+        info: "By Fr. Francis Alichoran, in Sureth: the life of Christ, the story of Joseph in verse, the story of the good thief, and hymns. 248 pages. Printed again at Duhok in 1986.",
+        source: [
+          {
+            label: "Hormiz Shisha Gulla, Learn your language",
+            href: "https://archive.org/details/unset0000unse_o7d0",
+          },
+        ],
       },
       {
         year: "1958",
@@ -1550,7 +1770,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "2008",
         title: "Pontifical",
-        info: "Edited by Louis Sako, who was then archbishop of Kirkuk, with an Arabic translation.",
+        info: "Edited by Louis Sako, who was then archbishop of Kirkuk, with an Arabic translation. 148 pages.",
+        other: [pio("991000766399807616")],
         source: [sources.mando],
       },
     ],
@@ -1558,9 +1779,44 @@ export const chaldeanPresses: Press[] = [
   {
     id: "america",
     name: "Chaldean parishes and dioceses",
-    place: "Detroit and San Diego",
-    years: "1992–2025",
+    place: "Michigan and California",
+    years: "1984–2025",
     books: [
+      {
+        year: "1984",
+        title: "Burial service in Sureth",
+        reading: "Ṭaḵsā d-ʿannīḏē",
+        info: "“According to the custom of the holy Church of the eastern Syrians, who are the Chaldeans”, translated into the modern language by S. Barno. Bloomfield, Michigan, 129 pages.",
+        other: [pio("991000400339807616")],
+      },
+      {
+        year: "1985",
+        title: "Spiritual songs in the spoken language",
+        reading: "Kṯāḇā d-madīḥē rūḥānāyē b-leshshānā swāḏāyā",
+        info: "Collected by S. Barno, in the Sureth of the plain of Mosul. Bloomfield, Michigan, 79 pages.",
+        other: [pio("991000400429807616")],
+      },
+      {
+        year: "1985",
+        title: "The four Gospels in modern Syriac",
+        reading: "Ēwangalīyōn qaddīshā d-Māran Īshōʿ Mshīḥā",
+        info: "The edition of the American mission, Urmia 1873, printed again by Fr. Francis David at Turlock, California. 357 pages.",
+        other: [pio("991000400639807616")],
+      },
+      {
+        year: "1985",
+        title: "Gospels for chosen days of the year",
+        reading: "Ēwangalīyōn d-yawmāṯā prīshē d-ḵullāh shattā",
+        info: "According to the order of the Church of the Chaldeans. St. Thomas Press, Turlock, California, 155 pages, 30 cm high.",
+        other: [pio("991000303809807616")],
+      },
+      {
+        year: "1986",
+        title: "Marriage service in Sureth and Arabic",
+        reading: "Ṭaḵsā d-ḇūrāḵā",
+        info: "An unofficial translation by S. Barno. Bloomfield, Michigan, 36 pages.",
+        other: [pio("991000400279807616")],
+      },
       {
         year: "1992",
         title: "Gospel of Matthew in Sureth",
@@ -1578,16 +1834,35 @@ export const chaldeanPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1994",
+        title: "The four Gospels in Chaldean",
+        reading: "Ēwangalīyōn qaddīshā d-Māran Īshōʿ Mshīḥā",
+        info: "Translated into the modern language from the Peshitta and the Greek by Fr. Jacob Yasso. Aramaic Bible Translation, Royal Oak, Michigan, 239 pages.",
+        other: [pio("991000700029707616", "Biblical Institute")],
+      },
+      {
         year: "1997",
         title: "Chaldean Prayers and Hymns",
         info: "By Fr. Michael J. Bazzi, San Diego.",
         scans: [archive("chaldeanprayersh0000mich")],
       },
       {
+        year: "1998",
+        title: "The Book of the Fathers",
+        info: "By Shemʿon of Shanqlabad, of the thirteenth century, on the orders of the Church. In Syriac, with an Arabic translation by Mar Emmanuel Delly, who later became patriarch. Diocese of St. Thomas, Southfield, Michigan, 122 pages.",
+        other: [pio("991000560069807616")],
+      },
+      {
         year: "1999",
         title: "Breviarium Chaldaicum, in large type",
         info: "Bedjan’s breviary, printed again by Fr. Jacob Yasso, Detroit.",
         source: [sources.mando],
+      },
+      {
+        year: "2000",
+        title: "Chaldean Language: Elementary Course",
+        info: "By Fr. Sarhad Jammo, who later became bishop of San Diego. In Syriac and English. St. Joseph’s parish, Troy, Michigan, 55 pages.",
+        other: [pio("991000044359807616")],
       },
       {
         year: "2002",
@@ -1602,6 +1877,16 @@ export const chaldeanPresses: Press[] = [
         title: "New Testament in Chaldean",
         info: "667 pages.",
         other: [google("IQFGHwAACAAJ")],
+      },
+      {
+        year: "2007",
+        title: "Ṭaḵsā of the Divine Mysteries, the renewed text",
+        reading: "Ṭaḵsā d-rāzē alāhāyē",
+        info: "“According to the practice of the Church of the East of the Chaldeans and Assyrians”. The text was approved by the synod of the patriarchate on 12 November 2005 and recognised by the Holy See on 18 February 2006. Diocese of St. Peter the Apostle, San Diego. The Syriac edition has 147 pages, and the one with English 295.",
+        other: [
+          pio("991000646959807616"),
+          pio("991000646249807616", "with English"),
+        ],
       },
       {
         year: "2009",
@@ -1628,12 +1913,6 @@ export const chaldeanPresses: Press[] = [
           },
           google("L2pIngEACAAJ", "Google Books record, Emmanuel"),
         ],
-      },
-      {
-        year: "2014",
-        title: "Order of the Mass, Mar Addai and Mar Mari",
-        info: "“According to the Chaldean Church of the East”, in Syriac, Arabic and English. The cover does not name the place.",
-        scans: [malankara("the-order-of-the-mass-chaldean-church-of-the-east")],
       },
       {
         year: "2025",
@@ -1789,7 +2068,7 @@ export const chaldeanPresses: Press[] = [
   {
     id: "elsewhere",
     name: "Other places",
-    years: "1889–2007",
+    years: "1889–2019",
     books: [
       {
         year: "1889",
@@ -1807,6 +2086,12 @@ export const chaldeanPresses: Press[] = [
         other: [vatican(10455166)],
       },
       {
+        year: "1910",
+        title: "Refutation of the errors of the Protestants, Beirut",
+        info: "In modern Syriac, by Fr. Samuel Giamil, with a life of the author by Mgr. Gabriel Kuriakuza. Printed at the press of the Jesuits, 509 pages. The catalogue gives the title only in Italian.",
+        other: [pio("991000583999807616")],
+      },
+      {
         year: "1951",
         title: "The Bible in the Peshitta version, three volumes, Beirut",
         syriac: "ܦܫܝܛܬܐ",
@@ -1819,6 +2104,21 @@ export const chaldeanPresses: Press[] = [
         ],
       },
       {
+        year: "1957",
+        title: "Order of the commemoration of St. Ephrem",
+        reading: "Ṭaḵsā d-ḏuḵrānā d-Mār Aprēm mallpānā",
+        info: "In the modern language, prepared by Paul Cheikho, who became patriarch in the next year. 24 pages. The catalogue does not give the place.",
+        other: [pio("991000400179807616")],
+      },
+      {
+        year: "1969",
+        title: "Rules of the Confraternity of the Sacred Heart, Telkepe",
+        syriac: "ܩܢܘ̈ܢܐ ܕܐܚܘܬܐ ܕܠܒܐ ܕܝܫܘܥ ܩܕܝܫܐ",
+        reading: "Qānōnē d-aḥūṯā d-lebbā d-Īshōʿ qaddīshā",
+        info: "With prayers and songs, by Fr. Mikhail Jajo Bazzi. The first part, printed from stencils. The year is in Syriac letters.",
+        scans: [archive("unset0000unse_j4o9")],
+      },
+      {
         year: "1973",
         title: "Ṭaḵsā of the Mysteries and the prayers, Tehran",
         syriac: "ܛܟܣܐ ܕܐܪ̈ܙܐ ܘܕܨܠܘ̈ܬܐ",
@@ -1828,14 +2128,19 @@ export const chaldeanPresses: Press[] = [
       },
       {
         year: "1977",
-        title: "Gospel lectionary, Paris",
-        info: "The Dominican lectionary, printed again by Chorbishop Francis Alichoran.",
+        title: "Lectionary, Paris",
+        info: "The Gospels and the Epistles of the Dominican lectionary, printed again by Chorbishop Francis Alichoran.",
+        other: [
+          bethMardutho(130448047, "Beth Mardutho, Gospels"),
+          bethMardutho(130448300, "Epistles"),
+        ],
         source: [sources.mando],
       },
       {
         year: "1982",
         title: "Missel Chaldéen, Paris",
-        info: "By Francis Alichoran, in French and Syriac.",
+        info: "The missal with the three anaphoras, in French and Syriac, by Francis Alichoran. 332 pages.",
+        other: [pio("991000299199807616")],
         source: [sources.museum],
       },
       {
@@ -1845,12 +2150,39 @@ export const chaldeanPresses: Press[] = [
         scans: [archive("unset0000anon_e4a8")],
       },
       {
+        year: "1985",
+        title: "Book of the church services, Champigny-sur-Marne",
+        reading: "Kṯāḇā d-ṯeshmshāṯā ʿēttānāyāṯā w-ṭaḵsē ʿēttānāyē",
+        info: "“According to the custom of the holy Church of the Chaldeans”. Printed in France by the Imprimerie Concordia, 595 pages. The catalogue does not name the editor.",
+        other: [pio("991000299559807616")],
+      },
+      {
         year: "1986",
         title: "The Light of the World",
         syriac: "ܢܘܗܪܐ ܕܥܠܡܐ",
         reading: "Nuhrā d-ʿālmā",
-        info: "By Francis Alichoran. Oriental Press, Duhok, 248 pages.",
+        info: "By Francis Alichoran. Oriental Press, Duhok, 248 pages. The first printing was at Kirkuk in 1957.",
         source: [sources.chicago],
+      },
+      {
+        year: "1986",
+        title: "Service of the Chaldean Mass, Aleppo",
+        info: "The Syriac text in Arabic letters. Printed with the permission of Bishop Stephen Bello of Aleppo, dated 2 May 1986.",
+        scans: [archive("unset0000anon_l6o4")],
+      },
+      {
+        year: "1987",
+        title: "Maria Vergine, figlia d’Oriente, Rome",
+        info: "“The Virgin Mary, daughter of the East”, by Mar Hanna Zora, archbishop of Ahwaz. Syriac text with an Italian translation. Studio Effe, 120 pages. The catalogue has a question mark after the year. The grammar of 1993, below, is by him too.",
+        other: [urbaniana(82290)],
+      },
+      {
+        year: "1993",
+        title: "Elementary Grammar of the Chaldean Language, book 1, Toronto",
+        syriac: "ܟܬܒܐ ܕܬܘܪܨ ܡܡܠܠܐ ܕܠܫܢܐ ܥܬܝܩܐ",
+        reading: "Kṯāḇā d-ṯūrāṣ mamllā d-leshshānā ʿattīqā",
+        info: "By Mar Yohannan Zora, archbishop of Ahwaz, in English and Syriac. The preface is dated 21 February 1993.",
+        scans: [archive("elementarygramma0000most")],
       },
       {
         year: "2000",
@@ -1862,10 +2194,10 @@ export const chaldeanPresses: Press[] = [
       },
       {
         year: "2001",
-        title: "Grammar of the Aramaic language",
+        title: "Grammar of the Aramaic language, Arbil",
         syriac: "ܬܘܪܨ ܡܡܠܠܐ ܕܠܫܢܐ ܐܪܡܝܐ",
         reading: "Tūrāṣ mamllā d-leshshānā ārāmāyā",
-        info: "By Fr. Albert Abouna, in Arabic. 306 pages. I do not know the place.",
+        info: "By Fr. Albert Abouna, in Arabic. Published by Aziz Nabati and printed at the Hawler offset press. 306 pages.",
         scans: [archive("unset0000unse_w7b5")],
       },
       {
@@ -1877,18 +2209,40 @@ export const chaldeanPresses: Press[] = [
         scans: [archive("unset0000anon_x7y4")],
       },
       {
+        year: "2006",
+        title: "Order of the evening prayer in Sureth, Ankawa",
+        syriac: "ܛܟܣܐ ܕܪܡܫܐ ܕܝܘ̈ܡܬܐ ܫܚܝ̈ܡܐ",
+        reading: "Ṭaḵsā d-ramshā d-yawmāṯā shḥīmē",
+        info: "The Qḏām waḏ-Ḇāṯar for the ordinary days in the modern language, arranged by the deacon Salim Mansour and printed at the Culture Press. The year is that of the deposit number at Arbil.",
+        other: [cmsi("no-500-to-451/thaksa-d-ramsha")],
+      },
+      {
         year: "2007",
         title: "Prayers for the commemoration of Rabban Hormizd, Ankawa",
         info: "By the monk Ashur Yaqo al-Bazi.",
         scans: [archive("unset0000unse_z9s8")],
       },
       {
-        year: "Undated",
-        title: "Ṭaḵsā of the Mysteries, in Syriac and Arabic",
-        syriac: "ܛܟܣܐ ܕܐܪ̈ܙܐ",
-        reading: "Ṭaḵsā d-rāzē",
-        info: "The scan does not give the place.",
-        scans: [archive("chaldeancatholicholymasstextwitharabicandsyriac")],
+        year: "2011",
+        title: "Ordre des mystères, Sarcelles",
+        info: "The Mass of the Apostles Addai and Mari and the service of the departed. The Syriac text with Garshuni, Sureth and French beside it, and an introduction by Fr. Pierre Yousif. Chaldean mission in France, 88 pages.",
+        other: [pio("991000997649807616")],
+      },
+      {
+        year: "2012",
+        title: "Dictionary of plants, Arabic and Syriac, Duhok",
+        syriac: "ܦܪܕܝܣܐ",
+        reading: "Pardaysā",
+        info: "By Benyamin Haddad. Published by the Oriental Cultural Center and printed at the Hawar press, 750 copies.",
+        scans: [archive("HAD2012ARAS")],
+      },
+      {
+        year: "2019",
+        title: "Dictionary of the names of animals in Syriac, Duhok",
+        syriac: "ܠܗܟܣܝܩܘܢ ܕܫܡ̈ܗܐ ܕܚܝ̈ܘܬܐ",
+        reading: "Lehksīqōn da-shmāhē d-ḥaywāṯā",
+        info: "By Benyamin Haddad. Published by the Oriental Cultural Center and printed at the Nisibin press in Sharafiya, near Alqosh, 500 copies.",
+        scans: [archive("HDD2019SYRAR")],
       },
     ],
   },

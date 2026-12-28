@@ -83,7 +83,7 @@ export const malankara = (slug: string): BookLink => ({
 
 export const harvard = (id: string): BookLink => ({
   label: "Harvard catalogue",
-  href: `https://id.lib.harvard.edu/alma/${id}/catalog`,
+  href: `https://hollis.harvard.edu/discovery/fulldisplay?vid=01HVD_INST:HVD2&docid=alma${id}`,
 });
 
 export const princeton = (id: string): BookLink => ({
@@ -163,6 +163,48 @@ export const sbn = (
 ): BookLink => ({
   label,
   href: `https://opac.sbn.it/bid/${id}`,
+});
+
+/** WorldCat, the common catalogue of libraries all over the world */
+export const worldcat = (id: number, label = "WorldCat"): BookLink => ({
+  label,
+  href: `https://search.worldcat.org/title/${id}`,
+});
+
+/** Beth Mardutho Research Library, New Jersey */
+export const bethMardutho = (
+  id: number,
+  label = "Beth Mardutho",
+): BookLink => ({
+  label,
+  href: `https://www.librarycat.org/lib/Beth_Mardutho/item/${id}`,
+});
+
+/** British Library: the page of the book in the catalogue */
+export const britishLibrary = (
+  id: string,
+  label = "British Library catalogue",
+): BookLink => ({
+  label,
+  href: `https://catalogue.bl.uk/nde/fulldisplay?vid=44BL_MAIN:BLL01_NDE&docid=alma${id}`,
+});
+
+/** Library of the École Biblique, Jerusalem */
+export const ecoleBiblique = (
+  id: number,
+  label = "École Biblique, Jerusalem",
+): BookLink => ({
+  label,
+  href: `https://biblio.ebaf.edu/cgi-bin/koha/opac-detail.pl?biblionumber=${id}`,
+});
+
+/** Library of the Kerala Sahitya Akademi, Trichur */
+export const akademi = (
+  id: number,
+  label = "Kerala Sahitya Akademi",
+): BookLink => ({
+  label,
+  href: `http://117.241.77.219/cgi-bin/koha/opac-detail.pl?biblionumber=${id}`,
 });
 
 /** The gazette printed lists of the books that came out. The day is written as in "1906JAN16" */
@@ -337,6 +379,71 @@ export const sources = {
   ernakulam1936: {
     label: "Book on the diocese of Ernakulam (1936)",
     href: "https://gpura.org/items/1936-ekm-methrapoleethaayum-athiroopathayum/",
+  },
+  /** The history of the congregation, with the story of the presses at Mannanam and Koonammavu */
+  bernardThoma: {
+    label: "Fr. Bernard Thoma, history of the Carmelites (1908)",
+    href: "https://gpura.org/items/1908-kanimusa-charithra-samkshepam/",
+  },
+  chavaraLetters: {
+    label: "Letters of St. Chavara",
+    href: "https://chavaralibrary.in/Public/Writings.aspx",
+  },
+  /** Compares the fifteen printings of the burial books, with their pages */
+  funeralThesis: {
+    label: "Mathew Joseph, Funeral Rites of St Thomas Christians",
+    href: "http://hdl.handle.net/10603/448963",
+  },
+  harp24: {
+    label: "Fr. Thomas Mannooramparampil, The Harp 24 (2009)",
+    href: "https://www.degruyterbrill.com/document/doi/10.31826/9781463233136-022/html",
+  },
+  moss: {
+    label: "Cyril Moss, catalogue of the British Library",
+    href: "https://www.degruyterbrill.com/document/doi/10.31826/9781463212780/html",
+  },
+  voste: {
+    label: "J.-M. Vosté, catalogue of the library at Alqosh",
+    href: "https://archive.org/details/CatalogueDeLaBibliothqueSyro-chaldenneDuCouventDeNotre-dameDes",
+  },
+  seminaryLibraries: {
+    label: "Sr. Merciamma Mathew, study of the seminary libraries",
+    href: "http://hdl.handle.net/10603/54170",
+  },
+  leoBaeck: {
+    label: "Leo Baeck College, London",
+    href: "https://discover.libraryhub.jisc.ac.uk/search?q=collection%20of%20syriac%20gems%20mannanam",
+  },
+  /** Names the text books for Syriac, with the years of their editions */
+  cmsSyllabus: {
+    label: "CMS College, Kottayam, Syriac syllabus (2024)",
+    href: "https://cmscollege.ac.in/wp-content/uploads/2024/11/Syriac-FYUGP-Syllabus-2024.pdf-1.pdf",
+  },
+  mannanamList: {
+    label: "List of the books of the Mannanam press to 1899 (1971)",
+    href: "https://gpura.org/items/1971-chavara-charama-shathabdhi/",
+  },
+  /** The letters of Bishop Leo Meurin, the papal visitor of 1876–77, in Malayalam */
+  payngot: {
+    label: "Letters of 1876–78, in Fr. Charles Payngot’s book (1996)",
+    href: "https://gpura.org/items/1996-kerala-sabha/",
+  },
+  pareparambil: {
+    label: "Memoirs of Mar Louis Pareparambil (1920)",
+    href: "https://gpura.org/items/1920-catholic-syrian-christians-of-malabar-bishop-aloysius-pareparampil/",
+  },
+  mecherry: {
+    label: "Fr. Antony Mecherry SJ, on the two treatises (AHSI, 2022)",
+    href: "https://arsi.jesuits.global/wp-content/uploads/2022/11/5_AHSI-2022-I-Mecherry.pdf",
+  },
+  /** Lists of the new books on Syriac subjects in the journal Hugoye */
+  brock2000: {
+    label: "S. P. Brock, Recent Books on Syriac Topics (2000)",
+    href: "https://hugoye.bethmardutho.org/pdf/vol3/HV3N1PRBrock.pdf",
+  },
+  brock2004: {
+    label: "S. P. Brock, Recent Books on Syriac Topics (2004)",
+    href: "https://hugoye.bethmardutho.org/article/hv7n1prbrock.html",
   },
   printedCopy: { label: "a printed copy" },
 } satisfies Record<string, BookSource>;
