@@ -375,6 +375,12 @@ export const syroMalabarPresses: Press[] = [
         ],
       },
       {
+        year: "1917",
+        title: "Manual of Syriac Grammar",
+        info: "By Fr. Gabriel, TOCD. In English, 262 pages. It was written by hand and duplicated by cyclostyle. In the preface, of 15 August 1917, he says that this was done “by way of trial”, and that he hoped to revise the book and send it to the press. The printed grammar of 1922 is below. The title page does not name a place.",
+        scans: [gpura("1917-manual-of-syriac-grammar-ms")],
+      },
+      {
         year: "By 1921",
         title: "Kontha Sabha Kramam",
         info: "The order of the Rosary Confraternity. It is among the Syriac books in the list of books for sale that the press printed in its magazine in October 1921. The others are the Rāzā, the preparation for the Qurbānā, the prayer books for the feasts and for the week, and the Office of the Dead.",
@@ -407,14 +413,8 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1922",
         title: "Syro-Chaldaic Grammar",
-        info: "By Fr. Gabriel, TOCD, with an introduction on the language and its literature by Fr. Romeo Thomas, TOCD. In English, 247 pages. A handwritten copy of 1917 with 281 pages, called Manual of Syriac Grammar, is at Dharmaram College, Bangalore. The later editions are below, under 1951, 1954, 1956, 1961, 1966 and 1984.",
-        other: [
-          urbaniana(32805),
-          gpura(
-            "1917-manual-of-syriac-grammar-ms",
-            "gpura.org, the copy of 1917",
-          ),
-        ],
+        info: "By Fr. Gabriel, TOCD, with an introduction on the language and its literature by Fr. Romeo Thomas, TOCD. In English, 247 pages. The trial edition of 1917 is above. The later editions are below, under 1951, 1954, 1956, 1961, 1966 and 1984.",
+        other: [urbaniana(32805)],
       },
       {
         year: "1924",
