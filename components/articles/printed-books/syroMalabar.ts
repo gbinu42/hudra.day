@@ -23,6 +23,7 @@ import {
   urbaniana,
   vadavathoor,
   vatican,
+  vhmml,
   worldcat,
   type Press,
 } from "./types";
@@ -40,22 +41,29 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1774",
         title: "Ordo Chaldaicus Missae Beatorum Apostolorum",
-        syriac: "ܛܟܣܐ ܕܩܘܪܒܢܐ",
-        reading: "Ṭaḵsā d-qurbānā",
-        info: "The Ṭaḵsā “according to the rite of the Malabar Church”, the first printed missal for Malabar. 64 pages, printed in red and black.",
+        syriac: "ܛܟܣܐ ܟܠܕܝܐ ܕܩܘܕܫܐ ܕܫܠܝ̈ܚܐ ܛܘ̈ܒܢܐ",
+        reading: "Ṭaḵsā kaldāyā d-qūdāshā da-shlīḥē ṭūḇānē",
+        info: "The Ṭaḵsā “according to the rite of the Malabar Church”, the first printed missal for Malabar. 64 pages, printed in red and black. The copy in the scan is at the Major Archbishop’s House in Ernakulam and has seals of the church of Udayamperoor. It is bound with the readings of 1775.",
+        scans: [vhmml(882048, "vHMML, with the readings of 1775")],
         other: [bnf("36826463f"), urbaniana(24885)],
       },
       {
         year: "1775",
         title: "Ordo Chaldaicus Ministerii Sacramentorum Sanctorum",
-        info: "Baptism, penance, extreme unction and marriage, translated into Syriac from the Roman Ritual. 96 pages.",
+        syriac: "ܛܟܣܐ ܟܠܕܝܐ ܕܬܫܡܫܬܐ ܕܐܪ̈ܙܐ ܩܕܝ̈ܫܐ",
+        reading: "Ṭaḵsā kaldāyā d-ṯeshmeshtā d-rāzē qandīshē",
+        info: "Baptism, penance, extreme unction and marriage, translated into Syriac from the Roman Ritual. 96 pages. In the scan, of a copy at the Major Archbishop’s House in Ernakulam, the printed book is on leaves 1 to 74, and handwritten leaves follow.",
+        scans: [vhmml(539143)],
         other: [bnf("368264654"), urbaniana(25578)],
       },
       {
         year: "1775",
         title: "Ordo Chaldaicus Rituum et Lectionum",
         info: "Rites and readings “according to the custom of the Malabar Church”. 462 pages, with the table of contents and the corrections at the end.",
-        scans: [gallica("bpt6k1914352m")],
+        scans: [
+          gallica("bpt6k1914352m"),
+          vhmml(882048, "vHMML, with the missal of 1774"),
+        ],
         other: [bnf("36826464s"), pio("991000303039807616"), urbaniana(24886)],
       },
       {

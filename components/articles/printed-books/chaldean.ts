@@ -19,6 +19,7 @@ import {
   sources,
   urbaniana,
   vatican,
+  vhmml,
   type Press,
 } from "./types";
 
@@ -114,6 +115,7 @@ export const chaldeanPresses: Press[] = [
         title: "Manuale Sacerdotum",
         reading: "Kṯāḇā d-īḏāyā d-ḵāhnē",
         info: "A handbook for priests according to the rite of the Church of the Chaldeans, by Joseph Guriel. The text is in Syriac, with a second title page in Latin. 463 pages.",
+        scans: [vhmml(539332)],
         other: [vatican(11087987), pio("991000293249807616")],
       },
       {
@@ -723,10 +725,7 @@ export const chaldeanPresses: Press[] = [
         syriac: "ܡܙܡܘܪ̈ܐ",
         reading: "Mazmōrē",
         info: "In the dedication to the patriarch Joseph Audo, Mazaji calls it the first fruit of his press.",
-        scans: [
-          bonn(241253),
-          gallica("bpt6k1509467q", "Gallica, under 1856"),
-        ],
+        scans: [bonn(241253), gallica("bpt6k1509467q", "Gallica, under 1856")],
       },
       {
         year: "1866",

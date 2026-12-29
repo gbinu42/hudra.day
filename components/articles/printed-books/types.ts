@@ -97,6 +97,12 @@ export const hathi = (id: string, label = "HathiTrust"): BookLink => ({
   href: `https://catalog.hathitrust.org/Record/${id}`,
 });
 
+/** Virtual Hill Museum & Manuscript Library, Reading Room: books photographed in the libraries of Kerala */
+export const vhmml = (id: number, label = "vHMML"): BookLink => ({
+  label,
+  href: `https://w3id.org/vhmml/readingRoom/view/${id}`,
+});
+
 /** Catalogue records, for books without a scan */
 export const openLibrary = (id: number, label = "Open Library"): BookLink => ({
   label,
