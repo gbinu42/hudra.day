@@ -364,6 +364,10 @@ export const sources = {
     label: "University of Madras, calendar for 1937–38",
     href: "https://archive.org/details/in.ernet.dli.2015.97496",
   },
+  madras1953: {
+    label: "University of Madras, calendar of 1953",
+    href: "https://books.google.com/books?id=Dm4bAQAAIAAJ",
+  },
   travancore: {
     label: "University of Travancore, calendar for 1942–43",
     href: "https://archive.org/details/in.ernet.dli.2015.97825",
@@ -444,6 +448,33 @@ export const sources = {
   payngot: {
     label: "Letters of 1876–78, in Fr. Charles Payngot’s book (1996)",
     href: "https://gpura.org/items/1996-kerala-sabha/",
+  },
+  pathikulangara: {
+    label: "Fr. Varghese Pathikulangara, Chaldeo-Indian Liturgy (1982)",
+    href: "https://books.google.com/books?id=23s6AAAAMAAJ",
+  },
+  pathikulangaraResurrection: {
+    label:
+      "Fr. Varghese Pathikulangara, Resurrection, Life, and Renewal (1982)",
+    href: "https://books.google.com/books?id=f_U6AAAAMAAJ",
+  },
+  /** Ambrosius a S. Teresia, Bio-bibliographia missionaria Ordinis Carmelitarum Discalceatorum */
+  ambrosius: {
+    label: "Carmelite bibliography (1941)",
+    href: "https://books.google.com/books?id=2UlpAAAAIAAJ",
+  },
+  /** With a list of Syriac dictionaries */
+  murad: {
+    label: "Mikhail Murad’s Arabic–Syriac dictionary (1994)",
+    href: "https://books.google.com/books?id=7xhjAAAAMAAJ",
+  },
+  spirgatis: {
+    label: "M. Spirgatis, bookseller’s catalogue (1897)",
+    href: "https://books.google.com/books?id=oKgiMlSp8uIC",
+  },
+  haupt: {
+    label: "Rudolf Haupt, bookseller’s catalogue (1905)",
+    href: "https://books.google.com/books?id=N4QDAAAAYAAJ",
   },
   pareparambil: {
     label: "Memoirs of Mar Louis Pareparambil (1920)",

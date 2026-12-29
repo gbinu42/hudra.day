@@ -204,7 +204,7 @@ export const syroMalabarPresses: Press[] = [
     years: "1863–1997",
     about: [
       "The press at the monastery of Mannanam was set up by St. Kuriakose Elias Chavara. The monastery library has about 350 printed Syriac books, which have not been fully catalogued, according to Fr. Emmanuel Thelly, so this list must be incomplete.",
-      "A list of the books of the press up to 1899 was printed in 1971, in the centenary book of St. Chavara. It has 56 titles. Six of them are in Syriac, or have the rules of the Syriac services: the books of 1868, 1882, 1886, 1888, 1892 and 1893 below. It leaves out the calendars, the two books of 1887 and those of 1898.",
+      "A list of the books of the press up to 1899 was printed in 1971, in the centenary book of St. Chavara. It has 56 titles. Six of them are in Syriac, or have the rules of the Syriac services: the books of 1868, 1880 (it has this one under 1888), 1882, 1886, 1892 and 1893 below. It leaves out the calendars, the two books of 1887 and those of 1898.",
     ],
     books: [
       {
@@ -226,6 +226,17 @@ export const syroMalabarPresses: Press[] = [
         scans: [gpura("1868-suriyani-kramathile-pooja-karmangal")],
       },
       {
+        year: "1880",
+        title: "Suriyani Bhashayude Moolapadangal",
+        info: "“The first lessons of the Syriac language”, in three parts, 99 pages. The book only says that it is by a priest of the TOCD. He was Fr. Peter Thomas Andumalil, the rector of the seminary at Mannanam. The Harp gives the year 1880, and a list of Syriac dictionaries has “Syriac–Malayalam vocabularies and catechism, Mannanam 1880”, with 6 and 99 pages, which must be this book. The list of the press has it under 1888, by “Fr. Thomma”, and Gabriel Oussani gives the same year, so it may have been printed again then.",
+        source: [
+          sources.harp14,
+          sources.murad,
+          sources.mannanamList,
+          sources.oussani,
+        ],
+      },
+      {
         year: "1882",
         title: "Office of the Dead",
         syriac: "ܟܬܒܐ ܕܬܫܡܫܬܐ ܕܚܠܦ ܥܢܝ̈ܕܐ",
@@ -241,7 +252,7 @@ export const syroMalabarPresses: Press[] = [
         syriac: "ܛܟܣܐ ܕܨܠܘ̈ܬܐ ܘܡܙܡܘܪ̈ܐ ܘܕܣܛܪ ܕܬܫ̈ܡܫܬܐ ܥܕ̈ܬܢܝܬܐ ܕܝܘ̈ܡܬܐ ܕܥܐܕ̈ܐ",
         reading:
           "Ṭaḵsā da-ṣlāwāṯā w-mazmōrē w-da-sṭar d-ṯeshmshāṯā ʿēttānāyāṯā d-yawmāṯā d-ʿēdē",
-        info: "1,054 pages. The Carmelite history of 1932 says that the Carmelites prayed this office on the feasts, and that the other priests had only the office of the ordinary days. The year is from the list of the press and from Gabriel Oussani. Cardinal Tisserant and Fr. Pallath give 1894, so there may have been a second printing then. The copy at Bonn has no title page. Its last page names the printer A. P. Mani, who is on the books of this press from 1900 to 1919, so it is probably not the first printing. The library of Dharmaram has a “Syro Malabar Breviary (Psalms only)” of 1886, which may be this book, or the one of Verapoly.",
+        info: "1,054 pages. The Carmelite history of 1932 says that the Carmelites prayed this office on the feasts, and that the other priests had only the office of the ordinary days. The year is from the list of the press and from Gabriel Oussani. Cardinal Tisserant and Fr. Pallath give 1894, so there may have been a second printing then. The copy at Bonn has no title page. Its last page names the printer A. P. Mani, who is on the books of this press from 1900 to 1919, so it is probably not the first printing. Two booksellers in Germany, in 1897 and 1905, had a copy of 1886 with 304 pages, so the first printing may have been much shorter. The library of Dharmaram has a “Syro Malabar Breviary (Psalms only)” of 1886, which may be this shorter book, or the one of Verapoly.",
         scans: [bonn(315014)],
         other: [dharmaram(40800)],
         source: [
@@ -249,6 +260,8 @@ export const syroMalabarPresses: Press[] = [
           sources.oussani,
           sources.tisserant,
           sources.carmelite1932,
+          sources.spirgatis,
+          sources.haupt,
         ],
       },
       {
@@ -267,12 +280,6 @@ export const syroMalabarPresses: Press[] = [
         title: "Ṭaḵsā d-Qūrāḇ Rāzē",
         info: "The first printing of the book of the Rāzā, 82 pages. Archbishop Leonard Mellano had asked Mannanam for the text of the Rāzā and of the sung Qurbānā in 1877, to have them printed. The burial service follows it in the copy of the British Library, and the catalogue of that library has the year 1887. Fr. George Appassery gives it as “1893?”. The second edition is of 1905.",
         source: [sources.moss, sources.appassery, sources.payngot],
-      },
-      {
-        year: "1888",
-        title: "Suriyani Bhashayude Moolapadangal",
-        info: "“The first lessons of the Syriac language”, in three parts, 99 pages. The book only says that it is by a priest of the TOCD. He was Fr. Peter Thomas Andumalil, the rector of the seminary at Mannanam. The list of the press has it under 1888, by “Fr. Thomma”, and Gabriel Oussani gives the same year for the first book of Syriac from this press. The Harp has 1880.",
-        source: [sources.harp14, sources.mannanamList, sources.oussani],
       },
       {
         year: "1892",
@@ -553,6 +560,20 @@ export const syroMalabarPresses: Press[] = [
         other: [dvk(7302)],
       },
       {
+        year: "1937",
+        title: "Preparation and thanksgiving",
+        reading:
+          "Kṯāḇā d-ṭūyāḇā w-qubbāl ṭaybūṯā da-qḏām w-ḇāṯar qūrāḇ qurbānā",
+        info: "Prayers before and after the Qurbānā. I know this printing only from a footnote by Fr. Varghese Pathikulangara, who refers to pages 68 to 73. The small 2 after the title there may mean a second edition.",
+        source: [sources.pathikulangara],
+      },
+      {
+        year: "1941",
+        title: "Selections from Syro-Malabar Breviary for Sunday",
+        info: "Pages 1 to 17 were a set text for the B.A. examination of the University of Madras in 1956. It may be a small book of selections, or a printing of the whole breviary. St. Joseph’s Press.",
+        source: [sources.madras1953],
+      },
+      {
         year: "1943",
         title: "Ṭaḵsā d-Qūrāḇ Rāzē da-Ḥlāp ʿAnnīdē",
         info: "The Rāzā for the departed.",
@@ -595,8 +616,9 @@ export const syroMalabarPresses: Press[] = [
         year: "1949",
         title: "Breviary for Sundays and ordinary days",
         reading: "Ṭaḵsā d-ṯeshmeshtā d-ḥadbshambā wad-yawmāṯā shḥīmē",
-        info: "The library at Vadavathoor also has printings of 1933 and 1934, but its catalogue does not name the press. The one of 1952 is from Alwaye.",
+        info: "Fr. Varghese Pathikulangara gives the year 1948. He says that it has an office for all the Sundays and the office of the week days, and that St. Chavara arranged it. The library at Vadavathoor also has printings of 1933 and 1934, but its catalogue does not name the press. The one of 1952 is from Alwaye.",
         other: [dharmaram(40938), vadavathoor("264.020 ANO-T")],
+        source: [sources.pathikulangaraResurrection],
       },
       {
         year: "1949",
@@ -951,13 +973,13 @@ export const syroMalabarPresses: Press[] = [
       {
         year: "1874",
         title: "Chrestomathia, a Syriac reader",
-        info: "A reader printed by the Carmelite fathers at the press of the monastery, with pieces from the Bible, Mar Aprem, Bar Hebraeus and Assemani. The contents and the notes are in Malayalam. It is dedicated in Syriac to Archbishop Leonard Mellano, and his reply, written at Koonammavu in May or June 1874, says that it is for the students of the seminaries. It has three parts, 431 pages, and at the end a small catechism of 38 pages, which was made in Italian by order of Pope Urban VIII and put into Syriac. Dharmaram College has it also under the Malayalam name Suriyani Bhashabhyasanam, and calls the press St. Mary’s Press. In The Harp it is the Immaculate Conception Press. It was still a set book of the University of Madras in 1938.",
+        info: "A reader printed by the Carmelite fathers at the press of the monastery, with pieces from the Bible, Mar Aprem, Bar Hebraeus and Assemani. The contents and the notes are in Malayalam. It is dedicated in Syriac to Archbishop Leonard Mellano, and his reply, written at Koonammavu in May or June 1874, says that it is for the students of the seminaries. It has three parts, 431 pages, and at the end a small catechism of 38 pages, which was made in Italian by order of Pope Urban VIII and put into Syriac. The catechism was also given out as a book of its own, the Compendium Doctrinae Christianae. The Carmelite bibliography of 1941 has it with 40 pages, and says that its author seems to be Fr. Marcellinus Berardi, OCD. Dharmaram College has it also under the Malayalam name Suriyani Bhashabhyasanam, and calls the press St. Mary’s Press. In The Harp it is the Immaculate Conception Press. It was still a set book of the University of Madras in 1938.",
         other: [
           dharmaram(40826),
           dharmaram(19239, "second record"),
           worldcat(85266954),
         ],
-        source: [sources.harp14, sources.madras],
+        source: [sources.harp14, sources.madras, sources.ambrosius],
       },
       {
         year: "1875",
@@ -1310,6 +1332,17 @@ export const syroMalabarPresses: Press[] = [
         title: "Syro-Malabar Missal, second edition",
         info: "The missal of 1906, corrected by Fr. Kalappura. His jubilee book says that he brought out the missal twice in thirteen years, and Mar Thomas Kurialacherry, Bishop of Changanacherry, praises the new edition in a letter of 27 November 1920.",
         source: [sources.jubilee1920],
+      },
+      {
+        year: "1920",
+        title:
+          "An Account of a Very Important Period of the History of the Catholic Syrian Christians of Malabar",
+        info: "The memoirs of Mar Louis Pareparambil, published after his death by Chacko Mathen Pareparambil, whose uncle he was. They are in English, Latin and Malayalam, and 21 pages are in Syriac. On pages 5 to 11 and 21 to 31 there are letters that the clergy of Malabar wrote to Rome in 1875, with the names of the priests, and on pages 217 to 219 an address of congratulation to Mar Louis as the new bishop, of 5 November 1896. M. T. S. Press, Puthenpally.",
+        scans: [
+          gpura(
+            "1920-catholic-syrian-christians-of-malabar-bishop-aloysius-pareparampil",
+          ),
+        ],
       },
       {
         year: "1920",
