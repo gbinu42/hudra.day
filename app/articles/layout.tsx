@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Charis_SIL, EB_Garamond, Lora } from "next/font/google";
+import { Charis_SIL, EB_Garamond, Gentium_Book_Plus, Lora } from "next/font/google";
 
 const ebGaramond = EB_Garamond({
   subsets: ["latin"],
@@ -27,6 +27,13 @@ const loraWithSyriacLetters = {
   "--font-lora": [loraName, charis.style.fontFamily, ...loraFallback].join(","),
 } as CSSProperties;
 
+const gentium = Gentium_Book_Plus({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-gentium",
+  display: "swap",
+});
+
 export default function ArticlesLayout({
   children,
 }: {
@@ -34,7 +41,7 @@ export default function ArticlesLayout({
 }) {
   return (
     <div
-      className={`${ebGaramond.variable} ${lora.variable}`}
+      className={`${ebGaramond.variable} ${lora.variable} ${gentium.variable}`}
       style={loraWithSyriacLetters}
     >
       {children}

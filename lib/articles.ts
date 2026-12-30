@@ -150,6 +150,51 @@ export const articles: Article[] = [
       "The Syriac word meltha (Word) in the Mosul print of 1891 and in the font East Syriac Mosul",
   },
   {
+    slug: "list-of-qale-mannanam-festal-breviary-1886",
+    title:
+      "The List of Qale in the Appendix to the Mannanam Festal Breviary of 1886",
+    subtitle: "Hymns for feasts and commemorations",
+    date: "2026-12-30",
+    author: "Binu George",
+    description:
+      "The appendix of qale in the Mannanam festal breviary of 1886: a snapshot of the named tunes of the monastic Malabar tradition. The ferial breviary has no corresponding list.",
+    keywords: [
+      "breviary for the feasts",
+      "festal breviary",
+      "Mannanam",
+      "1886",
+      "resh qale",
+      "head melodies",
+      "East Syriac",
+      "Syro-Malabar",
+      "monastic tradition",
+      "Malabar",
+      "onyatha",
+    ],
+    image: "/images/mannanam-festal-breviary-appendix.jpg",
+    imageAlt:
+      "First page of the appendix to the Mannanam festal breviary, listing the qale",
+  },
+  {
+    slug: "resh-qale-of-varying-structure",
+    title: "Resh Qale of Varying Structure",
+    subtitle: "Head melodies with more than one type of text",
+    date: "2026-12-30",
+    author: "Binu George",
+    description:
+      "Resh qale of the East Syriac liturgical tradition whose texts do not all have the same structure, as seen in performance and in printed texts.",
+    keywords: [
+      "resh qale",
+      "head melodies",
+      "East Syriac",
+      "liturgical chant",
+      "qale",
+      "Church of the East",
+    ],
+    image: "/images/assyrian-gospel.jpg",
+    imageAlt: "East Syriac gospel manuscript from Urmia, late 18th century",
+  },
+  {
     slug: "ephrem-bede-recordings",
     title: "List of Hymns in the Recordings by Archbishop Mar Ephrem Bede",
     subtitle:
@@ -229,6 +274,8 @@ export const articles: Article[] = [
       "qale",
       "Church of the East",
     ],
+    image: "/images/thoma-kathanar.png",
+    imageAlt: "Very Rev. Malpan Koonammakkal Thoma Kathanar",
   },
   {
     slug: "qale-donyatha-dsahde",
@@ -252,6 +299,8 @@ export const articles: Article[] = [
       "liturgical chant",
       "hudra",
     ],
+    image: "/images/syriac-lectionary-cross.jpg",
+    imageAlt: "Illuminated cross in an East Syriac lectionary",
   },
 ];
 
