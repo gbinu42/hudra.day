@@ -19,6 +19,9 @@ import {
 import {
   appendSiteAccessArgs,
   cleanupPreparedCookies,
+  cookiesDisplayName,
+  explainYtDlpFailure,
+  resolveCookiesPath,
   resolveYtDlpPath,
 } from "@/lib/dev/video-download";
 
@@ -59,8 +62,13 @@ function parseProgress(line: string) {
 }
 
 export async function GET() {
+  const cookiesPath = resolveCookiesPath();
   const workspaces = await listWorkspaces();
-  return NextResponse.json({ workspaces });
+  return NextResponse.json({
+    workspaces,
+    cookiesPath,
+    cookiesLabel: cookiesDisplayName(cookiesPath),
+  });
 }
 
 export async function DELETE(request: NextRequest) {
@@ -196,7 +204,7 @@ export async function POST(request: NextRequest) {
           await deleteWorkspace(id);
           send({
             type: "error",
-            message: `yt-dlp exited with ${code}: ${stderr.slice(-600)}`,
+            message: explainYtDlpFailure(stderr, host),
           });
           finish();
           return;

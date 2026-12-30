@@ -1,7 +1,7 @@
 /** Shape shared by the video download route and its client component. */
 
 export interface DownloadDestination {
-  /** Path as this process sees it (a /mnt/... mount under WSL). */
+  /** Path as this process sees it (Linux, or a Windows path when copying via PowerShell). */
   dir: string;
   /** Windows-style path, when the destination lives on a Windows drive. */
   windowsDir: string | null;
@@ -9,8 +9,15 @@ export interface DownloadDestination {
   freeBytes: number | null;
 }
 
+export interface DownloadLocationOption extends DownloadDestination {
+  id: string;
+  label: string;
+}
+
 export interface VideoDownloadEnvironment {
   destination: DownloadDestination;
+  /** Known folders the UI can offer; the user may still type a custom path. */
+  locations: DownloadLocationOption[];
   ytDlpVersion: string | null;
   ytDlpError: string | null;
   /** Cookies file handed to yt-dlp, needed for login-walled Facebook posts. */

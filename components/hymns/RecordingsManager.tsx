@@ -584,7 +584,12 @@ export default function RecordingsManager({
                 throw new Error(errorMsg);
               }
             } catch (parseError) {
-              // Only log parse errors if it's not just empty/whitespace
+              if (
+                parseError instanceof Error &&
+                !(parseError instanceof SyntaxError)
+              ) {
+                throw parseError;
+              }
               if (line.trim().length > 0) {
                 console.error("Failed to parse message:", line, parseError);
               }

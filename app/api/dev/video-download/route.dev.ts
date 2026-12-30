@@ -6,12 +6,16 @@ import {
   appendSiteAccessArgs,
   cleanupPreparedCookies,
   createStagingDir,
+  explainYtDlpFailure,
   freeBytes,
   isWsl,
+  listDownloadLocations,
   moveIntoPlace,
   resolveCookiesPath,
   resolveDownloadsDir,
+  resolveUserDestinationDir,
   resolveYtDlpPath,
+  sanitiseDownloadFileName,
   toWindowsPath,
   uniqueDestination,
   ytDlpVersion,
@@ -89,6 +93,7 @@ export async function GET() {
       windowsDir: await toWindowsPath(dir),
       freeBytes: await freeBytes(dir),
     },
+    locations: await listDownloadLocations().catch(() => []),
     ytDlpVersion: version,
     ytDlpError,
     cookiesPath: resolveCookiesPath(),
@@ -98,7 +103,11 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const body = (await request.json()) as { url?: string };
+  const body = (await request.json()) as {
+    url?: string;
+    destDir?: string;
+    fileName?: string;
+  };
   if (!body.url?.trim()) {
     return NextResponse.json({ error: "URL is required" }, { status: 400 });
   }
@@ -121,7 +130,17 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const downloadsDir = await resolveDownloadsDir();
+  let downloadsDir: string;
+  try {
+    downloadsDir = await resolveUserDestinationDir(body.destDir);
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : String(error) },
+      { status: 400 },
+    );
+  }
+
+  const requestedName = body.fileName?.trim() || undefined;
   const stagingDir = await createStagingDir();
   const encoder = new TextEncoder();
 
@@ -140,6 +159,9 @@ export async function POST(request: NextRequest) {
         controller.close();
       };
 
+      let cookiesPath: string | null = null;
+
+      try {
       send({ type: "stage", message: "Resolving media…" });
 
       const args = [
@@ -172,7 +194,7 @@ export async function POST(request: NextRequest) {
         args.push("--windows-filenames");
       }
 
-      const cookiesPath = await appendSiteAccessArgs(args, host);
+      cookiesPath = await appendSiteAccessArgs(args, host);
       args.push(url);
 
       const ytDlp = spawn(ytDlpPath, args);
@@ -253,7 +275,7 @@ export async function POST(request: NextRequest) {
             type: "error",
             message: request.signal.aborted
               ? "Download cancelled"
-              : `yt-dlp exited with ${code}: ${stderr.slice(-800)}`,
+              : explainYtDlpFailure(stderr, host),
           });
           await finish();
           return;
@@ -289,9 +311,21 @@ export async function POST(request: NextRequest) {
             );
           }
 
-          send({ type: "stage", message: "Copying to Downloads…" });
+          send({ type: "stage", message: "Copying into place…" });
 
-          const destination = uniqueDestination(downloadsDir, staged.name);
+          const stagedExt = path.extname(staged.name) || ".mp4";
+          let fileName = staged.name;
+          if (requestedName) {
+            try {
+              fileName = sanitiseDownloadFileName(requestedName, stagedExt);
+            } catch (error) {
+              throw new Error(
+                error instanceof Error ? error.message : String(error),
+              );
+            }
+          }
+
+          const destination = await uniqueDestination(downloadsDir, fileName);
           let lastCopyEmit = 0;
           const copyStarted = Date.now();
 
@@ -314,11 +348,12 @@ export async function POST(request: NextRequest) {
           });
 
           const info = await readInfo(stagingDir);
+          const savedName = destination.split(/[/\\]/).pop() ?? fileName;
 
           send({
             type: "complete",
             file: {
-              name: path.basename(destination),
+              name: savedName,
               path: (await toWindowsPath(destination)) ?? destination,
               size: staged.size,
               ...info,
@@ -333,6 +368,14 @@ export async function POST(request: NextRequest) {
           await finish();
         }
       });
+      } catch (error) {
+        await cleanupPreparedCookies(cookiesPath);
+        send({
+          type: "error",
+          message: error instanceof Error ? error.message : String(error),
+        });
+        await finish();
+      }
     },
   });
 

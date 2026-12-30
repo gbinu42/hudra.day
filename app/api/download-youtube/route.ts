@@ -7,6 +7,9 @@ import { randomUUID } from "crypto";
 import { promisify } from "util";
 import { exec } from "child_process";
 import {
+  appendSiteAccessArgs,
+  cleanupPreparedCookies,
+  explainYtDlpFailure,
   resolveYtDlpPath,
   ytDlpVersion,
 } from "@/lib/dev/video-download";
@@ -120,11 +123,16 @@ async function handleProgressStream(inputUrl: string) {
       : "facebook";
   const outputFilename = `${platform}_audio_${randomUUID()}`;
   const outputPath = path.join("/tmp", outputFilename);
+  const host = new URL(url).hostname.replace(/^www\./, "");
 
   const ytDlpArgs: string[] = [];
+  let accessCookies: string | null = null;
 
   // For YouTube, try worstaudio first, then fall back to other formats
   if (isYouTube) {
+    if (process.execPath) {
+      ytDlpArgs.push("--js-runtimes", `node:${process.execPath}`);
+    }
     ytDlpArgs.push(
       "-f",
       // Try worstaudio first (simplest, smallest file), then filtered variants, then specific format codes as fallback
@@ -135,23 +143,16 @@ async function handleProgressStream(inputUrl: string) {
       "--no-warnings", // Suppress warnings in output
     );
   } else {
-    // For Facebook and Instagram
+    // Facebook and Instagram reject a plain client. Cookies plus TLS
+    // impersonation are required; a custom User-Agent must not be mixed in.
     ytDlpArgs.push(
       "-f",
       "worstaudio/worst",
       "-x", // Extract audio
       "-o",
       `${outputPath}.%(ext)s`,
-      "--user-agent",
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      "--add-header",
-      "Accept-Language:en-US,en;q=0.9",
     );
-
-    const cookiesPath = process.env.YTDLP_COOKIES_PATH;
-    if (cookiesPath && existsSync(cookiesPath)) {
-      ytDlpArgs.push("--cookies", cookiesPath);
-    }
+    accessCookies = await appendSiteAccessArgs(ytDlpArgs, host);
   }
 
   ytDlpArgs.push(url);
@@ -221,11 +222,13 @@ async function handleProgressStream(inputUrl: string) {
         clearTimeout(timeout);
         isComplete = true;
 
+        await cleanupPreparedCookies(accessCookies);
+
         if (code !== 0) {
           const errorMessage =
             JSON.stringify({
               type: "error",
-              message: `yt-dlp failed: ${stderr}`,
+              message: explainYtDlpFailure(stderr, host),
             }) + "\n";
           controller.enqueue(encoder.encode(errorMessage));
           controller.close();
@@ -293,6 +296,7 @@ async function handleProgressStream(inputUrl: string) {
       ytDlp.on("error", (error) => {
         clearTimeout(timeout);
         isComplete = true;
+        void cleanupPreparedCookies(accessCookies);
         const errorMessage =
           JSON.stringify({
             type: "error",
@@ -366,6 +370,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  let accessCookies: string | null = null;
+
   try {
     const { url: inputUrl, streamProgress } = await request.json();
 
@@ -421,12 +427,16 @@ export async function POST(request: NextRequest) {
         : "facebook";
     const outputFilename = `${platform}_audio_${randomUUID()}`;
     const outputPath = path.join("/tmp", outputFilename);
+    const host = new URL(url).hostname.replace(/^www\./, "");
 
     // Download audio using yt-dlp
     const ytDlpArgs: string[] = [];
 
     // For YouTube, try worstaudio first, then fall back to other formats
     if (isYouTube) {
+      if (process.execPath) {
+        ytDlpArgs.push("--js-runtimes", `node:${process.execPath}`);
+      }
       ytDlpArgs.push(
         "-f",
         // Try worstaudio first (simplest, smallest file), then filtered variants, then specific format codes as fallback
@@ -437,23 +447,16 @@ export async function POST(request: NextRequest) {
         "--no-warnings", // Suppress warnings in output
       );
     } else {
-      // For Facebook and Instagram
+      // Facebook and Instagram reject a plain client. Cookies plus TLS
+      // impersonation are required; a custom User-Agent must not be mixed in.
       ytDlpArgs.push(
         "-f",
         "worstaudio/worst",
         "-x", // Extract audio
         "-o",
         `${outputPath}.%(ext)s`,
-        "--user-agent",
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "--add-header",
-        "Accept-Language:en-US,en;q=0.9",
       );
-
-      const cookiesPath = process.env.YTDLP_COOKIES_PATH;
-      if (cookiesPath && existsSync(cookiesPath)) {
-        ytDlpArgs.push("--cookies", cookiesPath);
-      }
+      accessCookies = await appendSiteAccessArgs(ytDlpArgs, host);
     }
 
     ytDlpArgs.push(url);
@@ -565,12 +568,13 @@ export async function POST(request: NextRequest) {
     };
     const mimeType = mimeTypes[fileExtension] || "audio/mpeg";
 
-    // Clean up the downloaded file
+    // Clean up the downloaded file and the disposable cookies copy
     try {
       await unlink(downloadedFilePath);
     } catch (error) {
       console.error("Failed to clean up temporary file:", error);
     }
+    await cleanupPreparedCookies(accessCookies);
 
     // Return the file as a blob
     return new NextResponse(new Uint8Array(fileBuffer), {
@@ -583,6 +587,7 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("Error downloading audio:", error);
+    await cleanupPreparedCookies(accessCookies);
     const version = await ytDlpVersion().catch(() => null);
     return NextResponse.json(
       {

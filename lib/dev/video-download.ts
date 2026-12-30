@@ -8,10 +8,17 @@
  */
 
 import { spawn } from "child_process";
-import { createReadStream, createWriteStream, existsSync, readFileSync } from "fs";
+import {
+  createReadStream,
+  createWriteStream,
+  existsSync,
+  readFileSync,
+  statSync,
+} from "fs";
 import {
   chmod,
   copyFile,
+  mkdir,
   mkdtemp,
   rename,
   rm,
@@ -21,6 +28,7 @@ import {
 import os from "os";
 import path from "path";
 import { pipeline } from "stream/promises";
+import type { DownloadLocationOption } from "@/lib/dev/video-download-types";
 
 const DOWNLOADS_FOLDER_GUID = "{374DE290-123F-4565-9164-39C4925E467B}";
 
@@ -101,7 +109,7 @@ let cachedYtDlp: string | null = null;
  * then the optional vendored binary at `bin/yt-dlp`.
  */
 export async function resolveYtDlpPath(): Promise<string> {
-  if (cachedYtDlp) return cachedYtDlp;
+  if (cachedYtDlp && existsSync(cachedYtDlp)) return cachedYtDlp;
 
   const envPath = process.env.YTDLP_PATH;
   if (envPath && existsSync(envPath)) {
@@ -112,16 +120,21 @@ export async function resolveYtDlpPath(): Promise<string> {
 
   const onPath = await capture("which", ["yt-dlp"]);
   const found = onPath.stdout.trim().split("\n")[0];
-  if (onPath.code === 0 && found) {
+  if (onPath.code === 0 && found && existsSync(found)) {
     cachedYtDlp = found;
     return found;
   }
 
-  const vendored = path.join(process.cwd(), "bin", "yt-dlp");
-  if (existsSync(vendored)) {
-    await chmod(vendored, 0o755).catch(() => undefined);
-    cachedYtDlp = vendored;
-    return vendored;
+  const vendoredCandidates = [
+    path.join(process.cwd(), "bin", "yt-dlp"),
+    path.join(process.cwd(), "syr", "bin", "yt-dlp"),
+  ];
+  for (const vendored of vendoredCandidates) {
+    if (existsSync(vendored)) {
+      await chmod(vendored, 0o755).catch(() => undefined);
+      cachedYtDlp = vendored;
+      return vendored;
+    }
   }
 
   throw new Error(
@@ -137,17 +150,69 @@ export async function ytDlpVersion(): Promise<string> {
 
 /**
  * Netscape cookies file for login-walled sites.
- * Prefers an immutable `bin/cookies.source.txt` (yt-dlp rewrites whatever
- * path is passed to `--cookies`), then `bin/cookies.txt`, then env.
+ *
+ * `YTDLP_COOKIES_PATH` wins when set. Otherwise the newest of the usual
+ * drop-in files is used: people typically refresh `bin/cookies.txt`, while
+ * `bin/cookies.source.txt` is an older immutable copy. yt-dlp is always
+ * handed a temp copy, so neither file is rewritten.
  */
 export function resolveCookiesPath(): string | null {
-  const candidates = [
-    process.env.YTDLP_COOKIES_PATH,
-    path.join(process.cwd(), "bin", "cookies.source.txt"),
-    path.join(process.cwd(), "bin", "cookies.txt"),
-  ].filter((candidate): candidate is string => Boolean(candidate));
+  const envPath = process.env.YTDLP_COOKIES_PATH?.trim();
+  if (envPath && existsSync(envPath)) return envPath;
 
-  return candidates.find((candidate) => existsSync(candidate)) ?? null;
+  const candidates = [
+    path.join(process.cwd(), "bin", "cookies.txt"),
+    path.join(process.cwd(), "bin", "cookies.source.txt"),
+    path.join(process.cwd(), "syr", "bin", "cookies.txt"),
+    path.join(process.cwd(), "syr", "bin", "cookies.source.txt"),
+  ].filter((candidate) => existsSync(candidate));
+
+  if (candidates.length === 0) return null;
+
+  return candidates.sort((a, b) => {
+    try {
+      return statSync(b).mtimeMs - statSync(a).mtimeMs;
+    } catch {
+      return 0;
+    }
+  })[0];
+}
+
+/** Path relative to cwd when possible, for UI copy. */
+export function cookiesDisplayName(cookiesPath: string | null): string | null {
+  if (!cookiesPath) return null;
+  const cwd = process.cwd();
+  if (cookiesPath.startsWith(`${cwd}${path.sep}`)) {
+    return cookiesPath.slice(cwd.length + 1);
+  }
+  return path.basename(cookiesPath);
+}
+
+/** Turns yt-dlp's terse Facebook failures into something actionable. */
+export function explainYtDlpFailure(stderr: string, host: string): string {
+  const tail = stderr.replace(/\s+/g, " ").trim().slice(-700);
+  const facebook = hostNeedsImpersonation(host) && !host.includes("instagram");
+
+  if (
+    facebook &&
+    /cannot parse data|login required|log in to facebook|not available/i.test(
+      stderr,
+    )
+  ) {
+    const which = cookiesDisplayName(resolveCookiesPath());
+    return [
+      "Facebook would not give yt-dlp the video page.",
+      "Private group videos need a logged-in Netscape cookies file exported while facebook.com is open in the browser.",
+      which
+        ? `Tried ${which} — if that export is stale, replace bin/cookies.txt and retry.`
+        : "No cookies file was found. Save one as bin/cookies.txt and retry.",
+      tail ? `yt-dlp: ${tail}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  return tail ? `yt-dlp failed: ${tail}` : "yt-dlp failed with no output";
 }
 
 /**
@@ -193,6 +258,11 @@ export async function appendSiteAccessArgs(
     args.push("--cookies", cookiesPath);
   }
 
+  // Provide a JavaScript runtime so yt-dlp can solve YouTube JS challenges
+  if (process.execPath) {
+    args.push("--js-runtimes", `node:${process.execPath}`);
+  }
+
   if (hostNeedsImpersonation(host)) {
     args.push(
       "--impersonate",
@@ -218,8 +288,28 @@ export async function cleanupPreparedCookies(
   );
 }
 
+function isWindowsAbsPath(p: string): boolean {
+  return /^[A-Za-z]:[\\/]/.test(p);
+}
+
+function psQuote(value: string): string {
+  return `'${value.replace(/'/g, "''")}'`;
+}
+
+function powershell(
+  command: string,
+  options: { timeoutMs?: number } = {},
+): Promise<CaptureResult> {
+  return capture(
+    "powershell.exe",
+    ["-NoProfile", "-Command", command],
+    { cwd: existsSync("/mnt/c") ? "/mnt/c" : undefined, timeoutMs: options.timeoutMs },
+  );
+}
+
 /** Converts a path this process can see into its Windows equivalent. */
 export async function toWindowsPath(linuxPath: string): Promise<string | null> {
+  if (isWindowsAbsPath(linuxPath)) return linuxPath.replace(/\//g, "\\");
   if (!isWsl()) return null;
   const result = await capture("wslpath", ["-w", linuxPath]);
   const converted = result.stdout.trim();
@@ -267,6 +357,22 @@ async function windowsDownloadsDir(): Promise<string | null> {
 
 let cachedDownloadsDir: string | null = null;
 
+/** Finished files land here so they do not refill C:. WSL cannot mount F: without sudo. */
+const CRUCIAL_DOWNLOADS_WIN = "F:\\Videos\\Downloads";
+const CRUCIAL_DOWNLOADS_LINUX = [
+  "/mnt/f/Videos/Downloads",
+  "/mnt/crucial/Videos/Downloads",
+];
+
+async function crucialDownloadsWin(): Promise<string | null> {
+  if (!isWsl()) return null;
+  const probe = await powershell(
+    `if (Get-Volume -DriveLetter F -ErrorAction SilentlyContinue) { New-Item -ItemType Directory -Force -Path ${psQuote(CRUCIAL_DOWNLOADS_WIN)} | Out-Null; ${psQuote(CRUCIAL_DOWNLOADS_WIN)} }`,
+  );
+  const line = probe.stdout.replace(/\r/g, "").trim().split("\n").pop()?.trim();
+  return line === CRUCIAL_DOWNLOADS_WIN ? CRUCIAL_DOWNLOADS_WIN : null;
+}
+
 export async function resolveDownloadsDir(): Promise<string> {
   if (cachedDownloadsDir) return cachedDownloadsDir;
 
@@ -274,6 +380,19 @@ export async function resolveDownloadsDir(): Promise<string> {
   if (override && existsSync(override)) {
     cachedDownloadsDir = override;
     return override;
+  }
+
+  for (const linux of CRUCIAL_DOWNLOADS_LINUX) {
+    if (existsSync(linux)) {
+      cachedDownloadsDir = linux;
+      return linux;
+    }
+  }
+
+  const crucial = await crucialDownloadsWin();
+  if (crucial) {
+    cachedDownloadsDir = crucial;
+    return crucial;
   }
 
   if (isWsl()) {
@@ -288,7 +407,138 @@ export async function resolveDownloadsDir(): Promise<string> {
   return cachedDownloadsDir;
 }
 
+async function describeDir(
+  id: string,
+  label: string,
+  dir: string,
+): Promise<DownloadLocationOption> {
+  return {
+    id,
+    label,
+    dir,
+    windowsDir: (await toWindowsPath(dir)) ?? (isWindowsAbsPath(dir) ? dir : null),
+    freeBytes: await freeBytes(dir),
+  };
+}
+
+/** Preset folders the download UI can offer. */
+export async function listDownloadLocations(): Promise<DownloadLocationOption[]> {
+  const locations: DownloadLocationOption[] = [];
+  const seen = new Set<string>();
+  const add = async (option: DownloadLocationOption) => {
+    const key = option.dir.replace(/[/\\]+$/, "").toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    locations.push(option);
+  };
+
+  const crucial = await crucialDownloadsWin();
+  if (crucial) {
+    await add(await describeDir("crucial-downloads", "Crucial SSD · Downloads", crucial));
+    await add(await describeDir("crucial-videos", "Crucial SSD · Videos", "F:\\Videos"));
+  }
+
+  const windows = await windowsDownloadsDir();
+  if (windows) {
+    await add(await describeDir("windows-downloads", "Windows Downloads", windows));
+  }
+
+  // On a Mac (or plain Linux) none of the Windows folders exist.
+  if (!isWsl()) {
+    await add(await describeDir("downloads", "Downloads", await resolveDownloadsDir()));
+  }
+
+  return locations;
+}
+
+/**
+ * Resolves a user-supplied folder to a path this process can write to.
+ * Windows paths (F:\\Videos\\…) stay as Windows paths so the copy can go
+ * through PowerShell when F: is not mounted in WSL.
+ */
+export async function resolveUserDestinationDir(
+  input: string | undefined,
+): Promise<string> {
+  const trimmed = input?.trim();
+  if (!trimmed) return resolveDownloadsDir();
+  if (trimmed.length > 400) {
+    throw new Error("Folder path is too long");
+  }
+
+  if (isWindowsAbsPath(trimmed)) {
+    const normalised = trimmed.replace(/\//g, "\\").replace(/\\+$/, "");
+    const probe = await powershell(
+      `New-Item -ItemType Directory -Force -Path ${psQuote(normalised)} | Out-Null; if (Test-Path -LiteralPath ${psQuote(normalised)} -PathType Container) { 'ok' } else { 'missing' }`,
+    );
+    if (probe.stdout.replace(/\r/g, "").trim() !== "ok") {
+      throw new Error(`Could not create or access folder: ${normalised}`);
+    }
+    return normalised;
+  }
+
+  if (!path.isAbsolute(trimmed)) {
+    throw new Error("Folder must be an absolute path");
+  }
+
+  await mkdir(trimmed, { recursive: true });
+  const info = statSync(trimmed);
+  if (!info.isDirectory()) {
+    throw new Error("Destination is not a folder");
+  }
+  return trimmed;
+}
+
+const WINDOWS_ILLEGAL = /[<>:"/\\|?*\u0000-\u001f]/g;
+const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+const VIDEO_EXTENSIONS = new Set([".mp4", ".mkv", ".webm", ".mov", ".m4v", ".avi"]);
+
+/**
+ * Turns a user-supplied name into a legal file name, keeping or adding the
+ * extension of the staged download.
+ */
+export function sanitiseDownloadFileName(
+  raw: string,
+  fallbackExt: string,
+): string {
+  const wantedExt = fallbackExt.startsWith(".")
+    ? fallbackExt
+    : `.${fallbackExt || "mp4"}`;
+
+  let name = raw.trim().replace(/[/\\]/g, " ");
+  name = name.replace(WINDOWS_ILLEGAL, "").replace(/[. ]+$/g, "");
+  if (!name) {
+    throw new Error("File name is empty after removing invalid characters");
+  }
+
+  const ext = path.extname(name);
+  if (!ext) {
+    name = `${name}${wantedExt}`;
+  } else if (!VIDEO_EXTENSIONS.has(ext.toLowerCase())) {
+    name = `${name}${wantedExt}`;
+  }
+
+  const base = path.basename(name, path.extname(name));
+  if (WINDOWS_RESERVED.test(base)) {
+    name = `_${name}`;
+  }
+
+  if (name.length > 180) {
+    const keptExt = path.extname(name);
+    name = `${name.slice(0, Math.max(1, 180 - keptExt.length))}${keptExt}`;
+  }
+
+  return name;
+}
+
 export async function freeBytes(dir: string): Promise<number | null> {
+  if (isWindowsAbsPath(dir)) {
+    const letter = dir[0].toUpperCase();
+    const result = await powershell(
+      `(Get-Volume -DriveLetter ${letter} -ErrorAction SilentlyContinue).SizeRemaining`,
+    );
+    const n = Number(result.stdout.replace(/\r/g, "").trim());
+    return Number.isFinite(n) ? n : null;
+  }
   try {
     const stats = await statfs(dir);
     return Number(stats.bavail) * Number(stats.bsize);
@@ -301,15 +551,31 @@ export function createStagingDir(): Promise<string> {
   return mkdtemp(path.join(os.tmpdir(), "hudra-video-"));
 }
 
+async function windowsPathExists(winPath: string): Promise<boolean> {
+  const result = await powershell(`Test-Path -LiteralPath ${psQuote(winPath)}`);
+  return result.stdout.replace(/\r/g, "").trim().toLowerCase() === "true";
+}
+
 /** Picks a name that does not clash with a file already sitting in `dir`. */
-export function uniqueDestination(dir: string, fileName: string): string {
+export async function uniqueDestination(
+  dir: string,
+  fileName: string,
+): Promise<string> {
   const ext = path.extname(fileName);
   const base = path.basename(fileName, ext);
+  const join = isWindowsAbsPath(dir)
+    ? (folder: string, name: string) =>
+        `${folder.replace(/[\\/]+$/, "")}\\${name}`
+    : path.join;
 
-  let candidate = path.join(dir, fileName);
+  let candidate = join(dir, fileName);
   let counter = 1;
-  while (existsSync(candidate)) {
-    candidate = path.join(dir, `${base} (${counter})${ext}`);
+  while (
+    isWindowsAbsPath(candidate)
+      ? await windowsPathExists(candidate)
+      : existsSync(candidate)
+  ) {
+    candidate = join(dir, `${base} (${counter})${ext}`);
     counter += 1;
   }
   return candidate;
@@ -319,12 +585,54 @@ export function uniqueDestination(dir: string, fileName: string): string {
  * Moves the staged file to its final home, reporting progress when the two
  * live on different filesystems and the bytes have to be copied.
  */
+async function moveIntoPlaceViaWindows(
+  source: string,
+  destination: string,
+  size: number,
+  onProgress: (copied: number, total: number) => void,
+): Promise<void> {
+  const winSrc = await toWindowsPath(source);
+  if (!winSrc) {
+    throw new Error(`Cannot map ${source} to a Windows path`);
+  }
+
+  onProgress(0, size);
+
+  const copy = await powershell(
+    `Copy-Item -LiteralPath ${psQuote(winSrc)} -Destination ${psQuote(destination)} -Force`,
+    { timeoutMs: 2 * 60 * 60 * 1000 },
+  );
+  if (copy.code !== 0) {
+    throw new Error(
+      (copy.stderr || copy.stdout || "Copy to the Crucial SSD failed").trim(),
+    );
+  }
+
+  const copied = await powershell(
+    `(Get-Item -LiteralPath ${psQuote(destination)}).Length`,
+  );
+  const destSize = Number(copied.stdout.replace(/\r/g, "").trim());
+  if (!Number.isFinite(destSize) || destSize !== size) {
+    throw new Error(
+      `Copy to the Crucial SSD was incomplete (${destSize} of ${size} bytes)`,
+    );
+  }
+
+  await rm(source, { force: true });
+  onProgress(size, size);
+}
+
 export async function moveIntoPlace(
   source: string,
   destination: string,
   onProgress: (copied: number, total: number) => void,
 ): Promise<void> {
   const { size } = await stat(source);
+
+  if (isWindowsAbsPath(destination)) {
+    await moveIntoPlaceViaWindows(source, destination, size, onProgress);
+    return;
+  }
 
   try {
     await rename(source, destination);

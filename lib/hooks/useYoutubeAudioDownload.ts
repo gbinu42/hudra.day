@@ -172,6 +172,12 @@ export function useYoutubeAudioDownload({
                 throw new Error(errorMsg);
               }
             } catch (parseError) {
+              if (
+                parseError instanceof Error &&
+                !(parseError instanceof SyntaxError)
+              ) {
+                throw parseError;
+              }
               if (line.trim().length > 0) {
                 console.error("Failed to parse message:", line, parseError);
               }

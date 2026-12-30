@@ -23,6 +23,7 @@ export function SourcePicker({ onReady }: SourcePickerProps) {
   const [percent, setPercent] = useState<number | null>(null);
   const [detail, setDetail] = useState("");
   const [recent, setRecent] = useState<AudioWorkspaceMeta[]>([]);
+  const [cookiesLabel, setCookiesLabel] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const refreshRecent = async () => {
@@ -31,8 +32,10 @@ export function SourcePicker({ onReady }: SourcePickerProps) {
       if (!response.ok) return;
       const data = (await response.json()) as {
         workspaces: AudioWorkspaceMeta[];
+        cookiesLabel?: string | null;
       };
       setRecent(data.workspaces);
+      setCookiesLabel(data.cookiesLabel ?? null);
     } catch {
       // Listing is a convenience; failing quietly is fine.
     }
@@ -177,6 +180,11 @@ export function SourcePicker({ onReady }: SourcePickerProps) {
               Fetch audio
             </Button>
           </div>
+          <p className="text-xs text-muted-foreground">
+            {cookiesLabel
+              ? `Using ${cookiesLabel} for login-walled sites (newest cookies file).`
+              : "Private Facebook videos need a Netscape cookies.txt at bin/cookies.txt."}
+          </p>
 
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
