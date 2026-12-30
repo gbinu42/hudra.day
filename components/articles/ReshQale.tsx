@@ -2363,7 +2363,7 @@ const NOT_RETAINED: ReshQala[] = [
   {
     num: 26,
     name: "Adla Tayten",
-    nameSyr: "ܐܲܕܠܵܐ ܬܲܝܬܹܝܢ",
+    nameSyr: "ܥܲܕܠܵܐ ܬܲܝܬܹܝܢ",
     nameMal: "അദ്‌ലാ തൈത്തേൻ",
     structure: "",
     syriacText: {
