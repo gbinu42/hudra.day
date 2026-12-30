@@ -6,12 +6,14 @@ import {
   harvard,
   hathi,
   libris,
+  loc,
   munich,
   openLibrary,
   pio,
   princeton,
   sources,
   vatican,
+  worldcat,
   type BookLink,
   type Press,
 } from "./types";
@@ -3048,7 +3050,7 @@ export const assyrianPresses: Press[] = [
     id: "tehran",
     name: "Assyrian printers",
     place: "Tehran",
-    years: "1947–1982",
+    years: "1947–2002",
     about: [
       "Most of these are books of the literary society of the Assyrian youth, and some were printed at the Khoneine Press. They are nearly all in modern Syriac. This is only a selection, since the catalogue of the Ashurbanipal Library in Chicago has about 140 more from Tehran.",
     ],
@@ -3324,6 +3326,13 @@ export const assyrianPresses: Press[] = [
           archive("ds269.a88s87431982", "1982"),
         ],
       },
+      {
+        year: "2002",
+        title: "History of the village of Gawilan",
+        reading: "Tashʿīṯā d-māṯā d-Gāwīlān",
+        info: "The village is near Urmia. By Gabriel Malek Dawid. Assyrian Evangelical Church, 350 pages.",
+        other: [worldcat(162149794)],
+      },
     ],
   },
   {
@@ -3564,6 +3573,13 @@ export const assyrianPresses: Press[] = [
         scans: [archive("bk_001_202411")],
       },
       {
+        year: "1984",
+        title: "A guide to correct spelling in modern Assyrian",
+        reading: "Mhaddyānā l-hūgāyā trīṣā",
+        info: "By Samuel Dinkha. The second edition, by the Youth Association of the Assyrian Church of the East, Chicago. 52 pages.",
+        other: [worldcat(25794990)],
+      },
+      {
         year: "1985",
         title: "Letters of Mar Timotheus",
         info: "90 pages.",
@@ -3622,6 +3638,12 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago, sources.marApremTrichur],
       },
       {
+        year: "c. 1990",
+        title: "Chrestomathy of modern Syriac",
+        info: "A reader for students, by Konstantin Tsereteli. Printed again in Chicago, 165 pages. The first printing was in 1980, with 226 pages.",
+        other: [worldcat(122304133)],
+      },
+      {
         year: "1991",
         title: "History of the patriarchs of the Church of the East",
         info: "By Badal Piro. California, 205 pages.",
@@ -3646,10 +3668,43 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago],
       },
       {
+        year: "1991",
+        title: "Tasʿita zʿurta",
+        info: "Meditations, by Yuʾaras Matti. Alpha Graphic, Chicago, 128 pages. The title is spelled as in the catalogue.",
+        other: [worldcat(80046382)],
+      },
+      {
+        year: "1992",
+        title: "Gilgamesh, the Assyrian literary magazine",
+        reading: "Gilgāmesh, mḡaltā seprāytā Āṯōrāytā",
+        info: "The magazine that Addai Alkhas edited in Tehran from 1952 to 1961, printed again in Chicago as one book by Daniel Dawid d-Beth Benyamin. Published by the Youel A. Baaba Library, El Sobrante, California, 1,014 pages.",
+        other: [
+          worldcat(31914708),
+          {
+            label: "Syriac Heritage Museum, on the magazine",
+            href: "https://syriacmuseum.com/en/gilgamesh/",
+          },
+        ],
+      },
+      {
+        year: "1992",
+        title: "Order of the Holy Qurbana, in modern Syriac",
+        reading: "Seḏrā d-ṯeshmeshtā d-rāzē d-qurbānē qaddīshē",
+        info: "The anaphora of the Apostles Mar Addai and Mar Mari, prepared by Qasha Samuel Dinkha for the diocese of the western United States. Babylon Printing, Milpitas, California, 118 pages.",
+        other: [loc(2014371613)],
+      },
+      {
         year: "1993",
         title: "The four Gospels",
         info: "Nineveh Printing. 360 pages.",
         source: [sources.chicago],
+      },
+      {
+        year: "1993",
+        title: "Book of medicines",
+        reading: "Spar sammānē, yan kṯāḇā d-ḏarmānē",
+        info: "Translated by Akhtyar Benyamin Mushe. Alpha Graphic, Chicago, 214 pages.",
+        other: [worldcat(154952013)],
       },
       {
         year: "1995",
@@ -3657,6 +3712,20 @@ export const assyrianPresses: Press[] = [
         syriac: "ܛܟܣܐ ܕܩܘܕܫܐ ܕܫܠܝ̈ܚܐ",
         info: "The Qurbānā of the Apostles. Babylon press, Milpitas.",
         source: [sources.chicago],
+      },
+      {
+        year: "1995",
+        title: "Poems for man, for the earth, for life",
+        reading: "Mushḥāṯā l-barnāshā, l-arʿā, l-ḥayyē",
+        info: "250 poems from 22 countries, by Samuel Dinkha. Babylon Printing, Milpitas, California, 497 pages.",
+        other: [worldcat(162130688)],
+      },
+      {
+        year: "c. 1995",
+        title: "Story and proverbs of Ahiqar the wise",
+        reading: "Tashʿīṯā w-maṯlē d-Aḥīqar ḥakkīmā",
+        info: "By Rubil Mohatas. Chicago, 131 pages.",
+        other: [worldcat(82740263)],
       },
       {
         year: "1996",
@@ -3685,10 +3754,30 @@ export const assyrianPresses: Press[] = [
         source: [sources.chicago, sources.marApremTrichur, sources.printedCopy],
       },
       {
+        year: "1997",
+        title: "Epistles of Paul for the special days of the year",
+        reading: "Eggaryāṯā d-Pawlōs shlīḥā",
+        info: "In modern Syriac, arranged by the deacon Yonatan Shemun. Chicago, 168 pages.",
+        other: [loc(2012492202)],
+      },
+      {
+        year: "1997",
+        title: "Baharwata",
+        info: "A collection of poems by Yawnan Huzaya. Chicago, 41 pages. The title is spelled as in the catalogue.",
+        other: [worldcat(705546790)],
+      },
+      {
         year: "2001",
         title: "Order of the Holy Qurbana",
         info: "In Syriac and English, translated by Michael Birnie. San Jose, California.",
         scans: [archive("orderofholyqurba0000mich")],
+      },
+      {
+        year: "2001",
+        title: "Quatrains of Omar Khayyam, with the poems of Baba Tahir",
+        reading: "Turgāmā d-rubāʿiyāt d-ʿOmar Khayyām",
+        info: "Translated from Persian and Luri into modern Syriac by Mesrop Khan Karam. Babylon Press, Milpitas, California, 153 pages.",
+        other: [worldcat(191877379)],
       },
       {
         year: "2002",
@@ -3697,6 +3786,13 @@ export const assyrianPresses: Press[] = [
         info: "The Mosul edition of 1928 printed again, 495 pages, with a foreword by Mar Dinkha IV.",
         scans: [archive("20230927_20230927_0322")],
         other: [google("tptPcgAACAAJ", "Google Books record")],
+      },
+      {
+        year: "2002",
+        title: "The Flickering Light of Asia",
+        reading: "Bahrā ṭapṭepānā d-Āsiyā",
+        info: "Joel E. Werda’s book on the Assyrians in the First World War, translated from English into modern Syriac by Qasha Youel A. Warda. Alpha Graphic, Chicago, 334 pages.",
+        other: [loc(2013415482)],
       },
       {
         year: "2003",
@@ -3723,6 +3819,13 @@ export const assyrianPresses: Press[] = [
         reading: "Ḥāywā w-geḏshē d-zaḇnē ḥārāyē",
         info: "In modern Syriac, by Zomaya Sh. Solomon. Ellicott City, Maryland.",
         scans: [archive("unset0000unse_v1e4")],
+      },
+      {
+        year: "2000s",
+        title: "Succession of the patriarchs of the Mar Shimun family",
+        reading: "Tashʿīṯā d-yubbālā d-paṭriyarkē d-ḇēṯ Mār Shimʿūn",
+        info: "By Theodore d’Mar Shimun (1906–2001). United States, 232 pages. The English version is of 2008.",
+        other: [google("uCc0zgEACAAJ")],
       },
       {
         year: "2012",
@@ -3993,10 +4096,10 @@ export const assyrianPresses: Press[] = [
   {
     id: "ancient-church",
     name: "Ancient Church of the East",
-    place: "Hassake, Chicago and Sydney",
+    place: "Hassake, Chicago, Sydney and Mosul",
     years: "1996–2009",
     about: [
-      "The Ancient Church of the East has been separate from the Assyrian Church of the East since the 1960s. I have found only these four books of its own.",
+      "The Ancient Church of the East has been separate from the Assyrian Church of the East since the 1960s. I have found only these five books of its own.",
     ],
     books: [
       {
@@ -4041,6 +4144,12 @@ export const assyrianPresses: Press[] = [
             "marriage service",
           ),
         ],
+      },
+      {
+        year: "2000s",
+        title: "Margānīṯā",
+        info: "The Pearl of Mar Abdisho of Nisibis, with lists of the patriarchs and the fathers. Press of the Ancient Church of the East, Mosul, 168 pages.",
+        other: [worldcat(1193204431)],
       },
     ],
   },
@@ -4168,6 +4277,26 @@ export const assyrianPresses: Press[] = [
         title: "The Liturgy of the Assyrian Church of the East",
         info: "The chief prayers in modern Syriac, with an English translation, and the same text in English letters. Diocese of Australia and New Zealand, Sydney, 50 and 39 pages.",
         source: [sources.chicago],
+      },
+      {
+        year: "1997",
+        title: "Guği, with other writings",
+        info: "By Rabban Yonan of Tkhuma, edited by Odisho M. Gewargis Ashitha. 212 pages. The title is spelled as in the catalogue, which does not give the place or the press.",
+        other: [worldcat(123761678)],
+      },
+      {
+        year: "1990s",
+        title: "Mother tongue, book one",
+        reading: "Leshshānā d-yemmā, kṯāḇā qaḏmāyā",
+        info: "A reader of the Assyrian Australian Association, Fairfield, New South Wales. 54 pages.",
+        other: [worldcat(1193208238)],
+      },
+      {
+        year: "2000",
+        title: "Evening prayer and the service of Easter",
+        reading: "Kṯāḇā da-ṣlōṯā d-ramshā",
+        info: "Stockholm, 155 pages. The book of 2002 below has the same Syriac title, so this may be an earlier printing of it.",
+        other: [worldcat(181898188)],
       },
       {
         year: "2002",

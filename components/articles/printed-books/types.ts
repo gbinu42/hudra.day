@@ -183,6 +183,12 @@ export const worldcat = (id: number, label = "WorldCat"): BookLink => ({
   href: `https://search.worldcat.org/title/${id}`,
 });
 
+/** Library of Congress, by its control number */
+export const loc = (lccn: number, label = "Library of Congress"): BookLink => ({
+  label,
+  href: `https://lccn.loc.gov/${lccn}`,
+});
+
 /** Beth Mardutho Research Library, New Jersey */
 export const bethMardutho = (
   id: number,

@@ -10,6 +10,7 @@ import {
   google,
   harvard,
   hathi,
+  loc,
   malankara,
   munich,
   openLibrary,
@@ -20,6 +21,7 @@ import {
   urbaniana,
   vatican,
   vhmml,
+  worldcat,
   type Press,
 } from "./types";
 
@@ -1332,6 +1334,13 @@ export const chaldeanPresses: Press[] = [
         source: [sources.mando],
       },
       {
+        year: "1924",
+        title: "Order of the church service",
+        reading: "Ṭaḵsā d-ṯeshmeshtā ʿēttānāytā",
+        info: "By Emmanuel Rassam. Published by the seminary for priests (Bēṯ Drāshā Kāhnāyā), 370 pages.",
+        other: [worldcat(918516633)],
+      },
+      {
         year: "1925",
         title: "Psalter",
         syriac: "ܡܙܡܘܪ̈ܐ",
@@ -1560,6 +1569,13 @@ export const chaldeanPresses: Press[] = [
         source: [sources.mando],
       },
       {
+        year: "1972",
+        title: "Hymns and prayers of the confraternity of the Sacred Heart",
+        reading: "Kṯāḇā d-qālē w-da-ṣlāwāṯā d-aḥūṯā d-lebbā d-Īshōʿ qaddīshā",
+        info: "In modern Syriac, prepared by the priests of Alqosh. Dar al-Saʿa press, 156 pages.",
+        other: [loc(2015421367)],
+      },
+      {
         year: "1973",
         title: "Hymns of the Hosannas and of the Resurrection",
         reading: "Sōḡyāṯā d-ōshaʿnē w-da-qyāmtā",
@@ -1590,6 +1606,13 @@ export const chaldeanPresses: Press[] = [
         reading: "Mēmrē mḡabbayyā",
         info: "Chosen by Fr. Albert Abouna from the writings that he left, and published by the Syriac Academy. 86 pages.",
         scans: [archive("unset0000unse_r6x7")],
+      },
+      {
+        year: "1977",
+        title: "A thousand proverbs",
+        reading: "Alpā maṯlē",
+        info: "By Mansur Rubil Zakarya. Published by the union of the writers in Syriac in Iraq, 99 pages. A second catalogue record has the title Kṯāḇā d-maṯlē w-peṯgāmē maṯlāyē. The union had writers of all the Churches.",
+        other: [worldcat(243623128), worldcat(1235399908, "second record")],
       },
       {
         year: "1978",
@@ -1880,6 +1903,13 @@ export const chaldeanPresses: Press[] = [
         scans: [archive("advancedhandbook0002frmi")],
       },
       {
+        year: "2003",
+        title: "Chaldean reading book",
+        reading: "Qeryānā kaldāyā",
+        info: "A school book by Joseph Miri, printed again by Fr. Jacob Yasso. Chaldean Cultural Center of America, Detroit, 39 pages. Miri’s readers of 1982–84 are under Baghdad.",
+        other: [worldcat(56189612)],
+      },
+      {
         year: "2006",
         title: "New Testament in Chaldean",
         info: "667 pages.",
@@ -2149,6 +2179,13 @@ export const chaldeanPresses: Press[] = [
         info: "The missal with the three anaphoras, in French and Syriac, by Francis Alichoran. 332 pages.",
         other: [pio("991000299199807616")],
         source: [sources.museum],
+      },
+      {
+        year: "1982",
+        title: "Chaldean primer",
+        reading: "Kṯāḇā d-hūgāyā w-qeryānā kaldāyā",
+        info: "By Hormizd Shisha Gula. 28 pages. The catalogue does not give the place or the press.",
+        other: [google("PpQwzgEACAAJ")],
       },
       {
         year: "1985",

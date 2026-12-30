@@ -418,6 +418,14 @@ export const syroMalabarPresses: Press[] = [
         source: [sources.podipara, sources.korolevskij],
       },
       {
+        year: "1921",
+        title: "Marthoma Christhianikal, part two",
+        info: "By Fr. Bernard Thoma, TOCD. A history of the St. Thomas Christians in Malayalam, with twelve pages in Syriac. They have the letter of Pope Pius IX of 5 September 1861 (pages 272–273), the letter of Patriarch Joseph Audo of 23 March 1877 (305–306), and a petition to Rome of 1 September 1875, with the names of the priests, Carmelites and students who signed it (314–321). A supplement of six pages, printed here in 1922, is bound at the end. I found no Syriac in the first part, of 1916, but I looked only at every second page of it.",
+        scans: [
+          gpura("1921-marthoma-christhianikal-randam-pusthakam-bernard-thoma"),
+        ],
+      },
+      {
         year: "1922",
         title: "Syro-Chaldaic Grammar",
         info: "By Fr. Gabriel, TOCD, with an introduction on the language and its literature by Fr. Romeo Thomas, TOCD. In English, 247 pages. The trial edition of 1917 is above. The later editions are below, under 1951, 1954, 1956, 1961, 1966 and 1984.",
@@ -1013,7 +1021,7 @@ export const syroMalabarPresses: Press[] = [
         other: [
           gpura(
             "1921-marthoma-christhianikal-randam-pusthakam-bernard-thoma",
-            "the text in the book of 1921, pages 307–309",
+            "the text in the book of 1921, pages 305–307",
           ),
         ],
         source: [sources.bernardThoma],
@@ -1482,7 +1490,7 @@ export const syroMalabarPresses: Press[] = [
         title: "Ordo Chaldaicus Rituum et Lectionum",
         syriac: "ܟܬܒܐ ܕܛܘܟܣ̈ܐ ܘܕܩܪ̈ܝܢܐ",
         reading: "Kṯāḇā d-ṭūkkāsē wad-qeryānē",
-        info: "Edited by Fr. Mathew Vadakkel and printed by P. J. Andrews. 478 pages.",
+        info: "Edited by Fr. Mathew Vadakkel and printed by P. J. Andrews. 478 pages. The University of Vienna has a copy too, in its Theology Library (Lit 2.4-3177), and gives 456 pages.",
         other: [
           cmsi(
             "no-150-to-101/ordo-chaldaicus-rituum-et-lectionum-juxta-morem-ecclesiae-malabarica",
@@ -1793,6 +1801,12 @@ export const syroMalabarPresses: Press[] = [
         info: "The breviary of 1886 from Mannanam, printed again at Changanacherry. 322 pages.",
         other: [pio("991000293769807616")],
         source: [sources.moolan],
+      },
+      {
+        year: "1932",
+        title: "The Carmelite Congregation of Malabar, 1831–1931",
+        info: "A history of the congregation in English, for its hundred years. Pages 50 and 51 are in Syriac. They have the letter of Pope Pius IX to St. Kuriakose Elias Chavara and the other fathers, of 5 September 1861, about Bishop Rocos, whom the Chaldean Patriarch had sent to Malabar. An English translation follows it. St. Joseph’s Industrial School Press, Trichinopoly, 154 pages.",
+        scans: [gpura("1932-the-carmelite-congregation-of-malabar")],
       },
       {
         year: "1941",
