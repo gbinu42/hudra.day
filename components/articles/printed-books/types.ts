@@ -39,6 +39,8 @@ export interface Press {
   /** Range shown beside the name in the list of presses */
   years: string;
   about?: string[];
+  /** How to buy the books: a sentence that ends with the link */
+  contact?: { text: string; link: BookLink };
   books: PrintedBook[];
 }
 
@@ -499,7 +501,5 @@ export const sources = {
     label: "S. P. Brock, Recent Books on Syriac Topics (2004)",
     href: "https://hugoye.bethmardutho.org/article/hv7n1prbrock.html",
   },
-  /** The list of his own books, with prices, that he sent on 30 December 2026 */
-  muriyadan: { label: "Wilson Muriyadan’s list (2026)" },
   printedCopy: { label: "a printed copy" },
 } satisfies Record<string, BookSource>;

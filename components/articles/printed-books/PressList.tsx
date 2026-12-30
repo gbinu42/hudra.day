@@ -133,7 +133,7 @@ function Book({ book }: { book: PrintedBook }) {
     </>
   );
   return (
-    <li className="grid grid-cols-[3rem_minmax(0,1fr)] sm:grid-cols-[4rem_minmax(0,1fr)] gap-x-2 py-2 border-t border-slate-100 first:border-t-0">
+    <li className="grid grid-cols-[3.5rem_minmax(0,1fr)] sm:grid-cols-[4rem_minmax(0,1fr)] gap-x-2 py-2 border-t border-slate-100 first:border-t-0">
       <span className="text-sm leading-6 tabular-nums text-slate-500">
         {year}
       </span>
@@ -226,6 +226,15 @@ export function PressList({ presses }: { presses: Press[] }) {
               {text}
             </p>
           ))}
+          {press.contact && (
+            <p className="my-3! text-left hyphens-none">
+              {press.contact.text}{" "}
+              <Ext href={press.contact.link.href}>
+                {press.contact.link.label}
+              </Ext>
+              .
+            </p>
+          )}
           <ol className="not-prose list-none p-0 mt-2 text-left hyphens-none">
             {press.books.map((book) => (
               <Book key={`${book.year}-${book.title}`} book={book} />
