@@ -951,7 +951,7 @@ export default function HymnsListStatic({ hymns }: HymnsListStaticProps) {
                                     |
                                   </span>
                                   <span
-                                    className="text-lg font-normal"
+                                    className="font-estrangelo-edessa text-xl font-normal"
                                     dir="rtl"
                                   >
                                     {syriacNonVocalized}

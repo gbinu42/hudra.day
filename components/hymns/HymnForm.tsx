@@ -572,7 +572,7 @@ export default function HymnForm({
                           <FormControl>
                             <Input
                               placeholder="ܡܪܝܐ ܪܚܡ ܥܠܝܢ"
-                              className="font-normal border-2 border-primary/20 focus:border-primary h-14"
+                              className="font-estrangelo-edessa font-normal border-2 border-primary/20 focus:border-primary h-14"
                               style={{ fontSize: "1.5rem" }}
                               dir="rtl"
                               {...field}

@@ -357,7 +357,10 @@ export default function HymnDetail({
                 {syriacNonVocalizedTitle && (
                   <>
                     <span className="text-muted-foreground font-normal">|</span>
-                    <span className="text-2xl font-normal" dir="rtl">
+                    <span
+                      className="font-estrangelo-edessa text-3xl font-normal"
+                      dir="rtl"
+                    >
                       {syriacNonVocalizedTitle.title}
                     </span>
                   </>

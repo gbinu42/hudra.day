@@ -448,7 +448,7 @@ export default function AdminHymnsPage() {
                                       |
                                     </span>
                                     <span
-                                      className="text-lg font-normal"
+                                      className="font-estrangelo-edessa text-lg font-normal"
                                       dir="rtl"
                                     >
                                       {
