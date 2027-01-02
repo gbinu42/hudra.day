@@ -21,6 +21,7 @@ import AssyrianPrintedBooks from "@/components/articles/AssyrianPrintedBooks";
 import SyroMalabarPrintedBooks from "@/components/articles/SyroMalabarPrintedBooks";
 import ReshQaleOfVaryingStructure from "@/components/articles/ReshQaleOfVaryingStructure";
 import FestalKthawaAppendix from "@/components/articles/FestalKthawaAppendix";
+import BarMaryam from "@/components/articles/BarMaryam";
 import { ComponentType } from "react";
 import {
   Breadcrumb,
@@ -32,6 +33,7 @@ import {
 } from "@/components/ui/breadcrumb";
 
 const articleContent: Record<string, ComponentType> = {
+  "bar-maryam": BarMaryam,
   "list-of-qale-mannanam-festal-breviary-1886": FestalKthawaAppendix,
   "resh-qale-of-varying-structure": ReshQaleOfVaryingStructure,
   "resh-qale": ReshQale,

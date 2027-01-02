@@ -15,6 +15,38 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "bar-maryam",
+    title: "Bar Maryam - A Sogitha of Divine Economy",
+    titleSyriac: "ܒܲܪ ܡܲܪܝܲܡ: ܣܘܿܓ݂ܝܼܬ݂ܵܐ ܕܲܡܕܲܒܪܵܢܘܼܬ݂ܵܐ",
+    subtitle: "Its three versions and their manuscripts",
+    date: "2027-01-02",
+    author: "Binu George",
+    description:
+      "The Syriac hymn Bar Maryam in its three versions: the Syriac and Turkic sōgīṯā ascribed to Khamis bar Qardahe, the two hymns printed by Bedjan, and the text sung in Malabar, with a list of the known manuscripts.",
+    keywords: [
+      "Bar Maryam",
+      "Bar Mariam",
+      "Barumariyam",
+      "Son of Mary",
+      "Sogitha",
+      "Soghitha",
+      "Divine Economy",
+      "Khamis bar Qardahe",
+      "East Syriac",
+      "Yalda",
+      "Denha",
+      "Paul Bedjan",
+      "Puratanappattukal",
+      "Knanaya",
+      "Syriac manuscripts",
+      "Malabar",
+      "Kerala",
+    ],
+    image: "/images/bar-maryam/bedjan-1886-p459.jpg",
+    imageAlt:
+      "The sōgīṯā of Yaldā with the refrain Bar Maryam in Bedjan's Manuel de piété, 1886",
+  },
+  {
     slug: "syro-malabar-syriac-printed-books",
     title: "Syro-Malabar Syriac Printed Books",
     subtitle: "A list by press and year, with links to scans",
