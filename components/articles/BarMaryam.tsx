@@ -1,6 +1,6 @@
 /**
  * The hymn Bar Maryam: the Syriac and Turkic sōgīṯā ascribed to Khamis bar
- * Qardahe, the hymns printed in Urmia and Paris, and the text sung in Malabar.
+ * Qardahe, the hymns printed in Urmia and Paris, and the text of Malabar.
  */
 
 import Image from "next/image";
@@ -49,11 +49,19 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-/** A stanza in Syriac with its translation below. */
-function Stanza({ lines, english }: { lines: string[]; english: string[] }) {
+/** A stanza in Syriac with its transliteration, if given, and its translation below. */
+function Stanza({
+  lines,
+  latin,
+  english,
+}: {
+  lines: string[];
+  latin?: string[];
+  english: string[];
+}) {
   return (
     <div className="not-prose my-7 rounded-lg border border-slate-200 bg-slate-50/60 px-5 py-5 text-center">
-      <div dir="rtl" lang="syc" className="space-y-3">
+      <div dir="rtl" lang="syc" className="leading-none">
         {lines.map((line) => (
           <div key={line}>
             <Syr className="!text-2xl sm:!text-3xl !text-slate-800 !leading-snug">
@@ -62,6 +70,16 @@ function Stanza({ lines, english }: { lines: string[]; english: string[] }) {
           </div>
         ))}
       </div>
+      {latin && (
+        <div
+          lang="syc-Latn"
+          className="mt-3 text-sm italic leading-relaxed text-slate-700"
+        >
+          {latin.map((line) => (
+            <div key={line}>{line}</div>
+          ))}
+        </div>
+      )}
       <div className="mt-4 text-sm leading-relaxed text-slate-600">
         {english.map((line) => (
           <div key={line}>{line}</div>
@@ -147,8 +165,8 @@ interface Reading {
 const SYRIAC_DIFFERENCES: { stanza: string; edition: Reading; youkhana: Reading }[] = [
   {
     stanza: "2. Denḥā",
-    edition: { syriac: "ܕܡܲܠܟܵܐ ܡܫܝܼܚܵܐ ܕܝܸܠܕܲܬ݀ ܡܲܪܝܲܡ", english: "of King Christ, whom Mary brought forth" },
-    youkhana: { syriac: "ܡܲܠܟܵܐ ܡܫܝܼܚܵܐ ܝܸܠܕܲܬ݀ ܡܲܪܝܲܡ", english: "Mary brought forth King Christ" },
+    edition: { syriac: "ܕܡܲܠܟܵܐ ܡܫܝܼܚܵܐ ܕܝܸܠܕܲܬ݀ ܡܲܪܝܲܡ", english: "of King Mshiḥā, whom Maryam brought forth" },
+    youkhana: { syriac: "ܡܲܠܟܵܐ ܡܫܝܼܚܵܐ ܝܸܠܕܲܬ݀ ܡܲܪܝܲܡ", english: "Maryam brought forth King Mshiḥā" },
   },
   {
     stanza: "3. The Fast",
@@ -167,8 +185,8 @@ const SYRIAC_DIFFERENCES: { stanza: string; edition: Reading; youkhana: Reading 
   },
   {
     stanza: "10. The Cross",
-    edition: { syriac: "ܕܡܲܠܟܵܐ ܡܫܝܼܚܵܐ", english: "of King Christ" },
-    youkhana: { syriac: "ܡܲܠܟܵܐ ܡܫܝܼܚܵܐ", english: "King Christ" },
+    edition: { syriac: "ܕܡܲܠܟܵܐ ܡܫܝܼܚܵܐ", english: "of King Mshiḥā" },
+    youkhana: { syriac: "ܡܲܠܟܵܐ ܡܫܝܼܚܵܐ", english: "King Mshiḥā" },
   },
   {
     stanza: "11. The Church",
@@ -208,25 +226,28 @@ export default function BarMaryam() {
   return (
     <>
       <p>
-        The East Syriac hymn <em>Bar Maryam</em> (&ldquo;Son of Mary&rdquo;)
+        The East Syriac hymn <em>Bar Maryam</em> (&ldquo;Son of Maryam&rdquo;)
         goes back to the Mongol period in Iraq, around the end of the thirteenth
-        or the start of the fourteenth century. In the oldest manuscripts of the
-        Church of the East, each stanza appears twice: first in Syriac and then
-        in a Turkic language written in Syriac letters. The words{" "}
+        or the start of the fourteenth century. In every manuscript of it that
+        we know, each stanza appears twice: first in Syriac and then in a Turkic
+        language written in Syriac letters. The words{" "}
         <em>bar maryam</em> are repeated in both languages, and the Syriac
         refrain is still sung today:
       </p>
       <Stanza
         lines={["ܒܲܪ ܡܲܪܝܲܡ: ܒܲܪ ܡܲܪܝܲܡ:", "ܒܲܪ ܐܲܠܵܗܵܐ ܕܝܸܠܕܲܬ݀ ܡܲܪܝܲܡ܀"]}
+        latin={["bar maryam, bar maryam,", "bar ālāhā d-yeldaṯ maryam."]}
         english={[
-          "The Son of Mary, the Son of Mary,",
-          "the Son of God, whom Mary brought forth.",
+          "The Son of Maryam, the Son of Maryam,",
+          "the Son of Ālāhā, whom Maryam brought forth.",
         ]}
       />
       <p>
-        The hymn follows the life of Christ from his birth at Bethlehem through
-        his baptism, Passion, Resurrection, and Pentecost. In its longer forms,
-        it goes on to the finding of the Cross and the founding of the Church.
+        The names keep their Syriac forms here: Maryam is Mary, Ālāhā is God,
+        Mshiḥā is Christ, and Īshōʿ is Jesus. The stanzas follow the life of
+        Mshiḥā from his birth at Bethlehem through his baptism, Passion, and
+        Resurrection to Pentecost. The old poem and the Malabar text also have
+        stanzas on the finding of the Cross and on the Church.
         In Iraq it is still sung on the great feasts, especially <em>Yaldā</em>{" "}
         (Nativity) and <em>Denḥā</em> (Epiphany). In Kerala it was once heard on{" "}
         <em>Denḥā</em>, and the Knanaya also sing it at their weddings.
@@ -239,20 +260,18 @@ export default function BarMaryam() {
         <Ext href="http://www.thecmsindia.org/aramaic-project/interviews-and-performances/ap-271-to-280/is-bar-maryam-son-of-mary-knanaya">
           article
         </Ext>{" "}
-        for the website of the Christian Musicological Society of India showing
-        that the hymn is found in the books of the Church of the East as a{" "}
-        <em>sōgīṯā</em> for <em>Yaldā</em> and <em>Denḥā</em>. A comment below
-        the article asked whether any text of the hymn from Kerala is older than
-        Lukas&rsquo;s book of 1910.
+        showing that the hymn is found in the books of the Church of the East as
+        a <em>sōgīṯā</em> for <em>Yaldā</em> and <em>Denḥā</em>.
       </p>
       <p>
         In this article I trace <em>Bar Maryam</em> across its three main
         versions: the bilingual Syriac and Turkic poem, the two hymns printed in
-        Urmia and Paris in the nineteenth century, and the text sung in Malabar.
-        I then return to the question of whether it is attested in Kerala before
-        1910. As it turns out, the Malabar text is by far the fullest of the
-        three, and keeps material that is missing from the nineteenth-century
-        prints. The <a href="#texts">full texts</a> are given at the end.
+        Urmia and Paris in the nineteenth century, and the text recorded in Malabar.
+        I then look at whether it is attested in Kerala before 1910, the year of
+        Lukas&rsquo;s book. As it turns out, the text in that book is by far
+        the fullest of the three, and keeps material that is missing from the
+        nineteenth-century prints. What is usually sung in Malabar is a much
+        shorter form of it. The <a href="#texts">full texts</a> are given at the end.
       </p>
 
       <Heading>A poem from the Mongol period</Heading>
@@ -269,19 +288,45 @@ export default function BarMaryam() {
         published as a poem for a khan&rsquo;s residence.
       </p>
       <p>
+        The patriarch in those years, Mar Yahballaha III (1281–1317), had himself
+        come from the far east of the Mongol empire. He was born in northern
+        China and set out for Jerusalem as a young monk with his teacher, Ramban
+        Ṣawma. In 1281 he was chosen as patriarch, perhaps because the electors
+        hoped that a man from the East would be well received by the Mongol
+        rulers. He is sometimes called a Mongol. The writers of his own time call
+        him a Turk, a word that was then used for the Mongols as well, and
+        historians count him among the Uighurs or the Öngüt, two Turkic peoples.
+        The Christians of Malabar were under him too. In 1301, during his reign,
+        a fourteen-year-old deacon called Zakarya copied a lectionary at
+        Kodungallur, which is now in the Vatican (
+        <Ext href="https://digi.vatlib.it/view/MSS_Vat.sir.22">Vat. sir. 22</Ext>
+        ) and is the oldest dated Syriac manuscript known from India. Its
+        colophon names the patriarch as &ldquo;Mar Yahballaha the fifth, the
+        Turk&rdquo;. Kodungallur and Arbela thus had the same patriarch at about
+        the time when <em>Bar Maryam</em> is thought to have been written.
+      </p>
+      <p>
         Under Khamis&rsquo;s name, the manuscripts preserve a poem called a{" "}
         <em>sōgīṯā</em> of the Economy{" "}
         <InSyriac>ܣܘܿܓ݂ܝܼܬ݂ܵܐ ܕܲܡܕܲܒܪܵܢܘܼܬ݂ܵܐ</InSyriac>. A <em>sōgīṯā</em>{" "}
-        (plural <em>sōgyāṯā</em>) is a Syriac stanzaic poem sung with a refrain,
-        and <em>mdabrānūṯā</em> (the Economy) is the usual Syriac word for
-        everything God did for our salvation in Christ. The poem moves through
-        the church year in eleven stanzas, one for each of the major feasts:{" "}
-        <em>Yaldā</em>, <em>Denḥā</em>, the Great Fast, Hosanna Sunday, the
-        Pasch, the Passion, the Resurrection, the Ascension, Pentecost, the
-        Cross, and the Church. Each Syriac stanza has four lines of 7, 7, 8, and
+        (plural <em>sōgyāṯā</em>) is a Syriac poem in stanzas of four short
+        lines, usually a long one and sometimes in the form of a dialogue, and{" "}
+        <em>mdabrānūṯā</em> (the Economy) is the usual Syriac word for
+        everything Ālāhā did for our salvation in Mshiḥā.
+      </p>
+      <p>
+        The poem has eleven stanzas, and each is headed with the name of its
+        feast or season: <em>Yaldā</em>, <em>Denḥā</em>, the Great Fast, Hosanna
+        Sunday, the Pasch, the Passion, the Resurrection, the Ascension,
+        Pentecost, the Cross, and the Church. The manuscripts copy them together
+        under one title, but they were probably not sung as one long hymn. Each
+        stanza had its own place in the year.
+      </p>
+      <p>
+        A Syriac stanza has four lines of 7, 7, 8, and
         8 syllables: two short lines that each end with <em>bar maryam</em>, a
         third line carrying the story forward, and the fixed closing line{" "}
-        <em>(d-)malkā mshīḥā d-yeldaṯ maryam</em> (&ldquo;King Christ, whom Mary
+        <em>(d-)malkā mshiḥā d-yeldaṯ maryam</em> (&ldquo;King Mshiḥā, whom Maryam
         brought forth&rdquo;). Its refrain is the same one still sung in Kerala.
       </p>
       <p>
@@ -295,13 +340,32 @@ export default function BarMaryam() {
         his lifetime, because most manuscripts call the second language
         &ldquo;Mongol&rdquo;, a name that belongs to the period of Mongol rule.
         In their view, the Turkic stanzas are more likely the work of a
-        Turkic-speaking writer who was in contact with him.
+        Turkic-speaking writer who may have been in contact with him. Mustafa Dehqan and
+        Alessandro Mengozzi think that the poem is probably later than Khamis.
+      </p>
+      <p>
+        The word for &ldquo;Mongol&rdquo; in the manuscripts is{" "}
+        <em>muḡlāyā</em> <InSyriac>ܡܘܼܓ݂ܠܵܝܵܐ</InSyriac>, with a soft{" "}
+        <em>gāmal</em> and no <em>n</em>. The name of the Mughals in India is a
+        similar reading of the same word. It comes from <em>Mughul</em>, the
+        Persian form of &ldquo;Mongol&rdquo;, which also has <em>gh</em> and no{" "}
+        <em>n</em>.
+      </p>
+      <p>
+        The language of the stanzas is not Mongolian, however. Dehqan and
+        Mengozzi describe it as Azeri Turkish, so in these headings{" "}
+        <em>muḡlāyā</em> is a name for a kind of Turkish. Mingana Syr. 51 in
+        Birmingham and the Baghdad copy, which are described below, have
+        &ldquo;Turkish&rdquo; instead. The two names were not always kept apart
+        at that time. Muslim writers generally called the Mongols
+        Turks when they came into the Islamic world, and the Mongols of Persia
+        took over this view and saw themselves as a branch of the Turks.
       </p>
       <p>
         Every stanza in the manuscripts is given twice, first in Syriac and then
-        in a Turkic language written in Syriac script. Pritula and Zieme think
-        that the choir sang each stanza in both languages in turn on its feast
-        day, so that worshippers who did not know Syriac could follow along. The
+        in a Turkic language written in Syriac script. Pritula and Zieme
+        conclude that the choir sang each stanza on its own feast, in the two
+        languages in turn, so that worshippers who did not know Syriac could follow along. The
         words <em>bar maryam</em> were left untranslated, so they are heard in
         both halves. Here is the Turkic stanza for <em>Yaldā</em>, with the
         editors&rsquo; translation:
@@ -310,9 +374,10 @@ export default function BarMaryam() {
       <p>
         In the Syriac it is the Magi who come to worship the child. In the
         Turkic they become khans, chiefs, and seigniors, the great men the
-        listeners knew in their own world. In the next stanza John the Baptist
-        is John Aga. Jerusalem is called the Holy City (<em>Quds</em>), as
-        Muslims call it, and Jesus has his Qurʾānic name, <em>ʿĪsā</em>. For the
+        listeners knew in their own world. In the next stanza Yōḥannān (John)
+        the Baptist is <em>Yohanan Aga</em>. Jerusalem is called the Holy City (
+        <em>Quds</em>), as Muslims call it, and Īshōʿ has his Arabic name,{" "}
+        <em>ʿĪsā</em>. For the
         feast of the Cross, the Syriac only gives the date when the wood was
         found. The Turkic tells how Helena, the mother of Constantine, came and
         found it, and calls her <em>Häläna Xatun</em>, using the same title as
@@ -336,17 +401,19 @@ export default function BarMaryam() {
         Syriac lacks, scribes added eight letters from an old Malayalam script
         to the Syriac alphabet, and a few more later. For <em>ch</em>, many used{" "}
         <em>shīn</em> with a line underneath. As István Perczel has shown, the
-        script was already in use in the sixteenth century, and the{" "}
-        <Link href="/books/canons-of-the-synod-of-diamper-karshon">
-          canons of the Synod of Diamper
+        script was already in use in the sixteenth century. One of the texts
+        preserved in it is the{" "}
+        <Link href="/books/tharisappally-syrian-christian-copper-plates-karshon-transcript">
+          Karshon version of the Tharisappally copper plates
         </Link>{" "}
-        are among the texts preserved in it. In both places Garshuni helped
+        of 849, made in 1601 by Ittimani Kathanar under Bishop Francis Roz. In
+        both places Garshuni helped
         people who could not understand Syriac, though it was used differently.
         In Mongol Iraq, the Turkic repeated the hymn itself for the people in
         church. In Malabar service books, the prayers stayed in Syriac while the
-        directions for the priest were written in Malayalam Karshon. As Perczel
-        explains, every priest could read Syriac letters, even if he did not
-        understand the language.
+        directions for the priest were written in Malayalam Karshon. Karshon was
+        probably also used by Syriac prelates in Malabar who could speak
+        Malayalam but not read its script.
       </p>
 
       <Heading>How the poem was copied</Heading>
@@ -391,8 +458,8 @@ export default function BarMaryam() {
       <p>
         Altogether I know of twelve copies, which are{" "}
         <a href="#manuscripts">listed below</a>. As far as we can tell, all
-        twelve have both languages. That is surprising, because in the printed
-        books and in Kerala the hymn is in Syriac alone.
+        twelve have both languages. That is surprising, because in the prints of
+        the nineteenth century and in Kerala the hymn is in Syriac alone.
       </p>
 
       <Heading>Printed editions in Urmia and Paris</Heading>
@@ -412,7 +479,7 @@ export default function BarMaryam() {
       </p>
       <p>
         In these books the Turkic is gone and no author is named. Instead of one
-        poem for the whole year, there are two Syriac hymns. The first,{" "}
+        stanza for each feast, there are two continuous hymns in Syriac. The first,{" "}
         <Link href="/hymns/ethiled-lan-bar-maryam">
           <em>Eṯīled Lan Bar Maryam</em>
         </Link>
@@ -421,7 +488,7 @@ export default function BarMaryam() {
         <Link href="/articles/resh-qale">model tune</Link> for other texts. The
         second,{" "}
         <Link href="/hymns/amar-wa-byordnan-bar-maryam">
-          <em>ʿMad Wā Byordnān Bar Maryam</em>
+          <em>ʿAmad Wā B&rsquo;yordnān Bar Maryam</em>
         </Link>
         , has twelve stanzas for <em>Denḥā</em> and is sung to the tune of the
         first.
@@ -448,25 +515,25 @@ export default function BarMaryam() {
 
       <p>
         Nine of the eleven Syriac stanzas of the old poem reappear here almost
-        word for word. The other nine stanzas are new and tell the story of the
-        two feasts in greater detail. For Christmas, the Son of Mary brings down
+        word for word. The other nine stanzas are not in it, and they tell the
+        story of the two feasts in greater detail. For Christmas, the Son of Maryam brings down
         the angels (<em>ʿīrē</em>, &ldquo;watchers&rdquo;) to praise his birth
         and calls the shepherds to the manger; he shows his star to the Magi of
         Persia, troubles the king who seeks his life, is taken to Egypt, and
         offers the Holy Innocents as a sacrifice to his hidden Father. At the
         Jordan, the Father speaks from heaven, the waters are blessed as a womb
-        that brings forth life, and Christ humbles himself to ask his own
+        that brings forth life, and Mshiḥā humbles himself to ask his own
         servant for baptism.
       </p>
       <p>
         It seems very likely that the shorter eleven-stanza poem is the older of
         the two. Bedjan&rsquo;s hymn for <em>Denḥā</em> does not stop at the
-        baptism, but goes on to the Fast, Palm Sunday, the Pasch, the Passion,
+        baptism, but goes on to the Fast, Hosanna Sunday, the Pasch, the Passion,
         the Resurrection, the Ascension, and Pentecost, none of which belong to
-        Epiphany. The easiest explanation is that a poem on the whole year was
-        split between <em>Yaldā</em> and <em>Denḥā</em>, with extra stanzas
-        added to each part. The <em>Yaldā</em> hymn points the same way: in its
-        first stanza the Magi have already arrived to worship the child, and
+        Epiphany. The easiest explanation is that the stanzas, which once had
+        their own feasts, were divided between <em>Yaldā</em> and{" "}
+        <em>Denḥā</em> to make two continuous hymns, with extra stanzas added to
+        each. The <em>Yaldā</em> hymn points the same way: in its first stanza the Magi have already arrived to worship the child, and
         only in stanzas 2 to 4 do we go back to the angels, the shepherds, and
         the star. Of course, an older Syriac-only manuscript could still turn up
         and prove otherwise, but on present evidence the shorter poem looks
@@ -484,8 +551,8 @@ export default function BarMaryam() {
       <Heading>The Malabar text</Heading>
       <p>
         In Kerala the hymn comes down to us in P. U. Lukas&rsquo;s{" "}
-        <em>Purātanappāṭṭukaḷ</em>, a collection of old Knanaya songs. In later
-        editions it appears in the appendix, with the Syriac written in
+        <em>Purātanappāṭṭukaḷ</em>, a collection of old songs of the Syrian
+        Christians of Malabar. In later editions it appears in the appendix, with the Syriac written in
         Malayalam letters, the reverse of Karshon.
       </p>
       <p>
@@ -497,9 +564,35 @@ export default function BarMaryam() {
         the finding of the Cross, the Church, and a closing praise.
       </p>
       <p>
-        Because all eighteen stanzas of Bedjan appear here in the same order,
-        Fr. Joseph Palackal has suggested that Lukas used Bedjan&rsquo;s book.
-        Yet Bedjan alone cannot explain the Malabar text. Right after Pentecost,
+        This is the text as the book records it. What is usually sung in Malabar is
+        different and much shorter. On the CD{" "}
+        <Link href="/articles/qambel-maran-cd">
+          <em>Qambel Maran</em>
+        </Link>{" "}
+        it has the refrain, five couplets, and the ending. The couplets are on
+        the star (with a changed wording, discussed below), the blessing of the
+        waters, the sending of the Spirit, the Pasch, and the closing praise. The
+        text on the{" "}
+        <Ext href="https://www.knanayology.org/2022/01/01/barumariam-song-in-syriac-malayalam/">
+          Knanayology website
+        </Ext>
+        , which is meant for weddings, leaves out the closing praise and puts the
+        Pasch before the Spirit.
+      </p>
+      <p>
+        Each of these couplets is only the first half of a stanza in Lukas. The
+        second half, which carries the story forward and ends with &ldquo;King
+        Mshiḥā, whom Maryam brought forth&rdquo;, is left out. So are the
+        stanzas on the birth at Bethlehem, the Crucifixion, the Resurrection, and
+        the Cross. I have found no record of when the hymn was shortened. The two
+        forms can be compared at the end, the{" "}
+        <a href="#text-malabar">text in Lukas</a> and the{" "}
+        <a href="#text-short">form that is usually sung</a>.
+      </p>
+      <p>
+        Fr. Joseph Palackal has suggested that Lukas used Bedjan&rsquo;s book,
+        and all eighteen stanzas of Bedjan do appear in the Malabar text in the
+        same order. Yet Bedjan alone cannot explain it. Right after Pentecost,
         where Bedjan stops, the Malabar version goes on to the finding of the
         Cross:
       </p>
@@ -519,18 +612,18 @@ export default function BarMaryam() {
         by another route. Two smaller details point the same way: in stanza 7 (
         <em>Denḥā</em>), Malabar has the masculine <em>nḥeṯ</em> (&ldquo;came
         down&rdquo;), agreeing with Mingana Syr. 51 against Bedjan&rsquo;s
-        feminine <em>neḥtaṯ</em>; and in stanza 16 (the Passion), it says Christ
+        feminine <em>neḥtaṯ</em>; and in stanza 16 (the Passion), it says Mshiḥā
         &ldquo;suffered&rdquo; (<em>ḥash</em>) on the Cross where both Bedjan
         and the old poem have &ldquo;went up&rdquo; (<em>sleq</em>).
       </p>
       <p>
         After the Cross, both the old poem and the Malabar text have a stanza on
-        the Church, though in different words. In the old poem, Christ chooses
+        the Church, though in different words. In the old poem, Mshiḥā chooses
         the Church from among all peoples and gives her his body and his living
-        blood. In Malabar, he takes the holy Church as his bride through Simon
-        Kēpā, the son of Jonah. Three more stanzas are known only from Malabar:
-        one on Mount Tabor, where Christ shows his glory to Moses and Elijah; a
-        second on his Resurrection in splendour; and a closing stanza of praise.
+        blood. In Malabar, he takes the holy Church as his bride through Shemʿōn
+        Kēpā (Simon Peter), the son of Yawnān (Jonah). Three more stanzas are
+        known only from Malabar: one on Mount Tabor, where Mshiḥā shows his
+        glory to Mūshē (Moses) and Ēliyā (Elijah); a second on his Resurrection in splendour; and a closing stanza of praise.
         Where they came from is still unknown.
       </p>
       <p>
@@ -543,24 +636,19 @@ export default function BarMaryam() {
       </p>
       <p>
         One line shows how easily a text can change when it moves between
-        scripts. In the short version recorded on the CD{" "}
-        <Link href="/articles/qambel-maran-cd">
-          <em>Qambel Maran</em>
-        </Link>
-        , as printed in the{" "}
+        scripts. In the short form on the CD, as printed in the{" "}
         <Ext href="https://thecmsindia.org/encyclopedia-of-syriac-chants/b/bar-maryam-son-of-mary">
           Encyclopedia of Syriac Chants
         </Ext>
-        , the Son of Mary &ldquo;put forth branches&rdquo;{" "}
-        <InSyriac>ܐܵܘܥܝܼ ܣܵܘܟܹܐ</InSyriac> according to the prophecy. Both the
+        , the Son of Maryam &ldquo;put forth branches&rdquo;{" "}
+        (<Syr className="whitespace-nowrap !text-2xl">ܐܵܘܥܝܼ ܣܵܘܟܹܐ</Syr>,{" "}
+        <em>āwʿī sawkē</em>, <Mal className="text-[0.95em] whitespace-nowrap">ആവീ സൗകേ</Mal>){" "}
+        according to the prophecy. Both the
         1876 and 1886 prints read &ldquo;he showed his star&rdquo;{" "}
-        <InSyriac>ܚܵܘܝܼ ܟܵܘܟ݁ܒ݂ܹܗ</InSyriac>, which fits the next line about
+        (<Syr className="whitespace-nowrap !text-2xl">ܚܵܘܝܼ ܟܵܘܟ݁ܒ݂ܹܗ</Syr>,{" "}
+        <em>ḥāwī kawkḇēh</em>, <Mal className="text-[0.95em] whitespace-nowrap">ഹാവീ കൗക്‌വേ</Mal>), which fits the next line about
         the Magi of Persia seeing that he had come down to earth. Lukas and the
-        short version on the{" "}
-        <Ext href="https://www.knanayology.org/2022/01/01/barumariam-song-in-syriac-malayalam/">
-          Knanayology website
-        </Ext>{" "}
-        also have the star, written in Malayalam letters. In Malayalam script
+        Knanayology text also have the star, written in Malayalam letters. In Malayalam script
         the two phrases look and sound very much alike, and it was almost
         certainly when the text was turned back into Syriac that &ldquo;showed
         his star&rdquo; became &ldquo;put forth branches&rdquo;.
@@ -575,8 +663,8 @@ export default function BarMaryam() {
         <Ext href="http://www.thecmsindia.org/interviews-and-performances-part-3/ap3-01-to-10/bar-maryam-chaldean-version-from-iraq-fr-stefan-rabban-cor-episcopa">
           recording from Kirkuk
         </Ext>
-        , Cor-episcopa Fr. Stefan Rabban sings three stanzas with the refrain
-        after each, just as in Kerala.
+        , Cor-episcopa Fr. Stefan Rabban sings three couplets with the refrain
+        after each, as is done in Kerala.
       </p>
       <p>
         In Kerala too it was sung on a feast day. Fr. Joseph Kurmankan wrote in
@@ -584,9 +672,9 @@ export default function BarMaryam() {
         <em>Denḥā</em>, during the procession around the open-air cross before
         the noon <em>Qurbānā</em>. Vellian recalls that in Kerala, as in
         Mesopotamia, people used to bathe in the river on the night before{" "}
-        <em>Denḥā</em> in memory of Christ&rsquo;s baptism, which is why the
+        <em>Denḥā</em> in memory of the baptism of Mshiḥā, which is why the
         feast is called <em>rākkuḷi</em> (&ldquo;night bathing&rdquo;) in
-        Malayalam. Bedjan&rsquo;s second hymn, which opens with Christ in the
+        Malayalam. Bedjan&rsquo;s second hymn, which opens with Mshiḥā in the
         Jordan, was meant for this day, and Lukas himself, according to
         Podipara, noted that the hymn belonged to the Chaldean offices of
         Christmas and Epiphany.
@@ -594,14 +682,41 @@ export default function BarMaryam() {
       <p>
         The Knanaya sing <em>Bar Maryam</em> at weddings, after the{" "}
         <em>Qurbānā</em>. Vellian explains it as a blessing on the couple,
-        recalling the Lord who raised marriage to a sacrament. There is no
-        record of when this custom began, and people have argued for a long time
-        over whether the hymn belongs to the Knanaya alone. Kurmankan&rsquo;s
-        1944 book was written against their claims, and he insisted that the
-        hymn had nothing to do with weddings, so his remarks about Kuravilangad
-        need to be read with that in mind. Fr. Joseph Palackal took up the
-        question again in the 2022 video published with Wilson Muriyadan&rsquo;s
-        article.
+        recalling the Lord who raised marriage to a sacrament. I have
+        found no record of when this custom began. Whether the hymn belongs to
+        the Knanaya alone has long been discussed. Kurmankan took part in that
+        discussion with his book of 1944, and did not regard it as a wedding
+        hymn. Fr. Joseph Palackal took up the question again in the 2022 video
+        published with Wilson Muriyadan&rsquo;s article.
+      </p>
+      <p>
+        The forms sung in Malabar today can be heard in a few recordings. The
+        short form is on the{" "}
+        <Ext href="https://www.youtube.com/watch?v=Mm5P6g1KaE0">
+          CD <em>Qambel Maran</em>
+        </Ext>{" "}
+        (2002). The first six stanzas, on the birth of Mshiḥā, are sung in two
+        recordings published in 2024 by the channel Hudasa, one with{" "}
+        <Ext href="https://www.youtube.com/watch?v=s2L-RCP9wJo">
+          Fr. Jithin Valloor
+        </Ext>{" "}
+        and one with{" "}
+        <Ext href="https://www.youtube.com/watch?v=rHniY-cDSag">
+          Fr. Kevin Mundackal
+        </Ext>
+        . In the Chaldean Syrian Church,{" "}
+        <Ext href="https://www.youtube.com/watch?v=dHdt8FadGXA">
+          Fr. A. Kaitharan
+        </Ext>{" "}
+        sings the <em>Yaldā</em> hymn as it stands in Bedjan, to a melody of that
+        church which differs from the others.{" "}
+        <Ext href="https://www.youtube.com/watch?v=cHdCcNffl-A">
+          Another version
+        </Ext>{" "}
+        is on the channel of Hendo Academy (2025), with Bedjan&rsquo;s text and a
+        new tune that I composed. The usual Malabar melody is made for lines of
+        eight syllables, while the first two lines of each stanza have only
+        seven.
       </p>
 
       <Heading>The Book of Khamis in Malabar</Heading>
@@ -620,7 +735,7 @@ export default function BarMaryam() {
       </blockquote>
       <p>
         The synod does not mention <em>Bar Maryam</em>, whose refrain plainly
-        calls the Son of Mary the Son of God. Still, it ordered all Syriac books
+        calls the Son of Maryam the Son of Ālāhā. Still, it ordered all Syriac books
         to be handed over within two months to be corrected or destroyed, and
         the offices of Advent and Christmas were to be torn out of the
         breviaries and burnt. That may be one reason why no old copy of a{" "}
@@ -674,12 +789,12 @@ export default function BarMaryam() {
 
       <Heading>What is still missing</Heading>
       <p>
-        The question asked in 2022 cannot yet be answered. The hymn is centuries
+        We do not yet know how old the hymn is in Kerala. It is centuries
         older than <em>Purātanappāṭṭukaḷ</em> and began as a feast-day{" "}
         <em>sōgīṯā</em> of the Church of the East, but no copy from Kerala older
         than Lukas&rsquo;s 1910 book has been found. Until one turns up, we
-        cannot say how long the fuller Malabar version has been sung there, or
-        where its five extra stanzas were written.
+        cannot say how old the fuller Malabar version is, whether it was once
+        sung there in full, or where its five extra stanzas were written.
       </p>
       <p>
         The hymn is not in the collection of Khamis&rsquo;s poems at Thrissur
@@ -788,7 +903,7 @@ export default function BarMaryam() {
         modelled on Fr. Placid Podipara&rsquo;s translation of the Malabar text,
         and are not meant for singing. The Latin transcriptions and English
         translations of the Turkic stanzas are quoted from Pritula and Zieme
-        (2019).
+        (2019), with the names as they give them.
       </p>
       <ul className="list-disc pl-5 space-y-1 text-left marker:text-slate-400">
         <li>
@@ -804,10 +919,10 @@ export default function BarMaryam() {
           <a href="#text-denha">The hymn of Denḥā in Bedjan (1886)</a>
         </li>
         <li>
-          <a href="#text-malabar">The Malabar text</a>
+          <a href="#text-malabar">The Malabar text in Lukas</a>
         </li>
         <li>
-          <a href="#text-short">The short form on the CD Qambel Maran</a>
+          <a href="#text-short">The short form sung in Malabar</a>
         </li>
       </ul>
 
@@ -940,7 +1055,7 @@ export default function BarMaryam() {
         <Refrain syriac={REFRAIN} />
       </HymnText>
 
-      <Subheading id="text-malabar">The Malabar text</Subheading>
+      <Subheading id="text-malabar">The Malabar text in Lukas</Subheading>
       <p>
         This text follows the tenth edition of <em>Purātanappāṭṭukaḷ</em>{" "}
         (2002), pp. 235–236. That book prints the Syriac only in Malayalam
@@ -964,15 +1079,15 @@ export default function BarMaryam() {
       </HymnText>
 
       <Subheading id="text-short">
-        The short form on the CD Qambel Maran
+        The short form sung in Malabar
       </Subheading>
       <p>
-        This short version is the one recorded on the CD <em>Qambel Maran</em>,
-        as given in the Encyclopedia of Syriac Chants. It takes the refrain, the
-        first two lines of stanzas 4, 9, 20, 15, and 23 of the Malabar text, and
-        the ending. The version on the Knanayology website leaves out stanza 23
-        and puts stanza 15 before stanza 20. In the second couplet I have kept
-        the sung reading <em>awʿī sawkē</em> (&ldquo;put forth branches&rdquo;),
+        This is the hymn as it is usually sung, recorded on the CD{" "}
+        <em>Qambel Maran</em> and given in the Encyclopedia of Syriac Chants. It
+        takes the refrain, the first two lines of stanzas 4, 9, 20, 15, and 23 of
+        the Malabar text, and the ending. The version on the Knanayology website
+        leaves out stanza 23 and puts stanza 15 before stanza 20. In the second couplet I have kept
+        the sung reading <em>āwʿī sawkē</em> (&ldquo;put forth branches&rdquo;),
         even though the older texts have <em>ḥāwī kawkḇēh</em> (&ldquo;showed
         his star&rdquo;).
       </p>
@@ -994,6 +1109,14 @@ export default function BarMaryam() {
       <Heading>Sources</Heading>
       <ul className="list-disc pl-5 space-y-2 text-left marker:text-slate-400">
         <li>
+          Amar, Joseph P.{" "}
+          <Ext href="https://gedsh.bethmardutho.org/Yahbalaha-III">
+            &ldquo;Yahbalaha III&rdquo;
+          </Ext>
+          , <em>Gorgias Encyclopedic Dictionary of the Syriac Heritage</em>{" "}
+          (electronic edition).
+        </li>
+        <li>
           Assemani, S. E., and J. S. Assemani.{" "}
           <Ext href="https://archive.org/details/AssemaniBAVI3">
             <em>
@@ -1011,6 +1134,15 @@ export default function BarMaryam() {
           (Paris, 1886), pp. 459–463.
         </li>
         <li>
+          Dehqan, Mustafa, and Alessandro Mengozzi.{" "}
+          <Ext href="https://hugoye.bethmardutho.org/pdf/vol17/HV17N1Mengozzi_Dehqan.pdf">
+            &ldquo;A Kurdish Garshuni Poem by David of Barazne (19th
+            Century)&rdquo;
+          </Ext>
+          , <em>Hugoye: Journal of Syriac Studies</em> 17.1 (2014), pp. 53–79,
+          esp. p. 57 (on the language of the Turkic stanzas).
+        </li>
+        <li>
           Geddes, Michael.{" "}
           <Ext href="https://archive.org/details/historyofchurcho00gedd">
             <em>The History of the Church of Malabar</em>
@@ -1026,6 +1158,15 @@ export default function BarMaryam() {
           (1944), p. 447.
         </li>
         <li>
+          Lee, Joo-Yup.{" "}
+          <Ext href="https://doi.org/10.1093/acrefore/9780190277727.013.443">
+            &ldquo;Turkic Identity in Mongol and Post-Mongol Central Asia and the
+            Qipchaq Steppe&rdquo;
+          </Ext>
+          , <em>Oxford Research Encyclopedia of Asian History</em> (abstract, on
+          the use of the name Turk for the Mongols).
+        </li>
+        <li>
           Lukas, P. U. <em>Purātanappāṭṭukaḷ</em>, 10th ed. (Kottayam, 2002),
           pp. 234–237, with a note by Jacob Vellian.
         </li>
@@ -1038,9 +1179,9 @@ export default function BarMaryam() {
         </li>
         <li>
           Palackal, Joseph J. Aramaic Project no. 278 (with the Malayalam
-          article by Wilson Muriyadan and the comment of the Knanaya Cultural
-          Foundation) and no. 280 (recording of Cor-episcopa Fr. Stefan Rabban
-          from Kirkuk), Christian Musicological Society of India, 2022.
+          article by Wilson Muriyadan), no. 280 (recording of Cor-episcopa Fr.
+          Stefan Rabban from Kirkuk), and no. 281 (recording of Fr. A.
+          Kaitharan), Christian Musicological Society of India, 2022.
         </li>
         <li>
           Perczel, István.{" "}
@@ -1056,7 +1197,7 @@ export default function BarMaryam() {
           <Ext href="https://archive.org/details/syriacmanuscript0000vand">
             <em>The Syriac Manuscripts of St. Thomas Christians</em>
           </Ext>{" "}
-          (Bangalore, 1983), pp. 87–88 and 202.
+          (Bangalore, 1983), pp. 3–4 and 188 (on Vat. sir. 22), 87–88, and 202.
         </li>
         <li>
           Podipara, Placid J.{" "}
@@ -1084,6 +1225,13 @@ export default function BarMaryam() {
             <em>Manuel de prières</em> (<em>Kṯāḇā da-ṣlāwāṯā</em>)
           </Ext>{" "}
           (Urmia, 1876).
+        </li>
+        <li>
+          Wilmshurst, David.{" "}
+          <Ext href="https://escolophons.blogspot.com/2011/02/vatican-syriac-22-india-1301.html">
+            &ldquo;MS Vat Syr 22 (India, 1301)&rdquo;
+          </Ext>
+          , <em>Colophons of the Church of the East</em>, 10 February 2011.
         </li>
         <li>
           Youkhana, Emmanuel. Festal prayer books, 7 vols. (2012):{" "}

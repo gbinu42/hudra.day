@@ -87,8 +87,8 @@ export function Refrain({
       <Letters lines={[REFRAIN_LETTERS]} />
       <Translation
         lines={[
-          "The Son of Mary, the Son of Mary,",
-          "the Son of God, whom Mary brought forth.",
+          "The Son of Maryam, the Son of Maryam,",
+          "the Son of Ālāhā, whom Maryam brought forth.",
         ]}
       />
       {turkic && <Turkic {...turkic} />}

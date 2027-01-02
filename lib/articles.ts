@@ -22,7 +22,7 @@ export const articles: Article[] = [
     date: "2027-01-02",
     author: "Binu George",
     description:
-      "The story of the East Syriac hymn Bar Maryam, from its Syriac and Turkic manuscripts and the prints of Urmia and Paris to the longer text sung in Malabar, with a list of manuscripts and the full texts.",
+      "The story of the East Syriac hymn Bar Maryam, from its Syriac and Turkic manuscripts and the prints of Urmia and Paris to the longer text recorded in Malabar and the short form sung there, with a list of manuscripts and the full texts.",
     keywords: [
       "Bar Maryam",
       "Bar Mariam",
