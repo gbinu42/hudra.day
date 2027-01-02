@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/breadcrumb";
 
 const articleContent: Record<string, ComponentType> = {
-  "bar-maryam": BarMaryam,
+  "bar-maryam-a-sogitha-of-divine-economy": BarMaryam,
   "list-of-qale-mannanam-festal-breviary-1886": FestalKthawaAppendix,
   "resh-qale-of-varying-structure": ReshQaleOfVaryingStructure,
   "resh-qale": ReshQale,

@@ -15,14 +15,14 @@ export interface Article {
 
 export const articles: Article[] = [
   {
-    slug: "bar-maryam",
+    slug: "bar-maryam-a-sogitha-of-divine-economy",
     title: "Bar Maryam - A Sogitha of Divine Economy",
     titleSyriac: "ܒܲܪ ܡܲܪܝܲܡ: ܣܘܿܓ݂ܝܼܬ݂ܵܐ ܕܲܡܕܲܒܪܵܢܘܼܬ݂ܵܐ",
-    subtitle: "Its three versions and their manuscripts",
+    subtitle: "From the time of the Mongol khans to the churches of Malabar",
     date: "2027-01-02",
     author: "Binu George",
     description:
-      "The Syriac hymn Bar Maryam in its three versions: the Syriac and Turkic sōgīṯā ascribed to Khamis bar Qardahe, the two hymns printed by Bedjan, and the text sung in Malabar, with a list of the known manuscripts.",
+      "The history of the Syriac hymn Bar Maryam, from a poem in Syriac and Turkic of the Mongol period, through the prints of Urmia and Paris, to the text sung in Malabar, which is the most complete of all, with the full texts and a list of the known manuscripts.",
     keywords: [
       "Bar Maryam",
       "Bar Mariam",
