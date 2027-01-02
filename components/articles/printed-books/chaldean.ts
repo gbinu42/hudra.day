@@ -1149,13 +1149,8 @@ export const chaldeanPresses: Press[] = [
       {
         year: "1886",
         title: "Manual of piety",
-        info: "Prayers, meditations and offices. A new edition came out in 1893.",
-        scans: [
-          archive("bx4714.372.k731886", "archive.org, 1886"),
-          archive("bx4714.372.k731893", "archive.org, 1893"),
-          google("cBE5-lgSxQkC", "Google Books, 1886"),
-          google("_UO5-BMyAR0C", "1893"),
-        ],
+        info: "Prayers, meditations and offices, 515 pages. The second edition is under 1893.",
+        scans: [archive("bx4714.372.k731886"), google("cBE5-lgSxQkC")],
       },
       {
         year: "1886–87",
@@ -1227,6 +1222,14 @@ export const chaldeanPresses: Press[] = [
           archive("BedjanHistoireCompleteDeJoseph"),
           google("l34JJMSDmq4C"),
         ],
+      },
+      {
+        year: "1893",
+        title: "Manual of piety, second edition",
+        syriac: "ܟܬܒܐ ܕܥܒܕܬܟܪܘܬܐ",
+        reading: "Kṯāḇā d-ʿebādetkārūṯā",
+        info: "The book of 1886, revised and much enlarged, 683 pages. The offices at the end are in the classical language. According to the preface, the 3,000 copies of the first edition soon ran out. The hymn Bar Maryam is on pp. 573 and 575–577.",
+        scans: [archive("bx4714.372.k731893"), google("_UO5-BMyAR0C")],
       },
       {
         year: "1895",

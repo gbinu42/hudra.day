@@ -475,7 +475,11 @@ export default function BarMaryam() {
         <Ext href="https://archive.org/details/bx4714.372.k731886">
           <em>Manuel de piété</em>
         </Ext>
-        , printed in Paris in 1886.
+        , printed in Paris in 1886. The{" "}
+        <Ext href="https://archive.org/details/bx4714.372.k731893">
+          second edition
+        </Ext>{" "}
+        of 1893 has the same stanzas.
       </p>
       <p>
         In these books the Turkic is gone and no author is named. Instead of one
@@ -1131,7 +1135,9 @@ export default function BarMaryam() {
           <Ext href="https://archive.org/details/bx4714.372.k731886">
             <em>Manuel de piété</em>
           </Ext>{" "}
-          (Paris, 1886), pp. 459–463.
+          (Paris, 1886), pp. 459–463;{" "}
+          <Ext href="https://archive.org/details/bx4714.372.k731893">2nd ed.</Ext>{" "}
+          (Paris, 1893), pp. 573 and 575–577.
         </li>
         <li>
           Dehqan, Mustafa, and Alessandro Mengozzi.{" "}
