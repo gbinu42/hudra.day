@@ -489,56 +489,56 @@ export const YOUKHANA: YoukhanaStanza[] = [
   {
     syriac: ["ܕܘܼܓ݂ܵܢܵܐ ܕܘܼܓ݂ܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܐܹܝܠ ܓܘܿܢ ܨܢܵܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܬܲܓ݂ܪܝܼ ܒܘܼܚܲܕܢܵܐ ܒܘܼܢܲܪܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["duğānā duğmīš", "ēl gōn ṣnāmīš", "tağrī buḥadnā bunarmīš"],
-    note: "In the second line *il gün*, “the people”, is the same, but the verb is a different one. The third line has nothing of the khans and lords, and its meaning is not clear.",
+    note: "In the second line *il gün* (“the people”) is the same, but the verb is different. The third line leaves out the khans and lords, and its sense is unclear.",
   },
   {
     syriac: ["ܝܘܿܚܲܢܵܢ ܐܵܓ݂ܵܐ ܓ݂ܵܠܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܥܡܵܕ݂ ܐܝܼܠܵܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܐܲܪܟܵܘܵܢ ܠܲܪܐܝܘܿܠ ܓܘܼܪܣܲܬ݁ܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܿܓ݂ܡܝܼܫ."],
     latin: ["yōḥanān āğā ğālmīš", "ʿmāḏ īlāmīš", "arkāwān laryōl gursatmīš"],
-    note: "The same text. The word for the Christians is written *arkāwān*, and its ending *lar* stands with the next word.",
+    note: "The same text, except that the word for the Christians is spelt *arkāwān* and its plural ending *-lar* is joined to the next word.",
   },
   {
     syriac: ["ܩܸܪܟ݂ܓ̰ܘܿܢ ܕܘܼܛܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܗܹܐܓ̰ ܝܸܡܵܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܫܲܝܛܵܢܝܼ ܐܘܼܢܛܵܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["qerxǧōn duṭmīš", "hēǧ yemāmīš", "šayṭānī unṭāmīš"],
-    note: "The line on the desert is missing. The rest of the stanza is spread over all three lines.",
+    note: "The first line on the desert is missing, and the rest of the stanza is spread over all three lines.",
   },
   {
     syriac: ["ܩܘܼܠܵܢܵܐ ܡܝܼܢܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܩܘܼܕܲܣܵܐ ܓܝܼܪܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܝܲܫ ܐܘܿܫܲܓܠܲܪ ܐܘܿܫܲܥܢܲܬ݁ ܐܵܓ݂ܵܓܲܪܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["qulānā mīnmīš", "qudasā gīrmīš", "yaš ōšaglar ōšaʿnat āğāgarmīš"],
-    note: "The same text, except that the boys are called *ōšaglar*, “children”, and not *oglanlar*. Mingana 51 may have the same word.",
+    note: "The same text, except that the boys are called *ōšaglar* (“children”) rather than *oglanlar*. Mingana Syr. 51 may have the same reading.",
   },
   {
     syriac: ["ܬܲܠܡܝܼܕ݂ ܠܲܪ ܝܲܓ݂ܠܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܦܸܨܵܚ ܛܘܿܝ ܐܝܼܠܵܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܐܘܿ ܙܝܼ ܐܹܝܠ ܒܲܐ ܐܝܼܠ ܩܘܼܪܒܵܢ ܛܲܦܫܘܿܠܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["talmīḏ lar yağlmīš", "peṣāḥ ṭōy īlāmīš", "ō zī ēl ba īl qurbān ṭapšōlmīš"],
-    note: "The first two lines are the same. In the third, the words *özni adabilä* have become a row of short syllables, and their sense is lost.",
+    note: "The first two lines are the same. In the third, *özni adabilä* has broken down into short syllables that no longer make sense.",
   },
   {
     syriac: ["ܓܘܼܗܘܼܕܠܲܪ ܕܘܼܛܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܐܵܓ݂ܵܓ݂ܵܐ ܐܲܨܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܐܝܼܠܓܘܿܢ ܓܘܼܓܬܵܐ ܓܘܼܡܣܘܿܢ ܓܘܼܗܘܼܕܠܲܪ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["guhudlar duṭmīš", "āğāğā aṣmīš", "īlgōn gugtā gumsōn guhudlar"],
-    note: "The verb of the first line is *dutmıš*, “took”, as in Mingana 51. In the third line *gugtā*, “in the sky”, can be recognised, and the Jews are named again at the end.",
+    note: "The first line uses the verb *dutmıš* (“took”), as in Mingana Syr. 51. In the third line *gugtā* (“in the sky”) can still be made out, and the Jews are named again at the end.",
   },
   {
     syriac: ["ܐܘܿܠܘܿܡܵܐ ܓܝܼܪܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܐܘܿܓܓܘܿܢ ܢܲܛܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܐܵܦ ܐܵܕܵܡܝܼ ܙܘܼܢܕܵܢܕܵܢ ܩܘܼܪܛܲܪܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["ōlōmā gīrmīš", "ōggōn naṭmīš", "āp ādāmī zundāndān qurṭarmīš"],
-    note: "The same text. The last verb is *qurtarmıš*, “freed”, as in some manuscripts of the edition.",
+    note: "The same text. The last verb is *qurtarmıš* (“freed”), as in several manuscripts used in the edition.",
   },
   {
     syriac: ["ܒܘܼܠܘܼܛܵܐ ܐܘܼܬ݂ܘܼܪܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܝܘܹܟܵܠ ܓܲܝܟ݂ܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܟ݂ܵܢ ܠܲܪ ܒܲܓܠܲܪ ܐܵܓ݂ܵܐ ܓܲܪܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["buluṭā uṯurmīš", "ywēkāl gayxmīš", "xān lar baglar āğā garmīš"],
-    note: "In the third line there are khans, lords and aghas in place of the angels. The edition has these titles in the stanza for Yaldā.",
+    note: "The third line has khans, lords, and aghas in place of the angels. In the edition those titles appear in the *Yaldā* stanza.",
   },
   {
     syriac: ["ܐܘܿܓܵܓܘܿܢ ܠܲܪ ܕܘܼܨܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܐܝܼܵܠܵܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܐܲܒܘܼܢܵܐ ܩܵܬ݂ܘܿܠܝܼܩܵܐ ܪܘܼܚܩܘܼܕܣܵܐ ܩܲܘܠ ܐܝܼܵܠܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["ōgāgōn lar duṣmīš", "iyālāmīš", "abunā qāṯōlīqā ruḥqudsā qawl iyālmīš"],
-    note: "The word *arqil* is missing in the second line. The third names an abuna and a catholicos together with the Holy Spirit, and ends with a different verb.",
+    note: "The word *arqil* is missing in the second line. The third mentions an *abunā* and a catholicos together with the Holy Spirit, and ends with a different verb.",
   },
   {
     syriac: ["ܗܹܠܹܢܹܐ ܟ݂ܵܬܘܿܢ ܝܲܓ݂ܠܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܟ݂ܵܓ̰ܝܼ ܠܲܪ ܛܲܦܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܡܝܼܢ ܬܘܼܡܵܢ ܠܲܪܡܵܠ ܐܘܼܢܕܵܐ ܕܲܓ݂ܬ݁ܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["hēlēnē xātōn yağlmīš", "xāǧī lar ṭapmīš", "mīn tumān larmāl undā dağtmīš"],
-    note: "The first line has “gathered” in place of “came”. The third line is discussed above.",
+    note: "The first line has “gathered” instead of “came”. The third line is discussed above.",
   },
   {
     syriac: ["ܬܲܠܡܝܼܕ݂ ܠܲܪ ܝܲܓ݂ܠܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ. ܟܝܼܠܝܼܣܵܐ ܠܲܕܩܘܼܪܡܝܼܫ ܒܲܪ ܡܲܪܝܲܡ.", "ܐܲܪܢܲܡܲܙܟܲܒܘܼܢ ܠܲܪ ܛܲܦܫܘܼܪܡܝܼܫ. ܟ݂ܵܢܡܹܣ ܥܝܼܣܵܐ ܕܡܲܪܝܲܡ ܕܘܼܓ݂ܡܝܼܫ."],
     latin: ["talmīḏ lar yağlmīš", "kīlīsā ladqurmīš", "arnamazkabun lar ṭapšurmīš"],
-    note: "The first two lines are the same. In the third, *namaz*, “prayer”, can be recognised, but the verb is that of stanza 5, “offered”, and there is nothing about miracles.",
+    note: "The first two lines are the same. In the third, *namaz* (“prayer”) is still clear, but the verb repeats “offered” from stanza 5 and there is no mention of miracles.",
   },
 ];
